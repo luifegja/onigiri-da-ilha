@@ -1,0 +1,119 @@
+{
+  "atualizado": "2026-12-09",
+  "status": {
+    "feito": "Feito",
+    "andamento": "Em andamento",
+    "patrick": "Aguardando Patrick",
+    "fazer": "A fazer"
+  },
+  "fases": [
+    {
+      "id": "f0",
+      "nome": "Base digital",
+      "objetivo": "Ter site, cardápio com pedido, painel e identidade prontos para mostrar.",
+      "tarefas": [
+        { "id": "T01", "titulo": "Site da Onigiri da Ilha", "detalhe": "Página principal com sabores, delivery, eventos e empresas.", "status": "feito", "resp": "Mike", "link": "../" },
+        { "id": "T02", "titulo": "Cardápio online com pedido", "detalhe": "Pedido gravado, confirmação no WhatsApp, cupom ALOHA e Clube da Ilha.", "status": "feito", "resp": "Mike", "link": "../cardapio/" },
+        { "id": "T03", "titulo": "Acompanhamento do pedido", "detalhe": "Cliente vê o status do pedido por link.", "status": "feito", "resp": "Mike" },
+        { "id": "T04", "titulo": "Painel do Patrick", "detalhe": "Pedidos ao vivo, cardápio, bairros, cupons, clientes e relatórios.", "status": "feito", "resp": "Mike", "link": "../admin/" },
+        { "id": "T05", "titulo": "Design system Maré", "detalhe": "Cores, fontes e componentes tirados do logo e das fotos.", "status": "feito", "resp": "Mike", "link": "../design-system/" },
+        { "id": "T06", "titulo": "Apresentação da proposta", "detalhe": "Tudo o que foi feito, numa página só.", "status": "feito", "resp": "Mike", "link": "../apresentacao/" },
+        { "id": "T07", "titulo": "Fotos do cardápio com fundos novos", "detalhe": "Fotos reais do onigiri de salmão com prato e fundo trocados.", "status": "feito", "resp": "Mike", "data": "09/12" },
+        { "id": "T08", "titulo": "Revisão completa do sistema", "detalhe": "Textos herdados de restaurante, número do WhatsApp vindo do painel, selo dos combos, aviso dos kits.", "status": "feito", "resp": "Mike", "data": "09/12" },
+        { "id": "T09", "titulo": "Correção do cardápio em navegador antigo", "detalhe": "O cardápio não quebra mais quando o navegador guardou uma versão antiga.", "status": "feito", "resp": "Mike", "data": "09/12" }
+      ]
+    },
+    {
+      "id": "f1",
+      "nome": "Colocar no ar de verdade",
+      "objetivo": "Sair da prévia e receber pedidos reais no endereço próprio.",
+      "tarefas": [
+        { "id": "T10", "titulo": "Registrar o domínio", "detalhe": "oniguiridailha.com.br (e onigiridailha.com.br, sugestão) no Registro.br, no nome do Patrick. Passo a passo enviado no grupo.", "status": "patrick", "resp": "Patrick", "data": "09/12" },
+        { "id": "T11", "titulo": "Apontar o domínio para o site", "detalhe": "DNS, cadeado (https) e cardápio em /cardapio.", "status": "fazer", "resp": "Mike", "depende": "T10" },
+        { "id": "T12", "titulo": "Validar sabores, preços e combos", "detalhe": "Hoje o cardápio é demonstrativo. Combos saem mais caros que os avulsos na promoção.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T13", "titulo": "Confirmar o WhatsApp de pedidos", "detalhe": "(13) 99682-6772 é o número do delivery?", "status": "patrick", "resp": "Patrick" },
+        { "id": "T14", "titulo": "Bairros, taxas e pedido mínimo", "detalhe": "Lista de bairros atendidos e quanto cobrar em cada um.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T15", "titulo": "Chave Pix e formas de pagamento", "detalhe": "Para aparecer no fechamento do pedido.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T16", "titulo": "Retirada: endereço ou desligar", "detalhe": "A opção retirada está ligada, mas sem endereço.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T17", "titulo": "Data de fim da promoção R$ 13,90", "detalhe": "O sistema não tira o preço promocional sozinho.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T18", "titulo": "Tirar o modo demonstrativo e liberar pedidos reais", "detalhe": "Depois das validações acima.", "status": "fazer", "resp": "Mike", "depende": "T12" },
+        { "id": "T19", "titulo": "Treinar o Patrick no painel", "detalhe": "Aceitar pedido, mudar status, pausar item, ver relatório.", "status": "fazer", "resp": "Mike + Patrick" },
+        { "id": "T20", "titulo": "Link do cardápio na bio do Instagram", "detalhe": "Com origem ?origem=ig para medir de onde vêm os pedidos.", "status": "fazer", "resp": "Patrick", "depende": "T11" },
+        { "id": "T21", "titulo": "Perfil no Google (Google Meu Negócio)", "detalhe": "Aparecer no Maps e na busca \"onigiri Guarujá\", com link do cardápio.", "status": "fazer", "resp": "Mike + Patrick" }
+      ]
+    },
+    {
+      "id": "f2",
+      "nome": "Medição",
+      "objetivo": "Saber de onde vem cada pedido antes de investir em anúncio.",
+      "tarefas": [
+        { "id": "T22", "titulo": "Google Tag Manager no site e no cardápio", "detalhe": "Base para todas as outras tags.", "status": "fazer", "resp": "Mike" },
+        { "id": "T23", "titulo": "Google Analytics 4", "detalhe": "Visitas, funil do cardápio e pedido concluído.", "status": "fazer", "resp": "Mike", "depende": "T22" },
+        { "id": "T24", "titulo": "Pixel da Meta + API de Conversões", "detalhe": "Pedido concluído volta para a Meta e otimiza os anúncios.", "status": "fazer", "resp": "Mike", "depende": "T22" },
+        { "id": "T25", "titulo": "Conversão do Google Ads", "detalhe": "Tag de pedido concluído para as campanhas do Google.", "status": "fazer", "resp": "Mike", "depende": "T22" },
+        { "id": "T26", "titulo": "Relatório semanal no grupo", "detalhe": "Pedidos, ticket médio, origem (Instagram, Google, QR) e o que mudar.", "status": "fazer", "resp": "Mike" },
+        { "id": "T27", "titulo": "SEO do site", "detalhe": "Endereço canônico, dados estruturados de restaurante, horário até meia-noite.", "status": "fazer", "resp": "Mike", "depende": "T11" }
+      ]
+    },
+    {
+      "id": "f3",
+      "nome": "Conteúdo e posts automáticos",
+      "objetivo": "Instagram ativo toda semana, sem o Patrick ter que montar post.",
+      "tarefas": [
+        { "id": "T28", "titulo": "Estúdio de conteúdo v1", "detalhe": "3 carrosséis, 2 Reels, 5 anúncios, calendário e legendas.", "status": "feito", "resp": "Mike", "data": "09/12", "link": "../conteudo/" },
+        { "id": "T29", "titulo": "Prévia do perfil no Instagram", "detalhe": "Como o perfil vai ficar, com download de cada peça.", "status": "feito", "resp": "Mike", "data": "09/12", "link": "../conteudo/perfil/" },
+        { "id": "T30", "titulo": "Feedback do Patrick sobre o conteúdo v1", "detalhe": "O que manter, o que ajustar (pelo código da peça: C1, R2, A3…).", "status": "patrick", "resp": "Patrick" },
+        { "id": "T31", "titulo": "Fotos reais de cada sabor + vídeo de 3 s abrindo", "detalhe": "Hoje todas as fotos são do de salmão.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T32", "titulo": "Conta profissional no Instagram ligada a uma Página do Facebook", "detalhe": "Exigência da Meta para publicar automático e anunciar.", "status": "fazer", "resp": "Patrick", "depende": "T30" },
+        { "id": "T33", "titulo": "Acesso de parceiro no Business Manager", "detalhe": "Patrick adiciona a gente como parceiro, sem passar senha.", "status": "fazer", "resp": "Patrick", "depende": "T32" },
+        { "id": "T34", "titulo": "Publicação automática agendada", "detalhe": "Posts, Reels e Stories saem sozinhos no horário do calendário, pela API oficial da Meta.", "status": "fazer", "resp": "Mike", "depende": "T33" },
+        { "id": "T35", "titulo": "Aprovação pelo grupo antes de publicar", "detalhe": "Mike manda a peça no grupo, Patrick responde \"ok\" e ela entra na fila.", "status": "fazer", "resp": "Mike", "depende": "T34" },
+        { "id": "T36", "titulo": "Conteúdo v2", "detalhe": "Novas peças com as fotos de cada sabor e o feedback do Patrick.", "status": "fazer", "resp": "Mike", "depende": "T31" }
+      ]
+    },
+    {
+      "id": "f4",
+      "nome": "Anúncios pagos",
+      "objetivo": "Trazer pedido novo com verba controlada e medida.",
+      "tarefas": [
+        { "id": "T37", "titulo": "Definir verba mensal de anúncios", "detalhe": "Valor que o Patrick quer investir por mês, pago direto à Meta/Google.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T38", "titulo": "Conta de anúncios Meta (Facebook e Instagram)", "detalhe": "Com o cartão do Patrick; a gente opera como parceiro.", "status": "fazer", "resp": "Mike + Patrick", "depende": "T33" },
+        { "id": "T39", "titulo": "Primeiras campanhas Meta Ads", "detalhe": "Anúncios A1–A5: raio de entrega no Guarujá, cupom ALOHA, eventos e empresas.", "status": "fazer", "resp": "Mike", "depende": "T38" },
+        { "id": "T40", "titulo": "Conta Google Ads", "detalhe": "Ligada ao Analytics e ao perfil do Google.", "status": "fazer", "resp": "Mike + Patrick", "depende": "T21" },
+        { "id": "T41", "titulo": "Campanhas Google Ads", "detalhe": "Busca (\"onigiri Guarujá\", \"comida japonesa delivery\") e campanha local no Maps.", "status": "fazer", "resp": "Mike", "depende": "T40" },
+        { "id": "T42", "titulo": "Ajuste quinzenal das campanhas", "detalhe": "Cortar o que não vende, reforçar o que traz pedido.", "status": "fazer", "resp": "Mike", "depende": "T39" }
+      ]
+    },
+    {
+      "id": "f5",
+      "nome": "Automação e integrações",
+      "objetivo": "Menos trabalho manual no dia a dia da cozinha.",
+      "tarefas": [
+        { "id": "T43", "titulo": "WhatsApp oficial (API) para avisos automáticos", "detalhe": "Pedido aceito, saiu pra entrega, entregue, sem o Patrick digitar.", "status": "fazer", "resp": "Mike", "depende": "T13" },
+        { "id": "T44", "titulo": "Impressão automática do pedido", "detalhe": "Cupom do pedido sai na impressora quando chega.", "status": "fazer", "resp": "Mike + Patrick" },
+        { "id": "T45", "titulo": "Mensagens de volta para clientes sumidos", "detalhe": "Lista de quem não pede há 15 dias, com cupom, pelo painel.", "status": "fazer", "resp": "Mike" },
+        { "id": "T46", "titulo": "Pedir avaliação no Google depois da entrega", "detalhe": "Link direto para avaliação real, sem nada inventado.", "status": "fazer", "resp": "Mike", "depende": "T21" },
+        { "id": "T47", "titulo": "Painel mais enxuto para delivery", "detalhe": "Tirar mesa e QR por mesa, \"Prato do dia\" vira \"Sabor do dia\".", "status": "fazer", "resp": "Mike" }
+      ]
+    },
+    {
+      "id": "f6",
+      "nome": "Empresas e eventos (B2B)",
+      "objetivo": "Pedidos grandes e recorrentes: eventos, coffee break e revenda.",
+      "tarefas": [
+        { "id": "T48", "titulo": "Seção Empresas no site e kits no cardápio", "detalhe": "Formulário que abre o WhatsApp preenchido; kits para festa, evento e empresa.", "status": "feito", "resp": "Mike" },
+        { "id": "T49", "titulo": "Validar preços e prazos dos kits", "detalhe": "Antecedência, mínimo e forma de pagamento para empresas.", "status": "patrick", "resp": "Patrick" },
+        { "id": "T50", "titulo": "Proposta em PDF para empresas", "detalhe": "Para mandar a academias, escritórios e cafés.", "status": "fazer", "resp": "Mike", "depende": "T49" },
+        { "id": "T51", "titulo": "Lista de revendas no Guarujá", "detalhe": "Academias, cafés e quiosques para oferecer onigiri.", "status": "fazer", "resp": "Mike" }
+      ]
+    }
+  ],
+  "pedidos": [],
+  "historico": [
+    { "data": "09/12", "texto": "Pedido ao Patrick: registrar o domínio oniguiridailha.com.br (passo a passo no grupo)." },
+    { "data": "09/12", "texto": "Correção do cardápio para navegadores com versão antiga guardada." },
+    { "data": "09/12", "texto": "Revisão completa do sistema herdado e ajustes publicados." },
+    { "data": "09/12", "texto": "Prévia do perfil no Instagram com download de cada peça." },
+    { "data": "09/12", "texto": "Estúdio de conteúdo v1 e fotos do cardápio com fundos novos." }
+  ]
+}

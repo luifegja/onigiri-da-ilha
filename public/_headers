@@ -6,6 +6,8 @@
   X-Robots-Tag: noindex, nofollow
 /conteudo/*
   X-Robots-Tag: noindex, nofollow
+/projeto/*
+  X-Robots-Tag: noindex, nofollow
 /checklist/*
   X-Robots-Tag: noindex, nofollow
 /contrato/*

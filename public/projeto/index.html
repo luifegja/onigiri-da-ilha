@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano e progresso · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo/favicon.png">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.55 var(--f-texto);background:var(--arroz);color:var(--cafe)}
+.in{width:min(1080px,100% - 32px);margin:0 auto}
+header{background:var(--abismo);color:var(--arroz);padding:48px 0 36px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:var(--grao);mix-blend-mode:overlay;opacity:.25;pointer-events:none}
+header .kana{position:absolute;right:-6px;top:-20px;font:700 9rem/1 var(--f-jp);color:rgba(255,255,255,.05);writing-mode:vertical-rl}
+.eyebrow{font:800 .8rem/1 var(--f-marca);letter-spacing:.2em;text-transform:uppercase;color:var(--mar-claro);margin:0}
+h1{margin:.15em 0 .25em;font:800 clamp(2.4rem,7vw,4.4rem)/.92 var(--f-marca);text-transform:uppercase}
+h1 span{color:var(--sol)}
+header p.sub{max-width:640px;margin:0;opacity:.9}
+.geral{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;max-width:640px;position:relative;z-index:1}
+.geral b{font:800 3rem/1 var(--f-marca);color:var(--sol)}
+.trilho{height:12px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.trilho i{display:block;height:100%;background:linear-gradient(90deg,var(--mar),var(--mar-claro));border-radius:99px}
+.geral small{grid-column:2;opacity:.8}
+.cont{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:1}
+.cont button{font:800 .85rem/1 var(--f-marca);letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:99px;padding:.7em 1em;cursor:pointer;background:rgba(255,255,255,.1);color:var(--arroz)}
+.cont button[aria-pressed=true]{background:var(--sol);color:var(--abismo)}
+.cont button em{font-style:normal;opacity:.75;margin-left:.35em}
+main section{padding:40px 0 10px}
+h2{font:800 clamp(1.8rem,4.5vw,2.5rem)/1 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin:0 0 .3em}
+h2 small{font:400 1.25rem var(--f-mao);text-transform:none;color:var(--hibisco);margin-left:.3em}
+.depende{background:#fff;border-radius:var(--r-l);padding:22px;border-top:6px solid var(--hibisco);box-shadow:0 10px 30px rgba(14,59,67,.07)}
+.depende ol{margin:10px 0 0;padding-left:1.3em;columns:2 300px;column-gap:28px}
+.depende li{margin:0 0 8px;break-inside:avoid}
+.depende li b{font-weight:800}
+.depende li code{font:800 .75rem var(--f-marca);color:var(--bambu);margin-right:.3em}
+.fase{background:#fff;border-radius:var(--r-l);margin:18px 0;box-shadow:0 10px 30px rgba(14,59,67,.07);overflow:hidden}
+.fase>summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center}
+.fase>summary::-webkit-details-marker{display:none}
+.fase .num{font:800 2.4rem/1 var(--f-marca);color:var(--mar);grid-row:span 2}
+.fase h3{font:800 1.45rem/1.05 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin:0}
+.fase .obj{margin:0;font-size:.93rem;color:#4c6368;grid-column:2}
+.fase .pct{font:800 1.4rem/1 var(--f-marca);color:var(--abismo);text-align:right;grid-row:span 2}
+.fase .pct small{display:block;font:600 .75rem var(--f-texto);color:#6b7f83}
+.fase .barra{grid-column:1/-1;height:6px;background:var(--espuma);border-radius:99px;overflow:hidden;margin-top:8px}
+.fase .barra i{display:block;height:100%;background:var(--folha)}
+.fase[open]>summary{border-bottom:1px solid rgba(14,59,67,.08)}
+ul.tar{list-style:none;margin:0;padding:6px 10px 14px}
+.t{display:grid;grid-template-columns:52px 1fr auto;gap:2px 12px;padding:12px;border-radius:14px}
+.t+.t{border-top:1px dashed rgba(14,59,67,.1)}
+.t code{font:800 .82rem/1.6 var(--f-marca);color:var(--bambu);letter-spacing:.05em}
+.t b{font-weight:800;color:var(--abismo)}
+.t b a{color:inherit}
+.t p{margin:2px 0 0;font-size:.9rem;color:#4c6368;grid-column:2}
+.t .meta{grid-column:2;font-size:.78rem;color:#6b7f83;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.st{font:800 .7rem/1 var(--f-marca);letter-spacing:.1em;text-transform:uppercase;padding:.55em .8em;border-radius:99px;white-space:nowrap;align-self:start}
+.st.feito{background:#dff1e6;color:var(--folha)}
+.st.andamento{background:var(--sol-claro);color:var(--abismo)}
+.st.patrick{background:var(--hibisco);color:#fff}
+.st.fazer{background:var(--espuma);color:var(--abismo)}
+.t.feito b{color:#5b7377}
+.vazio{padding:18px 22px;color:#6b7f83}
+.pedidos{background:var(--abismo);color:var(--arroz);border-radius:var(--r-l);padding:24px;position:relative;overflow:hidden}
+.pedidos h2{color:var(--arroz)}
+.pedidos h2 small{color:var(--sol)}
+.pedidos ol{margin:12px 0 0;padding-left:1.3em}
+.pedidos .como{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.pedidos .como div{background:rgba(255,255,255,.07);border-radius:var(--r-m);padding:14px 16px;font-size:.92rem}
+.pedidos .como b{display:block;font:800 1rem/1.1 var(--f-marca);text-transform:uppercase;color:var(--sol);margin-bottom:.3em}
+.pedidos ul.tar .t{background:rgba(255,255,255,.95);margin-top:8px}
+.hist{list-style:none;margin:12px 0 0;padding:0;border-left:3px solid var(--mar-claro)}
+.hist li{padding:6px 0 10px 18px;position:relative}
+.hist li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--mar);border:3px solid var(--arroz)}
+.hist time{font:800 .85rem var(--f-marca);color:var(--mar);margin-right:.5em}
+footer{padding:40px 0 60px;font-size:.88rem;color:#4c6368}
+footer a{color:var(--mar)}
+@media (max-width:640px){
+  .t{grid-template-columns:44px 1fr}.st{grid-column:2;justify-self:start;margin-top:6px}
+  .fase>summary{grid-template-columns:auto 1fr}.fase .pct{grid-row:auto;grid-column:2;text-align:left}.fase .pct small{display:inline;margin-left:.4em}
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="kana" aria-hidden="true">けいかく</span>
+  <div class="in">
+    <p class="eyebrow">Onigiri da Ilha · plano do projeto</p>
+    <h1>O que já está <span>pronto</span><br>e o que vem agora.</h1>
+    <p class="sub">Todas as etapas do projeto com o Patrick, do site no ar aos posts automáticos e anúncios. Cada tarefa tem um código: é só citar no grupo ("como está o T34?") que o Mike responde. Pedido novo entra aqui também.</p>
+    <div class="geral"><b id="pct">0%</b><div class="trilho"><i id="barra" style="width:0"></i></div><small id="resumo"></small></div>
+    <div class="cont" id="filtros" role="group" aria-label="Filtrar tarefas"></div>
+  </div>
+</header>
+
+<main class="in">
+  <section id="sec-patrick">
+    <div class="depende">
+      <h2>Falta você, Patrick <small>pra destravar o resto</small></h2>
+      <p style="margin:0">Estas tarefas dependem de uma resposta ou de uma ação sua. Pode responder no grupo, até por áudio.</p>
+      <ol id="lista-patrick"></ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fases <small>na ordem em que fazem sentido</small></h2>
+    <div id="fases"></div>
+  </section>
+
+  <section>
+    <div class="pedidos">
+      <h2>Pedidos do Patrick <small>entram no plano</small></h2>
+      <div id="pedidos"></div>
+      <div class="como">
+        <div><b>1 · Pede no grupo</b>Texto, áudio ou print. "Quero um post de Natal", "muda o preço do combo".</div>
+        <div><b>2 · Vira tarefa</b>O Mike registra aqui com código, fase e prazo, e responde no grupo.</div>
+        <div><b>3 · Acompanha aqui</b>O status muda conforme anda. Quando fica pronto, o Mike avisa.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Histórico <small>o que mudou</small></h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+</main>
+
+<footer class="in">Atualizado em <span id="atualizado"></span> · Links: <a href="../apresentacao/">apresentação</a> · <a href="../">site</a> · <a href="../cardapio/">cardápio</a> · <a href="../admin/">painel</a> · <a href="../conteudo/">conteúdo</a> · <a href="../conteudo/perfil/">prévia do Instagram</a></footer>
+
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D, filtro = 'tudo';
+
+function tarefaHTML(t, nomes) {
+  const titulo = t.link ? `<a href="${esc(t.link)}">${esc(t.titulo)}</a>` : esc(t.titulo);
+  const meta = [t.resp && `Quem: ${esc(t.resp)}`, t.data && `${t.status === 'feito' ? 'Concluído' : 'Desde'} ${esc(t.data)}`, t.depende && `Depende de ${esc(t.depende)}`, t.origem && esc(t.origem)].filter(Boolean);
+  return `<li class="t ${t.status}" data-st="${t.status}" id="${esc(t.id)}"><code>${esc(t.id)}</code><b>${titulo}</b><span class="st ${t.status}">${esc(nomes[t.status] || t.status)}</span>${t.detalhe ? `<p>${esc(t.detalhe)}</p>` : ''}${meta.length ? `<div class="meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}</li>`;
+}
+
+function render() {
+  const nomes = D.status;
+  const todas = D.fases.flatMap(f => f.tarefas).concat(D.pedidos);
+  const conta = st => todas.filter(t => t.status === st).length;
+  const feitas = conta('feito');
+  const pct = Math.round(feitas / todas.length * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('barra').style.width = pct + '%';
+  document.getElementById('resumo').textContent = `${feitas} de ${todas.length} tarefas concluídas · ${conta('patrick')} aguardando o Patrick`;
+  document.getElementById('atualizado').textContent = D.atualizado.split('-').reverse().join('/');
+
+  const ops = [['tudo', 'Tudo', todas.length]].concat(Object.keys(nomes).map(k => [k, nomes[k], conta(k)]));
+  document.getElementById('filtros').innerHTML = ops.map(([k, n, c]) => `<button type="button" data-f="${k}" aria-pressed="${filtro === k}">${esc(n)}<em>${c}</em></button>`).join('');
+
+  document.getElementById('lista-patrick').innerHTML = todas.filter(t => t.status === 'patrick')
+    .map(t => `<li><code>${esc(t.id)}</code><b>${esc(t.titulo)}</b>${t.detalhe ? ` · ${esc(t.detalhe)}` : ''}</li>`).join('');
+
+  document.getElementById('fases').innerHTML = D.fases.map((f, i) => {
+    const vis = f.tarefas.filter(t => filtro === 'tudo' || t.status === filtro);
+    const ok = f.tarefas.filter(t => t.status === 'feito').length;
+    const p = Math.round(ok / f.tarefas.length * 100);
+    const aberta = filtro !== 'tudo' ? vis.length > 0 : p < 100;
+    return `<details class="fase" ${aberta ? 'open' : ''}><summary><span class="num">${String(i).padStart(2, '0')}</span><h3>${esc(f.nome)}</h3><span class="pct">${p}%<small>${ok}/${f.tarefas.length}</small></span><p class="obj">${esc(f.objetivo)}</p><div class="barra"><i style="width:${p}%"></i></div></summary>${vis.length ? `<ul class="tar">${vis.map(t => tarefaHTML(t, nomes)).join('')}</ul>` : '<p class="vazio">Nenhuma tarefa com esse status nesta fase.</p>'}</details>`;
+  }).join('');
+
+  const ped = D.pedidos.filter(t => filtro === 'tudo' || t.status === filtro);
+  document.getElementById('pedidos').innerHTML = ped.length
+    ? `<ul class="tar">${ped.map(t => tarefaHTML(t, nomes)).join('')}</ul>`
+    : `<p style="margin:6px 0 0;opacity:.85">${D.pedidos.length ? 'Nenhum pedido com esse status.' : 'Ainda nenhum pedido. O primeiro que você fizer no grupo aparece aqui.'}</p>`;
+
+  document.getElementById('hist').innerHTML = D.historico.map(h => `<li><time>${esc(h.data)}</time>${esc(h.texto)}</li>`).join('');
+}
+
+document.getElementById('filtros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filtro = b.dataset.f; render();
+});
+
+fetch('tarefas.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  D = d; render();
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) { el.closest('details').open = true; el.scrollIntoView({ block: 'center' }); el.style.background = 'var(--sol-claro)'; } }
+}).catch(() => { document.getElementById('fases').innerHTML = '<p class="vazio">Não foi possível carregar o plano. Atualize a página.</p>'; });
+</script>
+</body>
+</html>

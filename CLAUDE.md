@@ -23,6 +23,7 @@ Código replicado do projeto do Restaurante Mineirão (`C:\Clientes\mineirao`), 
 | `/apresentacao/` | proposta para o Patrick (sem valores comerciais) — noindex |
 | `/design-system/` | design system "Maré" — noindex |
 | `/conteudo/` | estúdio de conteúdo: carrosséis, Reels, anúncios e calendário — noindex. Peças em `conteudo/pecas.html` → `python testes/render_pecas.py`; Reels: `testes/montar_reels.py` e `testes/reel_tipografia.py` |
+| `/projeto/` | plano e progresso do projeto com o Patrick (fases, tarefas T01…, pedidos dele, histórico) — noindex. Dados em `projeto/tarefas.json` |
 | `/conteudo/perfil/` | prévia do perfil no Instagram (grade, destaques, stories, anúncios) com download e cópia de legenda — noindex. Dados e legendas em `conteudo/posts.json`; os .zip de `conteudo/baixar/` saem de `python testes/empacotar_conteudo.py` (rodar de novo após mudar peças ou legendas) |
 
 ## Sistema (`api/`) — igual ao do Mineirão
@@ -40,6 +41,7 @@ Código replicado do projeto do Restaurante Mineirão (`C:\Clientes\mineirao`), 
 - Fotos: `midia/brutos/whatsapp/patrick-0*.jpg` (reais) e `midia/brutos/instagram/` → `public/assets/fotos/*.webp`.
 
 ## Regras
+- Todo pedido novo do Patrick vira tarefa em `public/projeto/tarefas.json` (lista `pedidos`, código T seguinte, `origem: "Pedido do Patrick em dd/mm"`). Ao concluir ou mudar status de qualquer tarefa, atualizar o JSON, o `atualizado` e o `historico`, e publicar.
 - Só foto real do produto e de clientes reais. Nada de banco de imagem ou IA de comida (o post de 06/12 do Instagram está marcado como "Conteúdo de IA": não usar).
 - Exceção autorizada pelo usuário (09/12): edição no Higgsfield que troca só prato e fundo das fotos reais, mantendo o onigiri (`midia/higgsfield/`, `public/assets/fotos/salmao-*`, `nori-areia`, `embalagem-sol|mar`). Nunca gerar onigiri do zero nem inventar sabor; todas as fotos atuais são do de salmão.
 - Cardápio é **demonstrativo** (`loja.demonstrativo: true`) até o Patrick validar. Sabores e R$ 16,50 / R$ 13,90 vêm da arte do Instagram; combos, caixas, kits, bairros, taxas e o cupom ALOHA são proposta.
