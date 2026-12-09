@@ -1,0 +1,242 @@
+// Esquema do banco (fonte única; `npm run schema` grava api/schema.pg.sql para o psql da migração).
+// Subconjunto comum de SQLite (D1, agora) e Postgres (servidor do cliente, depois):
+// ids TEXT gerados no código, datas em texto ISO, sem AUTOINCREMENT/json. BLOB vira BYTEA, REAL vira DOUBLE PRECISION.
+// Bancos já existentes recebem as colunas novas por MIGRACOES (rodadas em POST /api/setup e no boot do Node).
+export const SCHEMA = `
+CREATE TABLE IF NOT EXISTS usuarios (
+  id TEXT PRIMARY KEY,
+  nome TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  senha_hash TEXT NOT NULL,
+  papel TEXT NOT NULL DEFAULT 'equipe',
+  ativo INTEGER NOT NULL DEFAULT 1,
+  criado_em TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessoes (
+  token TEXT PRIMARY KEY,
+  usuario_id TEXT NOT NULL,
+  expira_em TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessoes_usuario ON sessoes (usuario_id);
+CREATE TABLE IF NOT EXISTS config (
+  chave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS contador (
+  chave TEXT PRIMARY KEY,
+  n INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS limites (
+  chave TEXT PRIMARY KEY,
+  n INTEGER NOT NULL DEFAULT 0,
+  janela INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS migracoes (
+  id TEXT PRIMARY KEY,
+  aplicado_em TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bairros (
+  id TEXT PRIMARY KEY,
+  nome TEXT NOT NULL,
+  taxa REAL NOT NULL DEFAULT 0,
+  ativo INTEGER NOT NULL DEFAULT 1,
+  ordem INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS categorias (
+  id TEXT PRIMARY KEY,
+  nome TEXT NOT NULL,
+  descricao TEXT,
+  ordem INTEGER NOT NULL DEFAULT 0,
+  ativo INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS produtos (
+  id TEXT PRIMARY KEY,
+  categoria_id TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  descricao TEXT,
+  preco REAL NOT NULL DEFAULT 0,
+  preco_promo REAL,
+  foto_url TEXT,
+  tag TEXT,
+  ordem INTEGER NOT NULL DEFAULT 0,
+  ativo INTEGER NOT NULL DEFAULT 1,
+  esgotado INTEGER NOT NULL DEFAULT 0,
+  esgotado_em TEXT,
+  destaque INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS produtos_categoria ON produtos (categoria_id);
+CREATE TABLE IF NOT EXISTS variacoes (
+  id TEXT PRIMARY KEY,
+  produto_id TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  preco REAL NOT NULL,
+  ordem INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS variacoes_produto ON variacoes (produto_id);
+CREATE TABLE IF NOT EXISTS grupos_opcoes (
+  id TEXT PRIMARY KEY,
+  produto_id TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  minimo INTEGER NOT NULL DEFAULT 0,
+  maximo INTEGER NOT NULL DEFAULT 1,
+  ordem INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS grupos_produto ON grupos_opcoes (produto_id);
+CREATE TABLE IF NOT EXISTS opcoes (
+  id TEXT PRIMARY KEY,
+  grupo_id TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  preco_extra REAL NOT NULL DEFAULT 0,
+  esgotado INTEGER NOT NULL DEFAULT 0,
+  esgotado_em TEXT,
+  ordem INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS opcoes_grupo ON opcoes (grupo_id);
+CREATE TABLE IF NOT EXISTS fotos (
+  id TEXT PRIMARY KEY,
+  mime TEXT NOT NULL,
+  bytes BLOB NOT NULL,
+  criado_em TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cupons (
+  id TEXT PRIMARY KEY,
+  codigo TEXT NOT NULL UNIQUE,
+  tipo TEXT NOT NULL DEFAULT 'brinde',
+  valor REAL NOT NULL DEFAULT 0,
+  brinde_texto TEXT,
+  minimo REAL NOT NULL DEFAULT 0,
+  so_primeiro_pedido INTEGER NOT NULL DEFAULT 0,
+  origem_restrita TEXT,
+  validade TEXT,
+  limite_usos INTEGER,
+  usos INTEGER NOT NULL DEFAULT 0,
+  ativo INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS clientes (
+  telefone TEXT PRIMARY KEY,
+  nome TEXT,
+  bairro TEXT,
+  endereco TEXT,
+  complemento TEXT,
+  referencia TEXT,
+  pedidos INTEGER NOT NULL DEFAULT 0,
+  total_gasto REAL NOT NULL DEFAULT 0,
+  carimbos INTEGER NOT NULL DEFAULT 0,
+  resgates INTEGER NOT NULL DEFAULT 0,
+  primeiro_pedido_em TEXT,
+  ultimo_pedido_em TEXT,
+  origem_primeira TEXT,
+  opt_in_transmissao INTEGER NOT NULL DEFAULT 1,
+  obs_interna TEXT
+);
+CREATE INDEX IF NOT EXISTS clientes_ultimo ON clientes (ultimo_pedido_em);
+CREATE TABLE IF NOT EXISTS pedidos (
+  id TEXT PRIMARY KEY,
+  numero INTEGER NOT NULL,
+  codigo TEXT NOT NULL UNIQUE,
+  token TEXT,
+  idem TEXT,
+  status TEXT NOT NULL DEFAULT 'novo',
+  modo TEXT NOT NULL,
+  mesa TEXT,
+  cliente_tel TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  endereco TEXT,
+  complemento TEXT,
+  referencia TEXT,
+  bairro TEXT,
+  taxa REAL NOT NULL DEFAULT 0,
+  subtotal REAL NOT NULL,
+  desconto REAL NOT NULL DEFAULT 0,
+  total REAL NOT NULL,
+  pagamento TEXT NOT NULL,
+  troco_para REAL,
+  obs TEXT,
+  cupom TEXT,
+  brinde TEXT,
+  carimbo_delta INTEGER NOT NULL DEFAULT 0,
+  origem TEXT,
+  origem_primeira TEXT,
+  criado_em TEXT NOT NULL,
+  dia TEXT NOT NULL,
+  hora INTEGER NOT NULL,
+  aceito_em TEXT,
+  pronto_em TEXT,
+  finalizado_em TEXT,
+  cancelado_motivo TEXT,
+  previsao_min INTEGER,
+  entregador TEXT,
+  usuario_id TEXT,
+  impresso INTEGER NOT NULL DEFAULT 0,
+  whatsapp_status TEXT NOT NULL DEFAULT 'pendente',
+  obs_interna TEXT
+);
+CREATE INDEX IF NOT EXISTS pedidos_dia ON pedidos (dia);
+CREATE INDEX IF NOT EXISTS pedidos_status ON pedidos (status);
+CREATE INDEX IF NOT EXISTS pedidos_tel ON pedidos (cliente_tel);
+CREATE INDEX IF NOT EXISTS pedidos_numero ON pedidos (numero);
+CREATE INDEX IF NOT EXISTS pedidos_criado ON pedidos (criado_em);
+CREATE TABLE IF NOT EXISTS pedido_itens (
+  id TEXT PRIMARY KEY,
+  pedido_id TEXT NOT NULL,
+  produto_id TEXT,
+  nome TEXT NOT NULL,
+  variacao TEXT,
+  opcoes TEXT,
+  qtd INTEGER NOT NULL,
+  preco_unit REAL NOT NULL,
+  total REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS itens_pedido ON pedido_itens (pedido_id);
+CREATE TABLE IF NOT EXISTS eventos (
+  id TEXT PRIMARY KEY,
+  pedido_id TEXT NOT NULL,
+  tipo TEXT NOT NULL,
+  dados TEXT,
+  criado_em TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS eventos_pedido ON eventos (pedido_id);
+CREATE TABLE IF NOT EXISTS auditoria (
+  id TEXT PRIMARY KEY,
+  usuario_id TEXT,
+  acao TEXT NOT NULL,
+  entidade TEXT NOT NULL,
+  entidade_id TEXT,
+  dados TEXT,
+  criado_em TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auditoria_criado ON auditoria (criado_em);
+`;
+
+// Colunas e tabelas acrescentadas depois do primeiro deploy (03/11/2026). Cada uma roda uma vez;
+// "duplicate column"/"already exists" é ignorado para bancos criados já com o SCHEMA completo.
+export const MIGRACOES = [
+  ['001_pedidos_token', 'ALTER TABLE pedidos ADD COLUMN token TEXT'],
+  ['002_pedidos_idem', 'ALTER TABLE pedidos ADD COLUMN idem TEXT'],
+  ['002b_pedidos_idem_idx', 'CREATE UNIQUE INDEX IF NOT EXISTS pedidos_idem ON pedidos (idem)'],
+  ['003_pedidos_carimbo', 'ALTER TABLE pedidos ADD COLUMN carimbo_delta INTEGER NOT NULL DEFAULT 0'],
+  ['004_pedidos_previsao', 'ALTER TABLE pedidos ADD COLUMN previsao_min INTEGER'],
+  ['005_pedidos_entregador', 'ALTER TABLE pedidos ADD COLUMN entregador TEXT'],
+  ['006_pedidos_complemento', 'ALTER TABLE pedidos ADD COLUMN complemento TEXT'],
+  ['007_pedidos_referencia', 'ALTER TABLE pedidos ADD COLUMN referencia TEXT'],
+  ['008_clientes_complemento', 'ALTER TABLE clientes ADD COLUMN complemento TEXT'],
+  ['009_clientes_referencia', 'ALTER TABLE clientes ADD COLUMN referencia TEXT'],
+  ['010_produtos_esgotado_em', 'ALTER TABLE produtos ADD COLUMN esgotado_em TEXT'],
+  ['011_opcoes_esgotado_em', 'ALTER TABLE opcoes ADD COLUMN esgotado_em TEXT'],
+  ['012_contador_pedido', "INSERT INTO contador (chave, n) SELECT 'pedido', COALESCE(MAX(numero), 0) FROM pedidos WHERE NOT EXISTS (SELECT 1 FROM contador WHERE chave = 'pedido')"],
+  // só SQLite (randomblob); no Postgres os tokens já vêm do export, por isso é opcional
+  ['013_pedidos_token_preenche', "UPDATE pedidos SET token = substr(lower(hex(randomblob(6))), 1, 12) WHERE token IS NULL", true],
+];
+
+export async function instalar(db) {
+  await db.exec(SCHEMA);
+  const feitas = new Set((await db.all('SELECT id FROM migracoes')).map((m) => m.id));
+  for (const [id, sql, opcional] of MIGRACOES) {
+    if (feitas.has(id)) continue;
+    try { await db.run(sql); } catch (e) { if (!opcional && !/duplicate column|already exists/i.test(String(e))) throw e; }
+    await db.run('INSERT INTO migracoes (id, aplicado_em) VALUES (?, ?)', [id, new Date().toISOString()]);
+  }
+  await db.run("INSERT INTO contador (chave, n) SELECT 'pedido', 0 WHERE NOT EXISTS (SELECT 1 FROM contador WHERE chave = 'pedido')");
+}
+
+export const TABELAS = ['usuarios', 'config', 'contador', 'bairros', 'categorias', 'produtos', 'variacoes', 'grupos_opcoes', 'opcoes', 'fotos', 'cupons', 'clientes', 'pedidos', 'pedido_itens', 'eventos', 'auditoria'];

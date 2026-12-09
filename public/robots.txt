@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /apresentacao/
+Disallow: /design-system/
+Disallow: /conteudo/
+Disallow: /checklist/
+Disallow: /contrato/
+Sitemap: https://onigiri-da-ilha.pages.dev/sitemap.xml

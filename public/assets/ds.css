@@ -1,0 +1,108 @@
+/* =========================================================
+   MARÉ — design system da Onigiri da Ilha
+   "O sabor do Japão, a alma do Havaí."
+   Fonte única de tokens: site, cardápio, pedido, painel e proposta.
+   Os nomes antigos (--mata, --brasa, --pano…) continuam valendo como aliases,
+   porque o cardápio e o painel herdados do sistema base usam esses nomes.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Zen+Maru+Gothic:wght@700&display=swap');
+
+:root{
+  /* --- cor: tirada do logo (sol, onda, hibisco, folhagem) e das fotos (prato turquesa, esteira, nori) --- */
+  --abismo:#0E3B43;      /* azul-petróleo do letreiro "ONIGIRI" — texto forte e fundo escuro */
+  --abismo-2:#082A30;
+  --mar:#1597A8;         /* turquesa da onda — links, selos, destaque frio */
+  --mar-claro:#7FD3D0;   /* prato turquesa das fotos */
+  --espuma:#E3F5F3;
+  --sol:#F5B21B;         /* sol do logo — preço, promoção, marca-texto */
+  --sol-claro:#FFD66B;
+  --hibisco:#E8434A;     /* hibisco vermelho — ação principal (pedir) */
+  --hibisco-2:#C72E36;
+  --folha:#2E8B57;       /* folhagem — confirmação, "aberto agora" */
+  --arroz:#FBF7EE;       /* arroz/areia — fundo claro */
+  --areia:#F2E8D5;
+  --bambu:#B9894E;       /* esteira de bambu */
+  --nori:#0A1F24;        /* alga — o "preto" da casa */
+  --zap:#25D366;
+
+  /* aliases do sistema base (não remover: cardápio, pedido e painel usam) */
+  --mata:var(--abismo); --mata-2:var(--abismo-2); --selo:var(--mar);
+  --ouro:var(--sol); --ouro-claro:var(--sol-claro); --milho:var(--sol-claro);
+  --brasa:var(--hibisco); --brasa-2:var(--hibisco-2);
+  --pano:var(--arroz); --pano-2:var(--areia); --madeira:var(--bambu);
+  --cafe:#12343B; --ferro:var(--nori);
+
+  /* --- tipo --- */
+  --f-display:'Kaushan Script','Brush Script MT',cursive;          /* o pincel do "Cardápio" e do "da Ilha" */
+  --f-marca:'Barlow Condensed','Arial Narrow',sans-serif;          /* nomes de sabor, eyebrow, preço (como na arte do cardápio) */
+  --f-texto:'Nunito Sans',system-ui,sans-serif;                    /* leitura: arredondada, amigável */
+  --f-mao:'Kaushan Script',cursive;                                /* recados à mão: "aloha!" */
+  --f-jp:'Zen Maru Gothic',sans-serif;                             /* kana decorativo: おにぎり */
+
+  /* --- forma --- */
+  --r-s:10px; --r-m:18px; --r-l:28px; --r-pill:999px;
+  --sombra:0 18px 50px rgba(8,42,48,.22);
+  --sombra-brasa:0 16px 40px rgba(232,67,74,.33);
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+  /* faixa de ondas (substitui o xadrez do sistema base) */
+  --onda:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'><path d='M0 9 Q10 1 20 9 T40 9 T60 9 T80 9' fill='none' stroke='%231597A8' stroke-width='3' stroke-linecap='round'/><path d='M0 15 Q10 7 20 15 T40 15 T60 15 T80 15' fill='none' stroke='%237FD3D0' stroke-width='2.4' stroke-linecap='round'/></svg>");
+  --xadrez:var(--onda);
+}
+
+[hidden]{display:none!important}
+
+/* ---------- utilitários de marca ---------- */
+.hl{background:linear-gradient(180deg,transparent 55%,var(--sol-claro) 55% 90%,transparent 90%);padding:0 .08em;color:inherit}
+.s-escuro .hl,.hl-ouro{background:none;color:var(--sol-claro)}
+.eyebrow{font:800 .85rem/1 var(--f-marca);letter-spacing:.22em;text-transform:uppercase;color:var(--mar);display:inline-flex;align-items:center;gap:.8em}
+.eyebrow::before{content:"";width:2.2em;height:3px;border-radius:3px;background:currentColor}
+.s-escuro .eyebrow{color:var(--sol)}
+.t-display{font-family:var(--f-display);font-weight:400;line-height:1.05;letter-spacing:0}
+.mao{font-family:var(--f-mao);color:var(--hibisco);line-height:1}
+.s-escuro .mao{color:var(--sol-claro)}
+.jp{font-family:var(--f-jp);letter-spacing:.08em}
+.grao{position:absolute;inset:0;background-image:var(--grao);opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+.xadrez,.onda{height:18px;background:var(--onda) repeat-x center/80px 18px,var(--arroz)}
+.costura{outline:2px dashed currentColor;outline-offset:-10px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:800 1rem/1 var(--f-texto);letter-spacing:.01em;
+  padding:1.05em 1.6em;border-radius:var(--r-pill);border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;
+  background:var(--hibisco);color:#fff;box-shadow:var(--sombra-brasa);position:relative}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:1.3em;height:1.3em;flex:none}
+.btn-ouro,.btn-sol{background:var(--sol);color:var(--nori);box-shadow:0 14px 34px rgba(245,178,27,.35)}
+.btn-mar{background:var(--mar);color:#fff;box-shadow:0 14px 34px rgba(21,151,168,.3)}
+.btn-zap{background:var(--zap);color:#073b1d;box-shadow:0 14px 34px rgba(37,211,102,.3)}
+.btn-linha{background:transparent;color:inherit;box-shadow:none;outline:2px solid currentColor;outline-offset:-2px}
+
+/* ---------- selo (como o "30 g de proteína" da arte) ---------- */
+.selo{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;
+  background:var(--mar);color:#fff;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--mar),var(--sombra);transform:rotate(-8deg)}
+.selo::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55)}
+.selo b{display:block;font:800 2.6rem/.9 var(--f-marca)}
+.selo small{display:block;font:800 .66rem/1.15 var(--f-marca);letter-spacing:.14em;text-transform:uppercase;margin-top:.3em}
+.selo-brasa,.selo-sol{background:var(--sol);color:var(--abismo);box-shadow:0 0 0 6px #fff,0 0 0 8px var(--sol),var(--sombra)}
+
+/* ---------- cartões, preço ---------- */
+.card{background:#fff;border-radius:var(--r-l);padding:28px;box-shadow:0 1px 0 rgba(14,59,67,.06),0 18px 40px rgba(14,59,67,.08);position:relative}
+.card-pano{background:var(--arroz);outline:2px dashed rgba(21,151,168,.35);outline-offset:-10px}
+.preco{font:800 1.4rem/1 var(--f-marca);color:var(--abismo);letter-spacing:.01em}
+.preco small{font:600 .62em var(--f-texto);color:var(--bambu)}
+.preco s{font-size:.7em;color:#8a9a9c;font-weight:700;margin-right:.3em}
+.etiqueta{display:inline-block;font:800 .72rem/1 var(--f-marca);letter-spacing:.12em;text-transform:uppercase;padding:.5em .85em;border-radius:var(--r-pill);background:var(--espuma);color:var(--abismo)}
+.etiqueta-brasa{background:var(--hibisco);color:#fff}
+.etiqueta-ouro{background:var(--sol);color:var(--nori)}
+
+/* ---------- seções ---------- */
+.s-claro{background:var(--arroz);color:var(--cafe)}
+.s-escuro{background:var(--abismo);color:var(--arroz)}
+.s-ferro{background:var(--nori);color:var(--arroz)}
+.s-brasa{background:var(--hibisco);color:#fff}
+.s-mar{background:var(--mar);color:#fff}
+
+/* ---------- logo ---------- */
+.brasao,[data-brasao]{display:block}
+[data-brasao] img{border-radius:50%;box-shadow:0 0 0 3px #fff}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,57 @@
+/assets/*
+  Cache-Control: public, max-age=604800
+/apresentacao/*
+  X-Robots-Tag: noindex, nofollow
+/design-system/*
+  X-Robots-Tag: noindex, nofollow
+/conteudo/*
+  X-Robots-Tag: noindex, nofollow
+/checklist/*
+  X-Robots-Tag: noindex, nofollow
+/contrato/*
+  X-Robots-Tag: noindex, nofollow
+# fotos e vídeos por slot (pecas/fotos_site.py): mesmo nome quando a foto muda, então cache curto
+/assets/fotos/site/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/assets/video/site/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/assets/site.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/assets/site.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/assets/ds.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/assets/rastreio.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/checklist/fotos/*
+  X-Robots-Tag: noindex, nofollow
+# segurança básica em tudo
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+# sistema de cardápio: painel e acompanhamento fora dos buscadores e de iframes
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+/pedido/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+/cardapio/*
+  X-Frame-Options: DENY
+/admin/admin.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/admin/admin.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/admin/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache

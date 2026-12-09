@@ -1,0 +1,156 @@
+/* Site da Onigiri da Ilha. Tokens em ds.css. Celular primeiro. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 1.05rem/1.6 var(--f-texto);color:var(--cafe);background:var(--arroz);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;color:inherit}
+h2{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--f-marca);letter-spacing:-.005em;text-transform:none}
+h2 .t-display{font-size:1.08em;color:var(--hibisco);display:inline-block}
+.s-escuro h2 .t-display,.s-mar h2 .t-display{color:var(--sol-claro)}
+h3{font:800 1.45rem/1.1 var(--f-marca)}
+.in{width:min(1160px,100% - 40px);margin:0 auto}
+section{padding:clamp(64px,10vw,120px) 0;position:relative;overflow:hidden}
+.tit{max-width:720px;margin-bottom:44px}
+.tit h2{margin:.35em 0 .3em}
+.tit p{font-size:1.1rem;opacity:.9}
+.btn-peq{padding:.8em 1.2em;font-size:.92rem}
+
+/* ---------- topo ---------- */
+.topo{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(14,59,67,.08);transition:box-shadow .2s}
+.topo.rolou{box-shadow:0 8px 30px rgba(14,59,67,.1)}
+.topo .in{display:flex;align-items:center;gap:20px;height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem/1 var(--f-marca);color:var(--abismo);margin-right:auto}
+.marca img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 4px 14px rgba(14,59,67,.18)}
+.marca em{font:400 1.25rem/1 var(--f-display);color:var(--mar);font-style:normal}
+.topo nav{display:flex;gap:26px}
+.topo nav a{text-decoration:none;font:700 .98rem/1 var(--f-texto);color:var(--abismo);opacity:.8}
+.topo nav a:hover{opacity:1;color:var(--mar)}
+@media (max-width:860px){.topo nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero-sol{position:absolute;width:720px;height:720px;border-radius:50%;right:-180px;top:-260px;background:radial-gradient(circle,var(--sol-claro) 0,rgba(255,214,107,.35) 45%,transparent 70%);pointer-events:none}
+.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.hero h1{margin:.45em 0 .4em;color:var(--abismo)}
+.hero h1 .t-display{display:block;font-size:clamp(2.7rem,7vw,5rem)}
+.hero h1 .l2{color:var(--mar)}
+.hero h1 .hl{color:var(--hibisco)}
+.lead{font-size:clamp(1.08rem,1.8vw,1.25rem);max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+.ctas .btn-linha{color:var(--abismo)}
+.promo{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;font-weight:700;margin:0}
+.promo s{opacity:.55}
+.promo b{font:800 1.35rem/1 var(--f-marca);color:var(--hibisco)}
+.hero-foto{margin:0;position:relative;justify-self:center;max-width:460px}
+.hero-foto img{border-radius:220px 220px var(--r-l) var(--r-l);box-shadow:var(--sombra);aspect-ratio:4/5;object-fit:cover}
+.hero-foto .selo{position:absolute;left:-46px;bottom:56px}
+.kana{position:absolute;right:-14px;top:24px;writing-mode:vertical-rl;font-size:1.6rem;color:var(--abismo);background:#fff;padding:14px 8px;border-radius:var(--r-pill);box-shadow:var(--sombra)}
+@media (max-width:860px){
+  .hero .in{grid-template-columns:1fr;gap:36px}
+  .hero-foto{max-width:340px}
+  .hero-foto .selo{left:-18px;bottom:24px;width:110px;height:110px}
+  .hero-foto .selo b{font-size:2.1rem}
+  .kana{right:-8px}
+}
+
+/* ---------- faixa ---------- */
+.faixa{background:var(--abismo);color:var(--arroz);overflow:hidden;padding:16px 0;border-block:4px solid var(--sol)}
+.rolo{display:flex;gap:28px;width:max-content;animation:rolo 32s linear infinite;font:800 1.15rem/1 var(--f-marca);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
+.rolo i{font-style:normal}
+@keyframes rolo{to{transform:translateX(-50%)}}
+
+/* ---------- sabores ---------- */
+.lista-sabores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.lista-sabores li{background:#fff;border-radius:var(--r-l);padding:24px 20px 22px;position:relative;box-shadow:0 14px 34px rgba(14,59,67,.08);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.lista-sabores li:hover{transform:translateY(-6px) rotate(-1deg)}
+.lista-sabores li::before{counter-increment:s;content:"0" counter(s);font:800 .85rem/1 var(--f-marca);color:var(--c);letter-spacing:.1em}
+.lista-sabores b{font:800 1.6rem/1.05 var(--f-marca);color:var(--abismo)}
+.lista-sabores span{font-size:.95rem;opacity:.85}
+.lista-sabores em{margin-top:auto;padding-top:10px;font:400 1.1rem/1 var(--f-display);color:var(--hibisco)}
+.sabores-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
+.sabores-cta p{margin:0;opacity:.8}
+@media (max-width:980px){.lista-sabores{grid-template-columns:repeat(2,1fr)}.lista-sabores li:last-child{grid-column:1/-1}}
+
+/* ---------- crocante ---------- */
+.crocante .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;position:relative}
+.foto-emb{margin:0}
+.foto-emb img{border-radius:var(--r-l);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-3deg);aspect-ratio:4/5;object-fit:cover}
+.crocante h2{margin:.35em 0 .4em}
+.passos-abrir{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.passos-abrir li{display:flex;align-items:center;gap:14px;font-weight:700}
+.passos-abrir b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--hibisco);color:#fff;font:800 1.2rem/1 var(--f-marca)}
+@media (max-width:860px){.crocante .in{grid-template-columns:1fr;gap:36px}.foto-emb{max-width:360px}}
+
+/* ---------- momentos ---------- */
+.grade-momentos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grade-momentos article{background:var(--espuma);border-radius:var(--r-l);padding:26px 22px}
+.grade-momentos .ic{font-size:2rem}
+.grade-momentos h3{margin:.4em 0 .3em;color:var(--abismo)}
+.grade-momentos p{margin:0;font-size:.97rem}
+@media (max-width:980px){.grade-momentos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grade-momentos{grid-template-columns:1fr}}
+
+/* ---------- empresas (B2B) ---------- */
+.empresas{background:linear-gradient(180deg,var(--mar) 0,#0F7F8E 100%)}
+.empresas::before{content:"";position:absolute;inset:auto 0 0;height:120px;background:var(--onda) repeat-x bottom/120px 27px;opacity:.25}
+.grade-b2b{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.grade-b2b .card{color:var(--cafe);display:flex;flex-direction:column;gap:10px}
+.grade-b2b h3{color:var(--abismo);font-size:1.7rem}
+.grade-b2b p{margin:0}
+.grade-b2b ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-weight:700;font-size:.95rem}
+.grade-b2b li::before{content:"🍙";margin-right:8px}
+.grade-b2b .etiqueta{align-self:flex-start}
+@media (max-width:980px){.grade-b2b{grid-template-columns:1fr}}
+.orcamento{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;color:var(--cafe);position:relative}
+.orc-tit{grid-column:1/-1}
+.orc-tit h3 .t-display{font-size:2.1rem;color:var(--abismo);font-weight:400}
+.orc-tit p{margin:.3em 0 0}
+.orcamento label{display:flex;flex-direction:column;gap:6px;font:800 .82rem/1 var(--f-marca);letter-spacing:.08em;text-transform:uppercase;color:var(--abismo)}
+.orcamento input,.orcamento select,.orcamento textarea{font:500 1rem/1.3 var(--f-texto);padding:.85em 1em;border-radius:14px;border:2px solid #dfe9e8;background:var(--arroz);color:var(--cafe);text-transform:none;letter-spacing:0}
+.orcamento input:focus,.orcamento select:focus,.orcamento textarea:focus{outline:none;border-color:var(--mar)}
+.orcamento .larga{grid-column:1/-1}
+.orcamento label,.orcamento input,.orcamento select,.orcamento textarea{min-width:0;width:100%}
+@media (max-width:520px){.orcamento{padding:22px 18px}}
+.orcamento .msg{margin:0;grid-column:1/-1;font-weight:700;color:var(--hibisco)}
+@media (max-width:760px){.orcamento{grid-template-columns:1fr}}
+
+/* ---------- como pedir ---------- */
+.passos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.passos li{background:#fff;border-radius:var(--r-l);padding:30px 26px;box-shadow:0 14px 34px rgba(14,59,67,.07)}
+.passos b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--sol);color:var(--abismo);font:800 1.6rem/1 var(--f-marca);margin-bottom:16px}
+.passos h3{color:var(--abismo)}
+.passos p{margin:.5em 0 0}
+.horario{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.horario .h{margin:.5em 0 0;font-size:1.35rem}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* ---------- instagram ---------- */
+.insta{padding-top:0}
+.insta .in{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center;background:#fff;border-radius:var(--r-l);padding:28px;box-shadow:0 14px 34px rgba(14,59,67,.07)}
+.insta img{border-radius:var(--r-m);aspect-ratio:1;object-fit:cover}
+.insta .mao{font-size:2.6rem}
+.insta h2{margin:.15em 0 .3em;color:var(--abismo)}
+.insta .btn-linha{color:var(--abismo);margin-top:8px}
+@media (max-width:760px){.insta .in{grid-template-columns:1fr}}
+
+/* ---------- rodapé ---------- */
+.onda{height:18px}
+.rodape{padding:56px 0 28px}
+.rodape .in{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.r-marca{display:flex;gap:16px;align-items:center}
+.r-marca img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.r-marca p{font:400 1.3rem/1.25 var(--f-display);color:var(--sol-claro);margin:0}
+.rodape h4{font:800 .85rem/1 var(--f-marca);letter-spacing:.18em;text-transform:uppercase;color:var(--sol);margin:0 0 10px}
+.rodape p{margin:0;opacity:.9}
+.rodape a{color:var(--arroz)}
+.rodape .cp{width:min(1160px,100% - 40px);margin:36px auto 0;font-size:.85rem;opacity:.65}
+@media (max-width:860px){.rodape .in{grid-template-columns:1fr 1fr}.r-marca{grid-column:1/-1}}
+
+/* ---------- botão flutuante ---------- */
+.flutua{position:fixed;right:18px;bottom:18px;z-index:30;padding:.9em 1.2em;transform:translateY(120px);transition:transform .3s}
+.flutua.on{transform:none}
+
+/* ---------- revelar ao rolar ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}

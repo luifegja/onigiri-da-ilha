@@ -1,0 +1,15 @@
+name = "onigiri-da-ilha"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# rate limit do login
+[[kv_namespaces]]
+binding = "KV"
+id = "389dc0475258408fae450f8bcdd64f77"
+
+# sistema de cardápio (api/): pedidos, produtos, clientes
+[[d1_databases]]
+binding = "DB"
+database_name = "onigiri"
+database_id = "590a6d96-bda6-4073-9a34-2e94f7234ff0"

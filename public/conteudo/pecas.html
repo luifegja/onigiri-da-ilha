@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Peças · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+/* Matriz das peças de conteúdo. Cada <section class="peca"> vira um PNG (testes/render_pecas.py).
+   Linguagem: foto real impressa + fita crepe + etiqueta de konbini + recado à mão. Nada de degradê brilhante. */
+*{box-sizing:border-box;margin:0}
+body{background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:var(--f-texto)}
+.peca{position:relative;overflow:hidden;width:1080px;height:1350px;flex:none;color:var(--nori)}
+.peca.st{height:1920px}
+.peca::after{content:"";position:absolute;inset:0;background:var(--grao);mix-blend-mode:multiply;opacity:.16;pointer-events:none;z-index:50}
+.b-arroz{background:var(--arroz)}.b-areia{background:var(--areia)}.b-abismo{background:var(--abismo);color:var(--arroz)}
+.b-sol{background:var(--sol)}.b-hib{background:var(--hibisco);color:#fff}.b-mar{background:var(--mar);color:#fff}
+
+/* foto impressa com fita */
+.papel{position:absolute;background:#fff;padding:20px 20px 64px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 28px 50px rgba(8,42,48,.28)}
+.papel img{display:block;width:100%;height:100%;object-fit:cover}
+.papel figcaption{position:absolute;left:24px;right:24px;bottom:14px;font:400 34px/1 var(--f-mao);color:var(--abismo)}
+.fita{position:absolute;width:200px;height:54px;background:rgba(240,224,180,.82);z-index:3;
+  clip-path:polygon(2% 8%,10% 0,20% 9%,32% 1%,45% 7%,58% 0,70% 8%,83% 1%,96% 6%,100% 92%,88% 100%,76% 93%,63% 100%,50% 92%,38% 100%,25% 93%,12% 100%,0 94%)}
+
+/* etiqueta de konbini */
+.etq{position:absolute;background:#fff;color:var(--nori);border:4px solid var(--nori);width:420px;font-family:var(--f-marca);z-index:4}
+.etq .top{display:flex;justify-content:space-between;align-items:center;background:var(--nori);color:#fff;padding:8px 16px;font:800 22px/1 var(--f-marca);letter-spacing:.14em}
+.etq .top .jp{font:700 24px/1 var(--f-jp);letter-spacing:.05em}
+.etq .nm{padding:14px 18px 2px;font:800 46px/1 var(--f-marca);text-transform:uppercase}
+.etq .ds{padding:0 18px;font:600 22px/1.25 var(--f-texto);color:#3a5258}
+.etq .pr{display:flex;align-items:flex-end;justify-content:space-between;padding:10px 18px 14px}
+.etq .pr b{font:800 84px/.85 var(--f-marca)}.etq .pr b small{font-size:40px;vertical-align:top;margin-right:4px}
+.etq .pr s{font:700 30px/1 var(--f-marca);color:#8a9a9d}
+.cod{height:62px;width:150px;background:repeating-linear-gradient(90deg,var(--nori) 0 3px,transparent 3px 5px,var(--nori) 5px 6px,transparent 6px 10px,var(--nori) 10px 14px,transparent 14px 16px)}
+.etq .rodape{border-top:2px dashed var(--nori);padding:8px 18px;display:flex;justify-content:space-between;font:700 19px/1 var(--f-marca);letter-spacing:.1em;text-transform:uppercase}
+
+/* tipografia */
+.eb{font:800 30px/1 var(--f-marca);letter-spacing:.2em;text-transform:uppercase}
+.tt{font:800 150px/.86 var(--f-marca);text-transform:uppercase;letter-spacing:-.01em}
+.mao{font-family:var(--f-mao);font-weight:400}
+.jpz{font-family:var(--f-jp);font-weight:700}
+.marca-hl{background:linear-gradient(transparent 58%,var(--sol) 58%,var(--sol) 92%,transparent 92%);padding:0 .08em}
+.pos{position:absolute}
+.pag{position:absolute;right:56px;bottom:48px;font:800 28px/1 var(--f-marca);letter-spacing:.14em;z-index:6}
+.arroba{position:absolute;left:56px;bottom:48px;font:800 28px/1 var(--f-marca);letter-spacing:.08em;z-index:6;display:flex;gap:14px;align-items:center}
+.arroba img{width:56px;height:56px;border-radius:50%}
+.seta{position:absolute;z-index:6;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.carimbo{position:absolute;border:5px solid currentColor;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 26px/1.05 var(--f-marca);letter-spacing:.1em;text-transform:uppercase;z-index:7}
+.passo{font:800 300px/.8 var(--f-marca)}
+.cta{position:absolute;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between;background:var(--hibisco);color:#fff;padding:30px 40px;border-radius:999px;font:800 48px/1 var(--f-marca);text-transform:uppercase;letter-spacing:.03em;z-index:6;box-shadow:0 8px 0 var(--hibisco-2)}
+.lista{list-style:none;padding:0}
+.onda-l{position:absolute;left:0;right:0;height:18px;background:var(--onda) repeat-x;background-size:80px 18px}
+.tag-dem{position:absolute;right:56px;top:48px;font:700 20px/1 var(--f-marca);letter-spacing:.14em;text-transform:uppercase;opacity:.6;z-index:6}
+</style>
+</head>
+<body>
+
+<!-- ================= CARROSSEL 1 · Como abrir (orgânico, salvar/compartilhar) ================= -->
+<section class="peca b-sol" id="c1-1">
+  <p class="eb pos" style="left:64px;top:72px">Manual da Ilha · nº 01</p>
+  <h1 class="tt pos" style="left:60px;top:130px;width:980px">Você abre<br>seu onigiri<br><span style="color:var(--hibisco)">errado.</span></h1>
+  <figure class="papel" style="left:470px;top:640px;width:540px;height:640px;transform:rotate(4deg)"><img src="../assets/fotos/embalagem-mar-1200.webp" alt=""><figcaption>repara na fitinha vermelha</figcaption></figure>
+  <i class="fita" style="left:640px;top:612px;transform:rotate(-6deg)"></i>
+  <p class="mao pos" style="left:70px;top:760px;font-size:62px;line-height:1.05;color:var(--abismo);width:400px;transform:rotate(-4deg)">(tá tudo bem,<br>quase todo<br>mundo abre)</p>
+  <svg class="seta" style="left:250px;top:1010px;width:220px;height:140px;stroke:var(--abismo)" viewBox="0 0 220 140"><path d="M8 20 C60 120 140 130 200 96"/><path d="M176 80 L204 94 L182 118"/></svg>
+  <p class="pag">1/5 →</p>
+</section>
+
+<section class="peca b-arroz" id="c1-2">
+  <p class="passo pos" style="left:52px;top:60px;color:var(--hibisco)">1</p>
+  <h2 class="tt pos" style="left:250px;top:110px;font-size:120px">Puxa a<br>fitinha</h2>
+  <p class="pos" style="left:256px;top:350px;width:700px;font:600 38px/1.3 var(--f-texto)">A fita vermelha, de cima pra baixo, até o fim. Sem dó.</p>
+  <figure class="papel" style="left:120px;top:500px;width:620px;height:760px;transform:rotate(-2.5deg)"><img src="../assets/fotos/retrato-embalagem-1200.webp" alt=""><figcaption>essa fita aqui ↑</figcaption></figure>
+  <i class="fita" style="left:330px;top:478px;transform:rotate(3deg)"></i>
+  <div class="carimbo" style="right:70px;top:720px;width:230px;height:230px;color:var(--hibisco);transform:rotate(12deg)">alga<br>seca até<br>agora</div>
+  <p class="pag" style="color:var(--abismo)">2/5</p>
+</section>
+
+<section class="peca b-areia" id="c1-3">
+  <p class="passo pos" style="left:52px;top:60px;color:var(--mar)">2</p>
+  <h2 class="tt pos" style="left:250px;top:110px;font-size:120px">Puxa os<br>lados</h2>
+  <p class="pos" style="left:256px;top:350px;width:720px;font:600 38px/1.3 var(--f-texto)">Um canto de cada vez, pra fora. O plástico sai inteiro e a alga fica.</p>
+  <figure class="papel" style="left:300px;top:540px;width:660px;height:700px;transform:rotate(2deg)"><img src="../assets/fotos/embalagem-sol-1200.webp" alt="" style="object-position:50% 60%"><figcaption>esquerda… direita…</figcaption></figure>
+  <i class="fita" style="left:520px;top:518px;transform:rotate(-4deg)"></i>
+  <svg class="seta" style="left:90px;top:760px;width:230px;height:240px;stroke:var(--abismo)" viewBox="0 0 230 240"><path d="M20 20 C10 120 90 200 210 190"/><path d="M184 170 L212 190 L186 212"/></svg>
+  <p class="pag" style="color:var(--abismo)">3/5</p>
+</section>
+
+<section class="peca b-abismo" id="c1-4">
+  <p class="passo pos" style="left:52px;top:60px;color:var(--sol)">3</p>
+  <h2 class="tt pos" style="left:250px;top:110px;font-size:120px;color:var(--arroz)">Morde.<br><span style="color:var(--sol)">Crec.</span></h2>
+  <p class="pos" style="left:256px;top:350px;width:720px;font:600 38px/1.3 var(--f-texto)">A alga só encontra o arroz agora. Por isso ela chega crocante.</p>
+  <figure class="papel" style="left:110px;top:520px;width:860px;height:700px;transform:rotate(-1.5deg)"><img src="../assets/fotos/nori-areia-1200.webp" alt="" style="object-position:50% 45%"><figcaption>o "crec" é esse barulho aí</figcaption></figure>
+  <i class="fita" style="left:120px;top:500px;transform:rotate(-14deg)"></i><i class="fita" style="left:800px;top:500px;transform:rotate(12deg)"></i>
+  <p class="pag">4/5</p>
+</section>
+
+<section class="peca b-hib" id="c1-5">
+  <p class="eb pos" style="left:64px;top:72px">Agora que você sabe</p>
+  <h2 class="tt pos" style="left:60px;top:130px;font-size:136px">Treina<br>com um<br>dos nossos.</h2>
+  <div class="etq" style="left:560px;top:600px;transform:rotate(-3deg)">
+    <div class="top"><span>ONIGIRI DA ILHA</span><span class="jp">おにぎり</span></div>
+    <div class="nm">Salmão</div><div class="ds">cream cheese ou maionese · alga à parte</div>
+    <div class="pr"><div class="cod"></div><b><small>R$</small>13,90</b></div>
+    <div class="rodape"><span>feito hoje</span><span>Guarujá/SP</span></div>
+  </div>
+  <p class="mao pos" style="left:80px;top:690px;font-size:60px;line-height:1.1;width:440px;transform:rotate(-5deg);color:var(--sol-claro)">entrega todo dia,<br>11h à meia-noite</p>
+  <div class="cta" style="bottom:170px;background:var(--abismo);box-shadow:0 8px 0 var(--nori)"><span>Peça pelo link da bio</span><span>→</span></div>
+  <p class="arroba"><img src="../assets/logo/avatar.png" alt="">@onigiridailhagja</p>
+  <p class="pag">5/5</p>
+</section>
+
+<!-- ================= CARROSSEL 2 · Sabores (orgânico, cardápio) ================= -->
+<section class="peca b-mar" id="c2-1">
+  <p class="jpz pos" style="right:-20px;top:-60px;font-size:330px;line-height:1;color:rgba(255,255,255,.12);writing-mode:vertical-rl">おにぎり</p>
+  <p class="eb pos" style="left:64px;top:72px">Cardápio da Ilha</p>
+  <h1 class="tt pos" style="left:60px;top:130px;font-size:170px">Cinco<br>sabores.<br><span style="color:var(--sol)">Uma mão.</span></h1>
+  <figure class="papel" style="left:120px;top:690px;width:640px;height:580px;transform:rotate(-3deg)"><img src="../assets/fotos/salmao-quadrado-1200.webp" alt=""><figcaption>salmão, o mais pedido</figcaption></figure>
+  <i class="fita" style="left:330px;top:666px;transform:rotate(2deg)"></i>
+  <p class="pag">1/4 →</p>
+</section>
+
+<section class="peca b-arroz" id="c2-2">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--mar)">Escolhe o seu</p>
+  <ul class="lista pos" style="left:64px;top:140px;right:64px">
+    <li style="display:flex;align-items:baseline;gap:24px;border-bottom:3px solid var(--nori);padding:26px 0"><b style="font:800 40px var(--f-marca);color:var(--mar)">01</b><span style="font:800 96px/.9 var(--f-marca);text-transform:uppercase;flex:1">Salmão</span><span class="mao" style="font-size:40px;color:var(--hibisco)">o queridinho</span></li>
+    <li style="display:flex;align-items:baseline;gap:24px;border-bottom:3px solid var(--nori);padding:26px 0"><b style="font:800 40px var(--f-marca);color:var(--mar)">02</b><span style="font:800 96px/.9 var(--f-marca);text-transform:uppercase;flex:1">Atum</span><span class="mao" style="font-size:40px;color:var(--hibisco)">clássico</span></li>
+    <li style="display:flex;align-items:baseline;gap:24px;border-bottom:3px solid var(--nori);padding:26px 0"><b style="font:800 40px var(--f-marca);color:var(--mar)">03</b><span style="font:800 96px/.9 var(--f-marca);text-transform:uppercase;flex:1">Atum spicy</span><span class="mao" style="font-size:40px;color:var(--hibisco)">arde de leve</span></li>
+    <li style="display:flex;align-items:baseline;gap:24px;border-bottom:3px solid var(--nori);padding:26px 0"><b style="font:800 40px var(--f-marca);color:var(--mar)">04</b><span style="font:800 96px/.9 var(--f-marca);text-transform:uppercase;flex:1">Salmão crispy</span><span class="mao" style="font-size:40px;color:var(--hibisco)">tem Doritos</span></li>
+    <li style="display:flex;align-items:baseline;gap:24px;border-bottom:3px solid var(--nori);padding:26px 0"><b style="font:800 40px var(--f-marca);color:var(--mar)">05</b><span style="font:800 96px/.9 var(--f-marca);text-transform:uppercase;flex:1">Skin</span><span class="mao" style="font-size:40px;color:var(--hibisco)">pele grelhada</span></li>
+  </ul>
+  <p class="pos" style="left:64px;top:1100px;width:620px;font:700 34px/1.3 var(--f-texto)">Salmão e atum vêm com <span class="marca-hl">cream cheese ou maionese</span>. Você escolhe no pedido.</p>
+  <div class="carimbo" style="right:80px;top:1040px;width:220px;height:220px;color:var(--abismo);transform:rotate(-10deg)">30 g de<br>proteína<br>cada</div>
+  <p class="pag" style="color:var(--abismo)">2/4</p>
+</section>
+
+<section class="peca b-areia" id="c2-3">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--hibisco)">Pra quem não quer escolher</p>
+  <h2 class="tt pos" style="left:60px;top:130px;font-size:130px">Combo<br>Duo</h2>
+  <figure class="papel" style="left:80px;top:470px;width:520px;height:640px;transform:rotate(-4deg)"><img src="../assets/fotos/embalagem-sol-1200.webp" alt=""></figure>
+  <figure class="papel" style="left:470px;top:560px;width:520px;height:640px;transform:rotate(5deg)"><img src="../assets/fotos/embalagem-mar-1200.webp" alt=""></figure>
+  <i class="fita" style="left:420px;top:540px;transform:rotate(-20deg)"></i>
+  <div class="etq" style="left:560px;top:170px;width:440px;transform:rotate(3deg)">
+    <div class="top"><span>COMBO</span><span class="jp">ふたつ</span></div>
+    <div class="nm">2 onigiris</div><div class="ds">até 2 sabores · sem escolha, vai sortido</div>
+    <div class="pr"><div class="cod"></div><b><small>R$</small>30</b></div>
+  </div>
+  <p class="pag" style="color:var(--abismo)">3/4</p>
+</section>
+
+<section class="peca b-abismo" id="c2-4">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--mar-claro)">Como pedir</p>
+  <h2 class="tt pos" style="left:60px;top:130px;font-size:130px;color:var(--arroz)">Direto<br>com a gente.<br><span style="color:var(--sol)">Sem taxa de app.</span></h2>
+  <ol class="pos" style="left:64px;top:620px;width:940px;padding-left:0;list-style:none;font:700 44px/1.25 var(--f-texto)">
+    <li style="padding:22px 0;border-top:2px dashed rgba(251,247,238,.35)"><b style="font:800 54px var(--f-marca);color:var(--sol);margin-right:18px">1.</b>Abre o link da bio</li>
+    <li style="padding:22px 0;border-top:2px dashed rgba(251,247,238,.35)"><b style="font:800 54px var(--f-marca);color:var(--sol);margin-right:18px">2.</b>Monta o pedido no cardápio</li>
+    <li style="padding:22px 0;border-top:2px dashed rgba(251,247,238,.35);border-bottom:2px dashed rgba(251,247,238,.35)"><b style="font:800 54px var(--f-marca);color:var(--sol);margin-right:18px">3.</b>Confirma no WhatsApp</li>
+  </ol>
+  <p class="mao pos" style="right:70px;top:1110px;font-size:54px;color:var(--mar-claro);transform:rotate(-4deg)">aloha!</p>
+  <p class="arroba"><img src="../assets/logo/avatar.png" alt="">@onigiridailhagja</p>
+  <p class="pag">4/4</p>
+</section>
+
+<!-- ================= CARROSSEL 3 · Eventos e empresas (B2B) ================= -->
+<section class="peca b-abismo" id="c3-1">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--sol)">Para eventos e empresas</p>
+  <h1 class="tt pos" style="left:60px;top:130px;font-size:160px;color:var(--arroz)">Coffee<br>break sem<br><span style="color:var(--sol)">farelo.</span></h1>
+  <div class="pos" style="left:80px;top:720px;display:grid;grid-template-columns:repeat(4,200px);gap:22px;transform:rotate(-2deg)">
+    <img src="../assets/fotos/embalagem-sol-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff" alt=""><img src="../assets/fotos/embalagem-mar-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff" alt=""><img src="../assets/fotos/retrato-embalagem-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff" alt=""><img src="../assets/fotos/embalagem-sol-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff;transform:scaleX(-1)" alt="">
+    <img src="../assets/fotos/embalagem-mar-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff;transform:scaleX(-1)" alt=""><img src="../assets/fotos/retrato-embalagem-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff;transform:scaleX(-1)" alt=""><img src="../assets/fotos/embalagem-sol-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff" alt=""><img src="../assets/fotos/embalagem-mar-600.webp" style="width:200px;height:250px;object-fit:cover;border:8px solid #fff" alt="">
+  </div>
+  <p class="mao pos" style="left:70px;top:1240px;font-size:48px;color:var(--mar-claro);transform:rotate(-3deg)">embalado um a um</p>
+  <p class="pag">1/4 →</p>
+</section>
+
+<section class="peca b-arroz" id="c3-2">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--mar)">Por que funciona</p>
+  <div class="pos" style="left:64px;top:150px;right:64px;display:grid;gap:30px">
+    <div style="display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;border-top:4px solid var(--nori);padding-top:26px"><b style="font:800 120px/.8 var(--f-marca);color:var(--hibisco)">01</b><div><h3 style="font:800 66px/1 var(--f-marca);text-transform:uppercase">Sem talher</h3><p style="font:600 34px/1.3 var(--f-texto);margin-top:10px">Come em pé, entre uma conversa e outra. Não suja a mão.</p></div></div>
+    <div style="display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;border-top:4px solid var(--nori);padding-top:26px"><b style="font:800 120px/.8 var(--f-marca);color:var(--hibisco)">02</b><div><h3 style="font:800 66px/1 var(--f-marca);text-transform:uppercase">Porção certa</h3><p style="font:600 34px/1.3 var(--f-texto);margin-top:10px">Um onigiri por pessoa resolve o lanche. Dois, o almoço.</p></div></div>
+    <div style="display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;border-top:4px solid var(--nori);padding-top:26px"><b style="font:800 120px/.8 var(--f-marca);color:var(--hibisco)">03</b><div><h3 style="font:800 66px/1 var(--f-marca);text-transform:uppercase">Chega pronto</h3><p style="font:600 34px/1.3 var(--f-texto);margin-top:10px">Embalado e etiquetado. É só abrir a caixa e servir.</p></div></div>
+  </div>
+  <figure class="papel" style="left:580px;top:900px;width:400px;height:300px;padding:14px 14px 14px;transform:rotate(4deg)"><img src="../assets/fotos/embalagem-sol-600.webp" alt="" style="object-position:50% 40%"></figure>
+  <i class="fita" style="left:700px;top:882px;width:150px;transform:rotate(-5deg)"></i>
+  <p class="mao pos" style="left:80px;top:1000px;font-size:50px;color:var(--mar);transform:rotate(-4deg)">e ninguém precisa de prato</p>
+  <p class="pag" style="color:var(--abismo)">2/4</p>
+</section>
+
+<section class="peca b-sol" id="c3-3">
+  <p class="eb pos" style="left:64px;top:72px">Kits sob encomenda</p>
+  <div class="etq" style="left:70px;top:160px;width:600px;transform:rotate(-2deg)"><div class="top"><span>KIT FESTA</span><span class="jp">パーティー</span></div><div class="nm">25 unidades</div><div class="ds">aniversário, reunião, confraternização</div><div class="pr"><div class="cod"></div><b><small>R$</small>325</b></div></div>
+  <div class="etq" style="left:400px;top:560px;width:600px;transform:rotate(2.5deg)"><div class="top"><span>KIT EVENTO</span><span class="jp">イベント</span></div><div class="nm">50 unidades</div><div class="ds">coffee break, workshop, academia</div><div class="pr"><div class="cod"></div><b><small>R$</small>600</b></div></div>
+  <div class="etq" style="left:90px;top:950px;width:600px;transform:rotate(-1.5deg)"><div class="top"><span>KIT CORPORATIVO</span><span class="jp">かいしゃ</span></div><div class="nm">100 unidades</div><div class="ds">empresas · entrega agendada</div><div class="pr"><div class="cod"></div><b><small>R$</small>1.150</b></div></div>
+  <p class="mao pos" style="right:70px;top:1110px;font-size:46px;width:300px;line-height:1.1;transform:rotate(-6deg);color:var(--abismo)">pedido com<br>24 h de antecedência</p>
+  <p class="pag">3/4</p>
+</section>
+
+<section class="peca b-mar" id="c3-4">
+  <p class="eb pos" style="left:64px;top:72px">Orçamento</p>
+  <h2 class="tt pos" style="left:60px;top:130px;font-size:140px">Manda a data<br>e quantas<br><span style="color:var(--sol)">pessoas.</span></h2>
+  <p class="pos" style="left:64px;top:660px;width:900px;font:700 42px/1.35 var(--f-texto)">A gente responde no WhatsApp com sabores, quantidade e entrega. Também atendemos academias, cafés e quiosques que querem revender.</p>
+  <div class="cta" style="bottom:200px;background:var(--sol);color:var(--nori);box-shadow:0 8px 0 #c98f0c"><span>Pedir orçamento</span><span>→</span></div>
+  <p class="arroba"><img src="../assets/logo/avatar.png" alt="">@onigiridailhagja</p>
+  <p class="pag">4/4</p>
+</section>
+
+<!-- ================= ANÚNCIOS (pago) ================= -->
+<section class="peca b-areia" id="a1">
+  <figure class="papel" style="left:60px;top:60px;width:960px;height:860px;transform:rotate(-1.2deg)"><img src="../assets/fotos/salmao-prato-sol-1200.webp" alt="" style="object-position:50% 55%"></figure>
+  <i class="fita" style="left:440px;top:40px;transform:rotate(2deg)"></i>
+  <div class="etq" style="left:560px;top:760px;width:440px;transform:rotate(3deg)"><div class="top"><span>ALMOÇO</span><span class="jp">おにぎり</span></div><div class="nm">Salmão</div><div class="ds">feito hoje · 30 g de proteína</div><div class="pr"><div><s>R$ 16,50</s><div class="cod" style="margin-top:8px;width:120px"></div></div><b><small>R$</small>13,90</b></div></div>
+  <h2 class="tt pos" style="left:60px;top:960px;font-size:118px;width:560px">Almoço<br>que cabe<br>na mão.</h2>
+  <p class="arroba" style="left:auto;right:56px"><img src="../assets/logo/avatar.png" alt="">Guarujá · entrega todo dia</p>
+</section>
+
+<section class="peca st b-hib" id="a2">
+  <p class="eb pos" style="left:70px;top:250px">Primeiro pedido?</p>
+  <h2 class="tt pos" style="left:64px;top:310px;font-size:200px">Aloha.<br><span style="color:var(--sol-claro)">Brinde</span><br>na caixa.</h2>
+  <figure class="papel" style="left:150px;top:900px;width:780px;height:640px;transform:rotate(3deg)"><img src="../assets/fotos/salmao-hibisco-1200.webp" alt=""></figure>
+  <i class="fita" style="left:450px;top:880px;transform:rotate(-3deg)"></i>
+  <div class="pos" style="left:70px;top:1580px;background:#fff;color:var(--nori);border:4px dashed var(--nori);padding:18px 30px;font:800 46px/1 var(--f-marca);letter-spacing:.12em;transform:rotate(-2deg)">CUPOM: ALOHA</div>
+  <p class="mao pos" style="right:70px;top:1590px;font-size:44px;color:#fff;transform:rotate(-4deg)">shoyu + hashi</p>
+  <p class="pos" style="left:0;right:0;bottom:130px;text-align:center;font:800 34px/1 var(--f-marca);letter-spacing:.14em;text-transform:uppercase">↑ arrasta pra pedir</p>
+</section>
+
+<section class="peca b-abismo" id="a3">
+  <p class="eb pos" style="left:64px;top:72px;color:var(--sol)">Eventos no Guarujá</p>
+  <h2 class="tt pos" style="left:60px;top:130px;font-size:150px;color:var(--arroz)">50 onigiris.<br><span style="color:var(--sol)">Zero talher.</span></h2>
+  <figure class="papel" style="left:90px;top:520px;width:600px;height:640px;transform:rotate(-3deg)"><img src="../assets/fotos/embalagem-sol-1200.webp" alt=""><figcaption>embalado um a um</figcaption></figure>
+  <i class="fita" style="left:280px;top:500px;transform:rotate(4deg)"></i>
+  <div class="carimbo" style="right:80px;top:600px;width:280px;height:280px;color:var(--sol);transform:rotate(10deg)">kit evento<br><span style="font-size:64px">R$ 600</span><br>50 un.</div>
+  <div class="cta" style="bottom:70px;left:600px;right:56px;font-size:38px;padding:26px 32px"><span>Orçamento</span><span>→</span></div>
+</section>
+
+<section class="peca st b-sol" id="a4">
+  <p class="eb pos" style="left:70px;top:250px">Para empresas</p>
+  <h2 class="tt pos" style="left:64px;top:310px;font-size:180px">A reunião<br>das 15h<br>agradece.</h2>
+  <figure class="papel" style="left:110px;top:910px;width:520px;height:620px;transform:rotate(-4deg)"><img src="../assets/fotos/embalagem-mar-1200.webp" alt=""></figure>
+  <figure class="papel" style="left:470px;top:1000px;width:500px;height:560px;transform:rotate(5deg)"><img src="../assets/fotos/salmao-areia-1200.webp" alt=""></figure>
+  <i class="fita" style="left:440px;top:990px;transform:rotate(-18deg)"></i>
+  <p class="mao pos" style="left:80px;top:1620px;font-size:52px;color:var(--abismo);transform:rotate(-3deg)">coffee break · recorrência · kit 100</p>
+  <p class="pos" style="left:0;right:0;bottom:130px;text-align:center;font:800 34px/1 var(--f-marca);letter-spacing:.14em;text-transform:uppercase">↑ pede orçamento no WhatsApp</p>
+</section>
+
+<!-- ================= Capas de Reels (9:16) ================= -->
+<section class="peca st b-abismo" id="r-capa">
+  <figure class="papel" style="left:90px;top:330px;width:900px;height:1160px;transform:rotate(-2deg)"><img src="../assets/fotos/embalagem-sol-1200.webp" alt=""></figure>
+  <i class="fita" style="left:440px;top:310px;transform:rotate(3deg)"></i>
+  <h2 class="tt pos" style="left:64px;top:1500px;font-size:170px;color:var(--arroz)">Puxa.<br><span style="color:var(--sol)">Crec.</span></h2>
+  <p class="mao pos" style="right:80px;top:1620px;font-size:56px;color:var(--mar-claro);transform:rotate(-6deg)">em 3 passos</p>
+</section>
+
+</body>
+</html>

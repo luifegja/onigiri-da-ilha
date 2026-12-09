@@ -1,0 +1,234 @@
+{
+ "perfil": {
+  "usuario": "onigiridailhagja",
+  "nome": "Onigiri da Ilha",
+  "categoria": "Restaurante japonês",
+  "bio": [
+   "O sabor do Japão, a alma do Havaí 🌺🍙",
+   "Delivery todo dia, 11h à meia-noite · Guarujá/SP",
+   "Kits para eventos e empresas 👇"
+  ],
+  "link": "onigiri-da-ilha.pages.dev/cardapio",
+  "seguidores": "248"
+ },
+ "destaques": [
+  {
+   "id": "cardapio",
+   "titulo": "Cardápio",
+   "capa": "img/c2-2-m.jpg",
+   "itens": [
+    "s-cardapio"
+   ]
+  },
+  {
+   "id": "abrir",
+   "titulo": "Como abrir",
+   "capa": "video/reel-puxa-crec.jpg",
+   "itens": [
+    "s-abrir"
+   ]
+  },
+  {
+   "id": "eventos",
+   "titulo": "Eventos",
+   "capa": "img/c3-3-m.jpg",
+   "itens": [
+    "s-eventos"
+   ]
+  },
+  {
+   "id": "aloha",
+   "titulo": "1º pedido",
+   "capa": "img/a2-m.jpg",
+   "itens": [
+    "s-aloha"
+   ]
+  }
+ ],
+ "stories": {
+  "s-cardapio": {
+   "tipo": "video",
+   "src": "video/reel-feito-hoje.mp4",
+   "poster": "video/reel-feito-hoje.jpg"
+  },
+  "s-abrir": {
+   "tipo": "video",
+   "src": "video/reel-puxa-crec.mp4",
+   "poster": "video/reel-puxa-crec.jpg"
+  },
+  "s-eventos": {
+   "tipo": "imagem",
+   "src": "img/a4.jpg"
+  },
+  "s-aloha": {
+   "tipo": "imagem",
+   "src": "img/a2.jpg"
+  }
+ },
+ "posts": [
+  {
+   "id": "reel-puxa",
+   "tipo": "reel",
+   "titulo": "Reel · Puxa. Puxa. Crec.",
+   "src": "video/reel-puxa-crec.mp4",
+   "capa": "video/reel-puxa-crec.jpg",
+   "zip": "baixar/reel-puxa-crec.zip",
+   "legenda": "Três passos e um crec. 🍙\nPuxa a fitinha, puxa os lados, morde.\n\nPeça pelo link da bio · entrega todo dia, 11h à meia-noite.\n\n#onigiri #guaruja #comidajaponesa #delivery #onigiridailha",
+   "dica": "No Instagram, escolha uma música em alta e grave o som real do \"crec\" por cima.",
+   "cod": "R1"
+  },
+  {
+   "id": "c1",
+   "tipo": "carrossel",
+   "titulo": "Carrossel · Você abre seu onigiri errado",
+   "slides": [
+    "img/c1-1.jpg",
+    "img/c1-2.jpg",
+    "img/c1-3.jpg",
+    "img/c1-4.jpg",
+    "img/c1-5.jpg"
+   ],
+   "zip": "baixar/carrossel-1-como-abrir.zip",
+   "fixado": true,
+   "legenda": "A embalagem do onigiri tem um segredo: a alga fica separada do arroz até a hora de comer. É por isso que ela chega crocante. 🌺\n\nSalva pra não esquecer e manda pra quem ainda rasga o plástico no meio 😅\n\nPeça pelo link da bio · entrega todo dia, 11h à meia-noite.\n\n#onigiri #guaruja #comidajaponesa #delivery #onigiridailha",
+   "dica": "Fixe este post no topo do perfil.",
+   "cod": "C1"
+  },
+  {
+   "id": "foto-hibisco",
+   "tipo": "foto",
+   "titulo": "Foto · prato branco no hibisco",
+   "slides": [
+    "../assets/fotos/salmao-hibisco-1200.webp"
+   ],
+   "baixar": "baixar/foto-hibisco.jpg",
+   "legenda": "Arroz temperado, salmão e gergelim tostado. Simples assim. 🌴\n\nQual sabor você pede primeiro?\n\n#onigiri #guaruja #onigiridailha",
+   "cod": "F1"
+  },
+  {
+   "id": "c2",
+   "tipo": "carrossel",
+   "titulo": "Carrossel · Cinco sabores. Uma mão.",
+   "slides": [
+    "img/c2-1.jpg",
+    "img/c2-2.jpg",
+    "img/c2-3.jpg",
+    "img/c2-4.jpg"
+   ],
+   "zip": "baixar/carrossel-2-sabores.zip",
+   "fixado": true,
+   "legenda": "Salmão, Atum, Atum Spicy, Salmão Crispy (sim, tem Doritos) e Skin. Qual é o seu? Conta aqui nos comentários 👇\n\nPedido direto com a gente, sem taxa de app: link na bio.\n\n#onigiri #guaruja #comidajaponesa #delivery #onigiridailha",
+   "dica": "Também vale fixar: é o cardápio do perfil.",
+   "cod": "C2"
+  },
+  {
+   "id": "reel-hoje",
+   "tipo": "reel",
+   "titulo": "Reel · Feito hoje",
+   "src": "video/reel-feito-hoje.mp4",
+   "capa": "video/reel-feito-hoje.jpg",
+   "zip": "baixar/reel-feito-hoje.zip",
+   "legenda": "Feito hoje, embalado um a um, alga à parte. Crec. 🌺\n\nEntrega todo dia, das 11h à meia-noite, no Guarujá. Link na bio.\n\n#onigiri #guaruja #comidajaponesa #delivery #onigiridailha",
+   "dica": "Coloque uma música em alta do próprio Instagram.",
+   "cod": "R2"
+  },
+  {
+   "id": "foto-sol",
+   "tipo": "foto",
+   "titulo": "Foto · embalagem no amarelo",
+   "slides": [
+    "../assets/fotos/embalagem-sol-1200.webp"
+   ],
+   "baixar": "baixar/foto-sol.jpg",
+   "legenda": "Embalado um a um, com a fitinha vermelha. Cabe na bolsa da praia, na mochila e na mesa do escritório. ☀️\n\n#onigiri #guaruja #onigiridailha",
+   "cod": "F2"
+  },
+  {
+   "id": "c3",
+   "tipo": "carrossel",
+   "titulo": "Carrossel · Coffee break sem farelo",
+   "slides": [
+    "img/c3-1.jpg",
+    "img/c3-2.jpg",
+    "img/c3-3.jpg",
+    "img/c3-4.jpg"
+   ],
+   "zip": "baixar/carrossel-3-eventos.zip",
+   "fixado": true,
+   "legenda": "Reunião, aniversário, workshop, evento de academia: onigiri embalado um a um resolve o lanche sem prato, sem talher e sem farelo no teclado.\n\nKits de 25, 50 e 100 unidades, com 24 h de antecedência. Manda a data e o número de pessoas no WhatsApp (link na bio).\n\n#onigiri #guaruja #coffeebreak #eventos #onigiridailha",
+   "dica": "Valores dos kits ainda são proposta.",
+   "cod": "C3"
+  },
+  {
+   "id": "foto-nori",
+   "tipo": "foto",
+   "titulo": "Foto · alga à parte",
+   "slides": [
+    "../assets/fotos/nori-areia-1200.webp"
+   ],
+   "baixar": "baixar/foto-nori.jpg",
+   "legenda": "A alga só encontra o arroz na hora de comer. Por isso o crec. 🌊\n\n#onigiri #guaruja #onigiridailha",
+   "cod": "F3"
+  },
+  {
+   "id": "foto-prato",
+   "tipo": "foto",
+   "titulo": "Foto · prato amarelo",
+   "slides": [
+    "../assets/fotos/salmao-prato-sol-1200.webp"
+   ],
+   "baixar": "baixar/foto-prato.jpg",
+   "legenda": "Almoço que cabe na mão. 🍙\n\nR$ 13,90 a unidade, pedido direto pelo link da bio.\n\n#onigiri #guaruja #onigiridailha",
+   "cod": "F4"
+  }
+ ],
+ "anuncios": [
+  {
+   "id": "a1",
+   "tipo": "feed",
+   "titulo": "Anúncio feed · Almoço que cabe na mão",
+   "src": "img/a1.jpg",
+   "botao": "Peça agora",
+   "legenda": "Almoço que cabe na mão: onigiri feito no dia, 30 g de proteína, entrega todo dia das 11h à meia-noite. Peça direto, sem taxa de app.",
+   "cod": "A1"
+  },
+  {
+   "id": "a2",
+   "tipo": "story",
+   "titulo": "Anúncio stories · Primeiro pedido",
+   "src": "img/a2.jpg",
+   "botao": "Peça agora",
+   "legenda": "Primeiro pedido? Usa o cupom ALOHA e ganha shoyu e hashi de cortesia.",
+   "cod": "A2"
+  },
+  {
+   "id": "a3",
+   "tipo": "feed",
+   "titulo": "Anúncio feed · 50 onigiris (B2B)",
+   "src": "img/a3.jpg",
+   "botao": "Enviar mensagem",
+   "legenda": "50 onigiris embalados um a um para o seu evento. Sem prato, sem talher, sem bagunça. Peça um orçamento.",
+   "cod": "A3"
+  },
+  {
+   "id": "a4",
+   "tipo": "story",
+   "titulo": "Anúncio stories · Empresas (B2B)",
+   "src": "img/a4.jpg",
+   "botao": "Enviar mensagem",
+   "legenda": "A reunião das 15h agradece. Coffee break com onigiri, com entrega agendada e opção de recorrência.",
+   "cod": "A4"
+  },
+  {
+   "id": "a5",
+   "tipo": "story",
+   "titulo": "Anúncio Reels · Feito hoje",
+   "src": "video/reel-feito-hoje.mp4",
+   "poster": "video/reel-feito-hoje.jpg",
+   "video": true,
+   "botao": "Peça agora",
+   "legenda": "Feito hoje, entregue até meia-noite. Peça direto pelo cardápio, sem taxa de app.",
+   "cod": "A5"
+  }
+ ]
+}

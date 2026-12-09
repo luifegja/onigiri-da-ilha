@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prévia do Instagram · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo/favicon.png">
+<link rel="stylesheet" href="../../assets/ds.css">
+<style>
+/* Prévia (mockup) do perfil no Instagram, para o Patrick ver como os posts ficam. Não é o Instagram:
+   interface genérica, sem marca, com os conteúdos de ../posts.json. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--abismo);color:var(--arroz);font:400 1rem/1.5 var(--f-texto);min-height:100svh}
+.palco{display:grid;grid-template-columns:minmax(300px,440px) auto;grid-template-areas:"lado cel" "ind cel";grid-template-rows:auto 1fr;gap:18px 56px;justify-content:center;min-height:100svh;padding:32px 24px}
+.lado{grid-area:lado}.cel{grid-area:cel;position:sticky;top:32px;align-self:start}
+.ind{grid-area:ind;background:rgba(255,255,255,.06);border-radius:22px;padding:16px;align-self:start}
+.ind h2{font:800 1.3rem/1 var(--f-marca);text-transform:uppercase;margin:4px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.ind h2 small{font:600 .8rem var(--f-texto);text-transform:none;opacity:.7}
+.ind h3{font:800 .75rem/1 var(--f-marca);letter-spacing:.18em;text-transform:uppercase;color:var(--mar-claro);margin:14px 4px 6px}
+.it{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:6px;border-radius:12px;cursor:pointer}
+.it:hover,.it.on{background:rgba(255,255,255,.1)}
+.it img{width:44px;height:55px;object-fit:cover;border-radius:6px;display:block}
+.it b{display:block;font:800 1rem/1.1 var(--f-marca);text-transform:uppercase;letter-spacing:.02em}
+.it b i{font-style:normal;background:var(--sol);color:var(--nori);border-radius:6px;padding:1px 6px;margin-right:6px;font-size:.85rem}
+.it span{font-size:.8rem;opacity:.75}
+.it a{color:var(--arroz);text-decoration:none;font:800 .8rem/1 var(--f-marca);letter-spacing:.06em;padding:8px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(251,247,238,.4);white-space:nowrap}
+.it a:hover{background:var(--sol);color:var(--nori);box-shadow:none}
+.cod{display:inline-block;font:800 11px/1 var(--f-marca);letter-spacing:.08em;background:var(--sol);color:var(--nori);border-radius:5px;padding:3px 6px;margin-right:6px;vertical-align:1px}
+.navpost{display:flex;justify-content:space-between;margin:10px 12px 0}
+.navpost button{all:unset;cursor:pointer;font:800 12px/1 var(--f-marca);letter-spacing:.08em;text-transform:uppercase;color:var(--abismo);padding:8px 10px;border-radius:999px;background:#f1f1f1}
+.lado h1{font:800 clamp(2.2rem,4vw,3.4rem)/.92 var(--f-marca);text-transform:uppercase;margin:.2em 0 .3em}
+.lado h1 span{color:var(--sol)}
+.lado p{opacity:.9;margin:.4em 0}
+.eb{font:800 .8rem/1 var(--f-marca);letter-spacing:.2em;text-transform:uppercase;color:var(--mar-claro)}
+.lado ol{padding-left:1.2em;margin:14px 0}.lado li{margin:.3em 0}
+.bt{display:inline-flex;align-items:center;gap:.5em;font:800 1rem/1 var(--f-marca);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;
+  padding:.85em 1.2em;border-radius:999px;background:var(--sol);color:var(--nori)}
+.bt.sec{background:transparent;color:var(--arroz);box-shadow:inset 0 0 0 2px rgba(251,247,238,.4)}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lado small{display:block;margin-top:16px;opacity:.6;font-size:.82rem}
+
+/* celular */
+.cel{width:390px;height:min(844px,calc(100svh - 64px));border-radius:48px;background:#000;padding:12px;box-shadow:0 0 0 2px #2b4b52,0 40px 90px rgba(0,0,0,.5)}
+.tela{width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff;color:#0b0b0b;position:relative;font:400 14px/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.rola{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}.rola::-webkit-scrollbar{display:none}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-weight:600;font-size:15px}
+.topo{display:flex;align-items:center;gap:6px;padding:4px 14px 8px;font-weight:700;font-size:20px}
+.topo .ic{margin-left:auto;display:flex;gap:18px}
+.cab{display:flex;align-items:center;gap:22px;padding:6px 16px}
+.av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(var(--sol),var(--hibisco),var(--mar),var(--sol));flex:none}
+.av img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;display:block;background:#fff}
+.nums{display:flex;flex:1;justify-content:space-around;text-align:center}
+.nums b{display:block;font-size:17px}.nums span{font-size:13px}
+.bio{padding:8px 16px 0;font-size:14px}
+.bio b{display:block}.bio .cat{color:#737373}
+.bio a{color:#00376b;font-weight:600;text-decoration:none}
+.acoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:12px 16px}
+.acoes span{background:#efefef;border-radius:8px;text-align:center;padding:7px 0;font-weight:600;font-size:14px}
+.acoes span.az{background:#0095f6;color:#fff}
+.dest{display:flex;gap:16px;padding:6px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.dest button{all:unset;cursor:pointer;text-align:center;font-size:12px;width:66px;flex:none}
+.dest i{display:block;width:64px;height:64px;border-radius:50%;border:1px solid #dbdbdb;padding:3px;margin-bottom:4px}
+.dest i img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.abas{display:flex;border-top:1px solid #dbdbdb;position:sticky;top:0;background:#fff;z-index:3}
+.abas button{all:unset;cursor:pointer;flex:1;display:grid;place-items:center;height:44px;color:#999;border-bottom:1px solid transparent}
+.abas button.on{color:#000;border-bottom-color:#000}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grade button{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;background:#eee;overflow:hidden}
+.grade.r button{aspect-ratio:9/16}
+.grade img{width:100%;height:100%;object-fit:cover;display:block}
+.grade .tag{position:absolute;right:6px;top:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.grade .pin{position:absolute;left:6px;top:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.vazio{padding:30px 20px;text-align:center;color:#737373}
+.navb{position:sticky;bottom:0;height:56px;background:#fff;border-top:1px solid #efefef;display:flex;justify-content:space-around;align-items:center;z-index:4}
+.navb img{width:26px;height:26px;border-radius:50%;border:2px solid #000}
+
+/* post aberto e anúncios */
+.cam{position:absolute;inset:0;background:#fff;z-index:10;display:none;flex-direction:column}
+.cam.on{display:flex}
+.cam .barra{display:flex;align-items:center;gap:12px;padding:52px 14px 10px;font-weight:700;font-size:16px;border-bottom:1px solid #efefef}
+.cam .barra button{all:unset;cursor:pointer;display:grid}
+.cam .corpo{flex:1;overflow-y:auto;scrollbar-width:none}
+.post{padding-bottom:18px}
+.post .h{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .h img{width:32px;height:32px;border-radius:50%;border:1px solid #eee}
+.post .h b{display:block;font-size:14px}.post .h small{display:block;font-size:12px;color:#555}
+.midia{position:relative;background:#000}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.trilho>*{flex:0 0 100%;scroll-snap-align:center;width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.midia.v .trilho>*{aspect-ratio:9/16;max-height:620px}
+.contador{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px}
+.pontos{display:flex;gap:4px;justify-content:center;padding:8px 0 0}
+.pontos i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}.pontos i.on{background:#0095f6}
+.cta-ad{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#efefef;font-weight:600;color:#0b0b0b}
+.icons{display:flex;gap:16px;padding:8px 12px 4px}.icons .b{margin-left:auto}
+.leg{padding:4px 12px;font-size:14px;white-space:pre-line}
+.leg b{margin-right:5px}
+.quando{padding:4px 12px;font-size:11px;color:#737373;text-transform:uppercase;letter-spacing:.02em}
+.baixar{margin:12px 12px 0;padding:12px;border-radius:14px;background:var(--espuma);font-family:var(--f-texto);color:var(--abismo)}
+.baixar p{margin:0 0 8px;font-size:13px}
+.baixar p b{font:800 12px/1 var(--f-marca);letter-spacing:.14em;text-transform:uppercase;color:var(--mar);display:block;margin-bottom:5px}
+.baixar .row{display:flex;flex-wrap:wrap;gap:6px}
+.baixar a,.baixar button{all:unset;cursor:pointer;font:800 13px/1 var(--f-marca);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;background:var(--abismo);color:#fff}
+.baixar a.l,.baixar button.l{background:#fff;color:var(--abismo);box-shadow:inset 0 0 0 1.5px var(--abismo)}
+.patro{font-size:12px;color:#555}
+
+/* stories */
+.st{position:absolute;inset:0;background:#111;z-index:20;display:none}
+.st.on{display:block}
+.st .m{position:absolute;inset:0;display:grid;place-items:center}
+.st .m img,.st .m video{width:100%;height:100%;object-fit:contain}
+.st .prog{position:absolute;left:8px;right:8px;top:48px;display:flex;gap:3px;z-index:3}
+.st .prog i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.st .prog i b{display:block;height:100%;width:0;background:#fff}
+.st .h{position:absolute;left:10px;right:10px;top:58px;display:flex;align-items:center;gap:8px;color:#fff;z-index:3;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.st .h img{width:30px;height:30px;border-radius:50%}
+.st .h button{all:unset;cursor:pointer;margin-left:auto;font-size:26px;line-height:1}
+.st .zona{position:absolute;top:0;bottom:90px;width:40%;z-index:2;cursor:pointer}
+.st .zona.e{left:0}.st .zona.d{right:0}
+.st .pe{position:absolute;left:0;right:0;bottom:0;padding:12px 12px 24px;z-index:3;display:flex;flex-direction:column;gap:8px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.st .pe .cta{background:#fff;color:#000;font-weight:700;border-radius:22px;padding:9px 22px;font-size:14px}
+.st .pe a{all:unset;cursor:pointer;color:#fff;font:800 12px/1 var(--f-marca);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#262626;color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media (max-width:900px){
+  .palco{display:block;padding:0}
+  .cel{position:relative;top:0}
+  .ind{margin:18px 12px 40px}
+  .lado{padding:22px 18px 18px}
+  .lado ol,.lado small{display:none}
+  .cel{width:100%;height:100svh;border-radius:0;padding:0;box-shadow:none}
+  .tela{border-radius:0}
+  .sb{display:none}.cam .barra{padding-top:14px}.st .prog{top:10px}.st .h{top:20px}
+}
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="lado">
+    <p class="eb">Onigiri da Ilha · prévia do Instagram</p>
+    <h1>É assim que o seu <span>perfil</span> vai ficar.</h1>
+    <p>Um celular de mentira, com os posts de verdade que preparamos. Toque nos posts, nos destaques e na aba de anúncios.</p>
+    <ol>
+      <li><b>Grade:</b> os 3 carrosséis ficam fixados no topo. Abriu um post? Role para baixo para ver os próximos, como no feed.</li>
+      <li><b>Destaques:</b> cardápio, como abrir, eventos e 1º pedido.</li>
+      <li><b>Aba ☆:</b> como os anúncios aparecem para quem ainda não te segue.</li>
+      <li>Cada peça tem um <b>código</b> (C1, R2, A3…). Para pedir ajuste no grupo, é só falar: "no C1, slide 3, troca a foto".</li>
+    </ol>
+    <div class="bts">
+      <a class="bt" href="../baixar/tudo-onigiri-da-ilha.zip" download>⬇ Baixar tudo (.zip)</a>
+      <a class="bt sec" href="../">Ver estratégia</a>
+    </div>
+    <small>Prévia ilustrativa: não é o aplicativo do Instagram. O número de seguidores é o atual do perfil; curtidas e comentários não aparecem porque ainda não existem.</small>
+  </div>
+
+  <div class="cel"><div class="tela" id="tela">
+    <div class="rola" id="rola">
+      <div class="sb"><span>11:42</span><span>●●● ▮</span></div>
+      <div class="topo"><span id="u-top"></span><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 8l8 8 8-8" fill="none" stroke="#000" stroke-width="2.5"/></svg>
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+      <div class="cab"><div class="av" id="av-st" style="cursor:pointer"><img src="../../assets/logo/avatar.png" alt=""></div>
+        <div class="nums"><div><b id="n-posts">0</b><span>posts</span></div><div><b id="n-seg"></b><span>seguidores</span></div><div><b>—</b><span>seguindo</span></div></div></div>
+      <div class="bio" id="bio"></div>
+      <div class="acoes"><span class="az">Seguir</span><span>Mensagem</span><span>Fazer pedido</span></div>
+      <div class="dest" id="dest"></div>
+      <div class="abas" id="abas">
+        <button data-aba="grade" class="on" aria-label="Posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+        <button data-aba="reels" aria-label="Reels"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor"/></svg></button>
+        <button data-aba="ads" aria-label="Anúncios"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+      </div>
+      <div id="conteudo"></div>
+      <div class="navb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z" fill="#000"/></svg><img src="../../assets/logo/avatar.png" alt=""></div>
+    </div>
+
+    <div class="cam" id="cam"><div class="barra"><button id="voltar" aria-label="Voltar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><span id="cam-t">Posts</span></div><div class="corpo" id="cam-c"></div></div>
+    <div class="st" id="st"></div>
+    <div class="toast" id="toast">Legenda copiada</div>
+  </div></div>
+  <div class="ind" id="ind"><h2>Todos os conteúdos <small>toque para ver no celular</small></h2></div>
+</div>
+
+<script>
+(async function(){
+  const R = '../'; // caminhos do posts.json são relativos a /conteudo/
+  const d = await fetch(R + 'posts.json').then(r => r.json());
+  const P = d.perfil, $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const AV = '../../assets/logo/avatar.png';
+  const ICO = {
+    car: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M7 3h12a2 2 0 012 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',
+    reel: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+    pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M15 3l6 6-3 1-4 4 1 5-2 1-4-5-5 5-1-1 5-5-5-4 1-2 5 1 4-4z"/></svg>',
+    acoes: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M12 20s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.6A8 8 0 1121 12z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg><svg class="b" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg>'
+  };
+  // miniatura da grade: capa do vídeo, versão -m.jpg das artes ou a foto de 600 px
+  const mini = src => R + (src.startsWith('img/') ? src.replace('.jpg', '-m.jpg') : src.replace('-1200.webp', '-600.webp'));
+  const capa = p => mini(p.capa || p.slides[0]);
+
+  // cabeçalho
+  $('#u-top').textContent = P.usuario;
+  $('#n-posts').textContent = d.posts.length;
+  $('#n-seg').textContent = P.seguidores;
+  $('#bio').innerHTML = `<b>${esc(P.nome)}</b><span class="cat">${esc(P.categoria)}</span><br>${P.bio.map(esc).join('<br>')}<br><a href="${R}../cardapio/?origem=ig" target="_blank">🔗 ${esc(P.link)}</a>`;
+  $('#dest').innerHTML = d.destaques.map(h => `<button data-h="${h.id}"><i><img src="${R + h.capa}" alt=""></i>${esc(h.titulo)}</button>`).join('');
+
+  // ordem da grade: fixados primeiro (o Instagram permite 3)
+  const grade = [...d.posts.filter(p => p.fixado), ...d.posts.filter(p => !p.fixado)];
+  function aba(qual){
+    document.querySelectorAll('#abas button').forEach(b => b.classList.toggle('on', b.dataset.aba === qual));
+    let h = '';
+    if (qual === 'grade') h = '<div class="grade">' + grade.map(p => `<button data-p="${p.id}" aria-label="${esc(p.titulo)}"><img src="${capa(p)}" alt="" loading="lazy">${p.fixado ? `<span class="pin">${ICO.pin}</span>` : ''}${p.tipo === 'carrossel' ? `<span class="tag">${ICO.car}</span>` : p.tipo === 'reel' ? `<span class="tag">${ICO.reel}</span>` : ''}</button>`).join('') + '</div>';
+    if (qual === 'reels') h = '<div class="grade r">' + d.posts.filter(p => p.tipo === 'reel').map(p => `<button data-p="${p.id}"><img src="${R + p.capa}" alt=""><span class="tag">${ICO.reel}</span></button>`).join('') + '</div>';
+    if (qual === 'ads') h = '<div class="vazio">Anúncios só aparecem no feed e nos stories de quem <b>ainda não</b> te segue, marcados como "Patrocinado". Toque para ver.</div><div class="grade">' + d.anuncios.map(a => `<button data-a="${a.id}"><img src="${mini(a.poster || a.src)}" alt=""><span class="tag">${a.tipo === 'feed' ? '' : ICO.reel}</span></button>`).join('') + '</div>';
+    $('#conteudo').innerHTML = h;
+  }
+  aba('grade');
+  $('#abas').onclick = e => { const b = e.target.closest('button'); if (b) aba(b.dataset.aba); };
+
+  // post aberto, no formato do feed
+  function blocoBaixar(p){
+    const links = [];
+    if (p.zip) links.push(`<a href="${R + p.zip}" download>⬇ ${p.tipo === 'carrossel' ? 'Carrossel (.zip)' : 'Vídeo (.zip)'}</a>`);
+    if (p.baixar) links.push(`<a href="${R + p.baixar}" download>⬇ ${p.baixar.endsWith('.mp4') ? 'Vídeo (MP4)' : 'Imagem (JPG)'}</a>`);
+    if (p.tipo === 'carrossel') links.push(`<a class="l" data-slide href="${R + p.slides[0]}" download>⬇ Este slide</a>`);
+    links.push(`<button class="l" data-copiar="${esc(p.legenda)}">Copiar legenda</button>`);
+    return `<div class="baixar"><p><b>Pronto para postar</b><span class="cod">${p.cod}</span>${esc(p.titulo)}${p.dica ? '<br><i>' + esc(p.dica) + '</i>' : ''}</p><div class="row">${links.join('')}</div></div>`;
+  }
+  function midia(p, anuncio){
+    if (p.tipo === 'reel' || p.video) return `<div class="midia v"><div class="trilho"><video src="${R + p.src}" poster="${R + (p.capa || p.poster)}" autoplay muted loop playsinline controls></video></div></div>`;
+    const sl = p.slides || [p.src];
+    return `<div class="midia"><div class="trilho">${sl.map(s => `<img src="${R + s}" alt="" loading="lazy">`).join('')}</div>${sl.length > 1 ? `<span class="contador">1/${sl.length}</span>` : ''}</div>${sl.length > 1 ? `<div class="pontos">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}`;
+  }
+  function htmlPost(p, anuncio){
+    return `<article class="post" id="art-${p.id}"><div class="h"><img src="${AV}" alt=""><div><b>${P.usuario}</b><small>${anuncio ? '<span class="patro">Patrocinado</span>' : 'Guarujá, SP'}</small></div></div>
+      ${midia(p, anuncio)}
+      ${anuncio ? `<div class="cta-ad"><span>${esc(p.botao)}</span><span>›</span></div>` : ''}
+      <div class="icons">${ICO.acoes}</div>
+      <div class="leg"><b>${P.usuario}</b>${esc(p.legenda)}</div>
+      <div class="quando">${anuncio ? 'anúncio' : 'prévia'}</div>
+      ${blocoBaixar(anuncio ? {...p, baixar: p.src, zip: null} : p)}</article>`;
+  }
+  // abrir um post mostra o feed inteiro a partir dele (rolando para baixo vêm os próximos)
+  function abrirPost(p, anuncio){
+    const lista = anuncio ? d.anuncios.filter(a => a.tipo === 'feed') : grade;
+    $('#cam-t').textContent = anuncio ? 'Anúncios' : 'Posts';
+    $('#cam-c').innerHTML = lista.map(x => htmlPost(x, anuncio)).join('');
+    $('#cam').classList.add('on');
+    lista.forEach(x => {
+      const art = document.getElementById('art-' + x.id), tr = art.querySelector('.trilho'), cont = art.querySelector('.contador'),
+            pts = art.querySelector('.pontos'), um = art.querySelector('[data-slide]');
+      if (tr && cont) tr.onscroll = () => {
+        const i = Math.round(tr.scrollLeft / tr.clientWidth); cont.textContent = `${i + 1}/${tr.children.length}`;
+        pts.querySelectorAll('i').forEach((y, k) => y.classList.toggle('on', k === i));
+        if (um) um.href = R + x.slides[i];
+      };
+    });
+    const alvo = document.getElementById('art-' + p.id);
+    $('#cam-c').scrollTop = alvo.offsetTop - $('#cam-c').offsetTop;
+    marcar(p.id);
+  }
+  function marcar(id){ document.querySelectorAll('.it').forEach(e => e.classList.toggle('on', e.dataset.ir === id)); }
+  $('#voltar').onclick = () => { $('#cam').classList.remove('on'); $('#cam-c').innerHTML = ''; };
+
+  // stories (destaques e anúncios 9:16)
+  let fila = [], pos = 0, timer = null;
+  function story(lista, anuncio){ fila = lista.map(x => ({...x, anuncio})); pos = 0; $('#st').classList.add('on'); mostrar(); }
+  function fecharSt(){ clearTimeout(timer); $('#st').classList.remove('on'); $('#st').innerHTML = ''; }
+  function mostrar(){
+    clearTimeout(timer);
+    if (pos < 0) pos = 0; if (pos >= fila.length) return fecharSt();
+    const s = fila[pos], v = s.tipo === 'video' || s.video;
+    $('#st').innerHTML = `<div class="prog">${fila.map((_, i) => `<i><b style="width:${i < pos ? 100 : 0}%"></b></i>`).join('')}</div>
+      <div class="h"><img src="${AV}" alt=""><span>${P.usuario}${s.anuncio ? ' · <small>Patrocinado</small>' : ''}</span><button aria-label="Fechar">×</button></div>
+      <div class="m">${v ? `<video src="${R + s.src}" poster="${R + (s.poster || '')}" autoplay muted playsinline></video>` : `<img src="${R + s.src}" alt="">`}</div>
+      <div class="zona e"></div><div class="zona d"></div>
+      <div class="pe">${s.anuncio ? `<span class="cta">${esc(s.botao)}</span>` : ''}<a href="${R + s.src}" download>⬇ Baixar este story</a></div>`;
+    const barra = $('#st .prog i:nth-child(' + (pos + 1) + ') b');
+    const anima = ms => { barra.style.transition = `width ${ms}ms linear`; requestAnimationFrame(() => requestAnimationFrame(() => barra.style.width = '100%')); timer = setTimeout(() => { pos++; mostrar(); }, ms); };
+    if (v) { const vid = $('#st video'); vid.onloadedmetadata = () => anima(vid.duration * 1000); vid.play().catch(() => {}); }
+    else anima(6000);
+    $('#st .h button').onclick = fecharSt;
+    $('#st .zona.e').onclick = () => { pos--; mostrar(); };
+    $('#st .zona.d').onclick = () => { pos++; mostrar(); };
+  }
+
+  // índice ao lado (no celular, embaixo do aparelho)
+  const grupos = [['Carrosséis', grade.filter(p => p.tipo === 'carrossel')], ['Reels', d.posts.filter(p => p.tipo === 'reel')],
+                  ['Fotos', d.posts.filter(p => p.tipo === 'foto')], ['Anúncios', d.anuncios]];
+  $('#ind').insertAdjacentHTML('beforeend', grupos.map(([t, l]) => `<h3>${t}</h3>` + l.map(p => {
+    const an = d.anuncios.includes(p), arq = an ? p.src : (p.zip || p.baixar);
+    const sub = an ? (p.tipo === 'feed' ? 'feed · patrocinado' : 'stories · patrocinado') : p.tipo === 'carrossel' ? p.slides.length + ' slides' : p.tipo === 'reel' ? 'vídeo 9:16' : 'foto';
+    return `<div class="it" data-ir="${p.id}" data-an="${an ? 1 : ''}"><img src="${mini(p.capa || p.poster || (p.slides ? p.slides[0] : p.src))}" alt="" loading="lazy"><div><b><i>${p.cod}</i>${esc(p.titulo.split('·').pop().trim())}</b><span>${sub}</span></div><a href="${R + arq}" download title="Baixar">⬇</a></div>`;
+  }).join('')).join(''));
+  $('#ind').addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const it = e.target.closest('.it'); if (!it) return;
+    fecharSt();
+    if (it.dataset.an) { const ad = d.anuncios.find(x => x.id === it.dataset.ir); ad.tipo === 'feed' ? abrirPost(ad, true) : story([ad], true); marcar(ad.id); }
+    else abrirPost(d.posts.find(x => x.id === it.dataset.ir));
+    if (innerWidth <= 900) document.querySelector('.cel').scrollIntoView({behavior: 'smooth'});
+  });
+
+  // cliques
+  document.getElementById('tela').addEventListener('click', e => {
+    const c = e.target.closest('[data-copiar]');
+    if (c) { navigator.clipboard.writeText(c.dataset.copiar).then(() => { const t = $('#toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1500); }); return; }
+    const p = e.target.closest('[data-p]'); if (p) return abrirPost(d.posts.find(x => x.id === p.dataset.p));
+    const a = e.target.closest('[data-a]');
+    if (a) { const ad = d.anuncios.find(x => x.id === a.dataset.a); return ad.tipo === 'feed' ? abrirPost(ad, true) : story([ad], true); }
+    const h = e.target.closest('[data-h]');
+    if (h) return story(d.destaques.find(x => x.id === h.dataset.h).itens.map(id => d.stories[id]), false);
+    if (e.target.closest('#av-st')) return story(d.destaques.flatMap(x => x.itens).map(id => d.stories[id]), false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system Maré · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo/favicon.png">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 var(--f-texto);background:var(--arroz);color:var(--cafe)}
+.in{width:min(1100px,100% - 40px);margin:0 auto}
+header{background:var(--abismo);color:var(--arroz);padding:56px 0 48px;position:relative;overflow:hidden}
+header .in{display:flex;gap:32px;align-items:center}
+header img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 4px #fff}
+header h1{margin:.2em 0 .1em;font:400 clamp(2.4rem,6vw,4rem)/1 var(--f-display);color:var(--sol-claro)}
+header p{margin:0;max-width:560px;opacity:.9}
+section{padding:56px 0;border-bottom:1px solid rgba(14,59,67,.08)}
+h2{font:800 2rem/1 var(--f-marca);color:var(--abismo);margin:.4em 0 .6em}
+h2 small{font:600 1rem var(--f-texto);color:var(--bambu);margin-left:.4em}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cor{border-radius:var(--r-m);overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(14,59,67,.08)}
+.cor i{display:block;height:96px}
+.cor div{padding:10px 12px;font-size:.85rem;line-height:1.35}
+.cor b{display:block;font:800 1.05rem/1.2 var(--f-marca);color:var(--abismo)}
+.cor code{font-size:.8rem;color:var(--bambu)}
+.tipos{display:grid;gap:18px}
+.tipo{background:#fff;border-radius:var(--r-l);padding:24px 26px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.tipo small{font:800 .75rem/1.3 var(--f-marca);letter-spacing:.14em;text-transform:uppercase;color:var(--mar)}
+.comps{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.voz li{margin:.4em 0}
+.ok{color:var(--folha);font-weight:800}.nao{color:var(--hibisco);font-weight:800}
+.logos{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.logos figure{margin:0;text-align:center;font-size:.85rem}
+.logos .bg{padding:22px;border-radius:var(--r-l)}
+@media(max-width:700px){.tipo,.grid2{grid-template-columns:1fr}header .in{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="grao"></div><div class="in">
+  <img src="../assets/logo/logo-256.png" alt="Logo Onigiri da Ilha">
+  <div><span class="eyebrow">Design system</span><h1>Maré</h1><p>A identidade da Onigiri da Ilha em tokens e componentes: <b>o sabor do Japão, a alma do Havaí</b>. Tudo saiu do logo e das fotos que o Patrick já usa, para que site, cardápio, painel, embalagem e Instagram falem a mesma língua.</p></div>
+</div></header>
+<div class="onda"></div>
+
+<section><div class="in">
+  <h2>Cores <small>do logo e das fotos</small></h2>
+  <div class="cores">
+    <div class="cor"><i style="background:var(--abismo)"></i><div><b>Abismo</b><code>#0E3B43</code><br>Letreiro "ONIGIRI". Texto forte e fundos escuros.</div></div>
+    <div class="cor"><i style="background:var(--mar)"></i><div><b>Mar</b><code>#1597A8</code><br>A onda do logo. Selos, links, seção B2B.</div></div>
+    <div class="cor"><i style="background:var(--mar-claro)"></i><div><b>Prato</b><code>#7FD3D0</code><br>O prato turquesa das fotos.</div></div>
+    <div class="cor"><i style="background:var(--sol)"></i><div><b>Sol</b><code>#F5B21B</code><br>Promoção, preço em destaque, marca-texto.</div></div>
+    <div class="cor"><i style="background:var(--hibisco)"></i><div><b>Hibisco</b><code>#E8434A</code><br>Ação principal: pedir, comprar.</div></div>
+    <div class="cor"><i style="background:var(--folha)"></i><div><b>Folha</b><code>#2E8B57</code><br>Confirmação, "aberto agora".</div></div>
+    <div class="cor"><i style="background:var(--arroz);border-bottom:1px solid #eee"></i><div><b>Arroz</b><code>#FBF7EE</code><br>Fundo claro de tudo.</div></div>
+    <div class="cor"><i style="background:var(--bambu)"></i><div><b>Bambu</b><code>#B9894E</code><br>A esteira. Detalhes e textos de apoio.</div></div>
+    <div class="cor"><i style="background:var(--nori)"></i><div><b>Nori</b><code>#0A1F24</code><br>O "preto" da casa.</div></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>Tipografia</h2>
+  <div class="tipos">
+    <div class="tipo"><small>Pincel · Kaushan Script</small><span class="t-display" style="font-size:3rem;color:var(--abismo)">Cardápio da Ilha</span></div>
+    <div class="tipo"><small>Marca · Barlow Condensed</small><span style="font:800 2.4rem/1 var(--f-marca);color:var(--abismo)">SALMÃO CRISPY · R$ 13,90</span></div>
+    <div class="tipo"><small>Texto · Nunito Sans</small><span style="font-size:1.15rem">Onigiris artesanais feitos no dia, com alga crocante e 30 g de proteína em cada unidade.</span></div>
+    <div class="tipo"><small>Detalhe · Zen Maru Gothic</small><span class="jp" style="font-size:2.2rem;color:var(--mar)">おにぎり</span></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>Componentes</h2>
+  <div class="comps">
+    <a class="btn">Pedir agora</a><a class="btn btn-sol">Pedir orçamento</a><a class="btn btn-mar">Ver kits</a><a class="btn btn-zap">WhatsApp</a><a class="btn btn-linha" style="color:var(--abismo)">Seguir no Instagram</a>
+  </div>
+  <div class="comps" style="margin-top:24px">
+    <div class="selo"><div><b>30g</b><small>de proteína<br>por unidade</small></div></div>
+    <div class="selo selo-sol"><div><b>13,90</b><small>promoção<br>até 20/12</small></div></div>
+    <span class="etiqueta">Embalado um a um</span><span class="etiqueta etiqueta-ouro">Promoção</span><span class="etiqueta etiqueta-brasa">Mais pedido</span>
+    <span class="preco"><s>R$ 16,50</s>R$ 13,90 <small>/un.</small></span>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><span class="eyebrow">Cartão</span><h3 style="font:800 1.6rem/1.1 var(--f-marca);color:var(--abismo);margin:.4em 0">Kit Festa · 25 unidades</h3><p style="margin:0">Aniversário, reunião, confraternização. Embalados um a um, com etiqueta.</p></div>
+    <div class="card s-escuro" style="background:var(--abismo)"><span class="mao" style="font-size:2.2rem">Aloha!</span><p style="margin:.4em 0 0">Recado à mão: usado com moderação, uma vez por tela, para dar o calor da ilha.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in grid2">
+  <div><h2>Voz</h2>
+    <p>Leve, solar e direta, como conversa de praia. A gente fala "você", explica o onigiri sem complicar e celebra o cliente.</p>
+    <ul class="voz">
+      <li><span class="ok">Sim:</span> "Puxa a fitinha. Ouve o crec."</li>
+      <li><span class="ok">Sim:</span> "30 g de proteína em cada unidade."</li>
+      <li><span class="ok">Sim:</span> "Aloha! Seu pedido saiu para entrega 🛵🌴"</li>
+      <li><span class="nao">Não:</span> gírias forçadas, japonês decorativo em frases inteiras, promessas de saúde.</li>
+      <li><span class="nao">Não:</span> depoimento ou nota de avaliação que não seja real.</li>
+    </ul>
+  </div>
+  <div><h2>Fotos</h2>
+    <ul class="voz">
+      <li>Só foto real do produto e de clientes reais (com autorização).</li>
+      <li>Fundo claro, luz natural, o prato turquesa e a esteira de bambu como assinatura.</li>
+      <li>Mostre o onigiri <b>aberto</b> (recheio à vista) e <b>embalado</b> (selo + fita vermelha).</li>
+      <li>Próximo passo: uma foto por sabor, todas no mesmo enquadramento, para o cardápio.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>Logo</h2>
+  <div class="logos">
+    <figure><div class="bg" style="background:var(--arroz)"><img src="../assets/logo/logo-256.png" width="160" height="160" alt="" style="border-radius:50%"></div>Sobre arroz</figure>
+    <figure><div class="bg" style="background:var(--abismo)"><img src="../assets/logo/logo-256.png" width="160" height="160" alt="" style="border-radius:50%;box-shadow:0 0 0 4px #fff"></div>Sobre abismo, com aro branco</figure>
+    <figure><div class="bg" style="background:var(--mar)"><img src="../assets/logo/logo-128.png" width="64" height="64" alt="" style="border-radius:50%;box-shadow:0 0 0 3px #fff"></div>Mínimo: 48 px</figure>
+  </div>
+  <p style="margin-top:20px;max-width:720px">O logo é uma ilustração rica (aquarela, flores, folhagem). Ele funciona bem grande e em selo redondo. Recomendação: criar uma <b>versão simplificada</b> (só o símbolo do onigiri com o sol e a onda) para favicon, carimbo da sacola e tamanhos pequenos.</p>
+</div></section>
+</body>
+</html>

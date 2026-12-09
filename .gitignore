@@ -1,0 +1,29 @@
+# mídia bruta e intermediários (pesados, regeneráveis)
+midia/brutos/
+midia/frames/
+midia/analise/
+videos/tmp/
+videos/final/
+pecas/out/
+*.tmp.html
+__pycache__/
+.wrangler/
+node_modules/
+.admin-key
+midia/logo/trace/
+midia/fotos-site/brutos/
+.dev.vars
+api/local.db
+.admin-login
+
+# segredos e ambiente local
+.env
+.env.*
+!.env.example
+# outros projetos que estejam na mesma pasta de trabalho não entram neste repositório
+/*/CLAUDE.local.md
+*.bundle
+
+# gerados pelos scripts de conteúdo (Higgsfield em midia/higgsfield/ é o original; os quadros são temporários)
+testes/.reels/
+midia/higgsfield/prev-*.jpg

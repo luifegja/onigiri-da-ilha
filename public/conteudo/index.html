@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conteúdo e anúncios · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo/favicon.png">
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.6 var(--f-texto);background:var(--arroz);color:var(--cafe)}
+.in{width:min(1180px,100% - 40px);margin:0 auto}
+header{background:var(--abismo);color:var(--arroz);padding:56px 0 44px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:var(--grao);mix-blend-mode:overlay;opacity:.25;pointer-events:none}
+header .kana{position:absolute;right:-10px;top:-30px;font:700 11rem/1 var(--f-jp);color:rgba(255,255,255,.05);writing-mode:vertical-rl}
+header h1{margin:.1em 0 .2em;font:800 clamp(2.6rem,7vw,5rem)/.9 var(--f-marca);text-transform:uppercase}
+header h1 span{color:var(--sol)}
+header p{max-width:640px;margin:0;opacity:.9}
+.eyebrow{font:800 .8rem/1 var(--f-marca);letter-spacing:.2em;text-transform:uppercase;color:var(--mar-claro)}
+nav.ind{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+nav.ind a{color:var(--abismo);background:var(--sol);text-decoration:none;font:800 .9rem/1 var(--f-marca);letter-spacing:.08em;text-transform:uppercase;padding:.65em 1em;border-radius:999px}
+section{padding:56px 0;border-bottom:1px solid rgba(14,59,67,.1)}
+h2{font:800 clamp(2rem,4.5vw,2.8rem)/1 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin:.2em 0 .3em}
+h2 small{font:400 1.4rem var(--f-mao);text-transform:none;color:var(--hibisco);margin-left:.3em}
+h3{font:800 1.5rem/1.1 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin:0 0 .3em}
+.lead{max-width:760px;font-size:1.08rem}
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.regras div{background:#fff;border-radius:var(--r-m);padding:18px;border-top:5px solid var(--mar)}
+.regras b{display:block;font:800 1.1rem/1.1 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin-bottom:.3em}
+.regras div:nth-child(2){border-color:var(--sol)}.regras div:nth-child(3){border-color:var(--hibisco)}.regras div:nth-child(4){border-color:var(--folha)}.regras div:nth-child(5){border-color:var(--bambu)}
+.antes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.par{background:#fff;border-radius:var(--r-l);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.par p{grid-column:1/-1;margin:2px 4px 0;font-size:.88rem}
+.par span{font:800 .7rem/1 var(--f-marca);letter-spacing:.12em;text-transform:uppercase;color:var(--bambu)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.fotos a{display:block}.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.peca{background:#fff;border-radius:var(--r-l);padding:22px;margin-top:26px;box-shadow:0 10px 30px rgba(14,59,67,.07)}
+.peca header{all:unset;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:800 .72rem/1 var(--f-marca);letter-spacing:.1em;text-transform:uppercase;padding:.5em .8em;border-radius:999px;background:var(--espuma);color:var(--abismo)}
+.chip.pago{background:var(--hibisco);color:#fff}.chip.org{background:var(--folha);color:#fff}.chip.b2b{background:var(--abismo);color:#fff}
+.fila{display:flex;gap:12px;overflow-x:auto;padding:16px 2px 10px;scroll-snap-type:x mandatory}
+.fila a{flex:none;scroll-snap-align:start}
+.fila img{height:340px;width:auto;border-radius:8px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.leg>div{background:var(--arroz);border-radius:var(--r-m);padding:14px 16px;font-size:.95rem}
+.leg b.r{display:block;font:800 .75rem/1 var(--f-marca);letter-spacing:.14em;text-transform:uppercase;color:var(--mar);margin-bottom:.5em}
+.leg pre{white-space:pre-wrap;font:inherit;margin:0}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.vid{background:#fff;border-radius:var(--r-l);padding:12px;box-shadow:0 10px 30px rgba(14,59,67,.07)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--abismo);display:block}
+.vid.c34 video{aspect-ratio:3/4}
+.vid h3{font-size:1.15rem;margin:.7em 0 .2em}.vid p{margin:0;font-size:.9rem}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;margin-top:20px}
+.ad{background:#fff;border-radius:var(--r-l);padding:18px;display:grid;grid-template-columns:200px 1fr;gap:18px;box-shadow:0 10px 30px rgba(14,59,67,.07)}
+.ad img{width:100%;border-radius:10px;display:block}
+.ad dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:.9rem}
+.ad dt{font:800 .72rem/1.5 var(--f-marca);letter-spacing:.1em;text-transform:uppercase;color:var(--bambu)}
+.ad dd{margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r-m);overflow:hidden;margin-top:18px;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(14,59,67,.08);vertical-align:top}
+th{background:var(--abismo);color:var(--arroz);font:800 .8rem/1.2 var(--f-marca);letter-spacing:.1em;text-transform:uppercase}
+.nota{background:var(--espuma);border-left:5px solid var(--mar);padding:14px 18px;border-radius:0 var(--r-m) var(--r-m) 0;margin-top:20px;font-size:.95rem}
+footer{padding:40px 0 60px;font-size:.9rem;color:#4c6368}
+@media (max-width:700px){.leg{grid-template-columns:1fr}.ad{grid-template-columns:1fr}.ad img{max-width:240px}.fila img{height:260px}.par{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <span class="kana" aria-hidden="true">おにぎり</span>
+  <div class="in">
+    <p class="eyebrow">Onigiri da Ilha · estúdio de conteúdo · versão 1</p>
+    <h1>Conteúdo que <span>vende</span><br>sem parecer anúncio.</h1>
+    <p>Carrosséis, Reels e anúncios prontos para postar, feitos com as fotos do Patrick e o design system Maré. Orgânico para criar hábito; pago para trazer pedido. Tudo aqui é proposta: textos, preços e cupom ainda vão ser validados.</p>
+    <nav class="ind"><a href="perfil/" style="background:var(--hibisco);color:#fff">📱 Ver no Instagram</a><a href="baixar/tudo-onigiri-da-ilha.zip" download style="background:var(--arroz)">⬇ Baixar tudo</a><a href="#jeito">O jeito</a><a href="#fotos">Fotos</a><a href="#carrosseis">Carrosséis</a><a href="#reels">Reels</a><a href="#anuncios">Anúncios</a><a href="#calendario">Calendário</a></nav>
+  </div>
+</header>
+
+<section id="jeito"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Por que esse visual</p>
+  <h2>Feito à mão, de propósito <small>nada de cara de IA</small></h2>
+  <p class="lead">O feed de comida está cheio de imagem perfeita demais. A Onigiri da Ilha vai pelo caminho contrário: parece coisa de gente, porque é.</p>
+  <div class="regras">
+    <div><b>Só o onigiri de verdade</b>Toda peça usa as fotos do Patrick. A IA só troca prato e fundo; o onigiri continua o mesmo.</div>
+    <div><b>Foto impressa e fita crepe</b>Moldura branca, sombra de papel e um pedaço de fita: parece mural, não banner.</div>
+    <div><b>Etiqueta de konbini</b>Preço do jeito das lojas de conveniência do Japão: código de barras, kana e "feito hoje".</div>
+    <div><b>Recado à mão</b>O pincel Kaushan comenta a foto ("essa fita aqui ↑"), como um bilhete.</div>
+    <div><b>Cor chapada, sem brilho</b>Amarelo-sol, mar, abismo e hibisco, com grão de papel por cima. Nada de degradê nem reflexo.</div>
+  </div>
+</div></section>
+
+<section id="fotos"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Fotos do cardápio</p>
+  <h2>O mesmo onigiri, nas cores da Ilha</h2>
+  <p class="lead">Pegamos as fotos que o Patrick mandou e trocamos só o prato e o fundo (Higgsfield, edição que preserva o produto). Já estão no cardápio online. Assim que chegarem fotos de cada sabor, fazemos o mesmo com elas.</p>
+  <div class="antes">
+    <div class="par"><img src="../assets/fotos/onigiri-salmao-600.webp" alt="Foto original do onigiri de salmão no prato turquesa" loading="lazy"><img src="../assets/fotos/salmao-prato-sol-600.webp" alt="Mesmo onigiri em prato amarelo sobre mesa azul" loading="lazy"><p><span>antes → depois</span><br>Prato amarelo-sol na mesa abismo: o Atum no cardápio.</p></div>
+    <div class="par"><img src="../assets/fotos/retrato-embalagem-600.webp" alt="Foto original do onigiri embalado na cozinha" loading="lazy"><img src="../assets/fotos/embalagem-sol-600.webp" alt="Mesmo onigiri embalado com fundo amarelo" loading="lazy"><p><span>antes → depois</span><br>Sai a bancada, entra o fundo sol: Combo Duo e Kit Festa.</p></div>
+    <div class="par"><img src="../assets/fotos/onigiri-nori-600.webp" alt="Foto original do onigiri sobre a alga" loading="lazy"><img src="../assets/fotos/nori-areia-600.webp" alt="Mesmo onigiri sobre a alga com toalha de linho" loading="lazy"><p><span>antes → depois</span><br>Linho areia no lugar da parede branca: o Salmão Crispy.</p></div>
+  </div>
+  <div class="fotos">
+    <a href="../assets/fotos/salmao-quadrado-1200.webp" target="_blank"><img src="../assets/fotos/salmao-quadrado-600.webp" alt="Onigiri de salmão no prato turquesa, quadrado" loading="lazy"></a>
+    <a href="../assets/fotos/salmao-areia-1200.webp" target="_blank"><img src="../assets/fotos/salmao-areia-600.webp" alt="Onigiri no prato turquesa sobre linho" loading="lazy"></a>
+    <a href="../assets/fotos/salmao-hibisco-1200.webp" target="_blank"><img src="../assets/fotos/salmao-hibisco-600.webp" alt="Onigiri em prato branco sobre fundo hibisco com sombra de palmeira" loading="lazy"></a>
+    <a href="../assets/fotos/salmao-prato-sol-1200.webp" target="_blank"><img src="../assets/fotos/salmao-prato-sol-600.webp" alt="Onigiri em prato amarelo" loading="lazy"></a>
+    <a href="../assets/fotos/nori-areia-1200.webp" target="_blank"><img src="../assets/fotos/nori-areia-600.webp" alt="Onigiri sobre alga" loading="lazy"></a>
+    <a href="../assets/fotos/embalagem-sol-1200.webp" target="_blank"><img src="../assets/fotos/embalagem-sol-600.webp" alt="Onigiri embalado, fundo amarelo" loading="lazy"></a>
+    <a href="../assets/fotos/embalagem-mar-1200.webp" target="_blank"><img src="../assets/fotos/embalagem-mar-600.webp" alt="Onigiri embalado, fundo turquesa" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section id="carrosseis"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Orgânico · feed 4:5</p>
+  <h2>Carrosséis <small>clique para baixar</small></h2>
+  <p class="lead">Carrossel é o formato que mais gera salvamento e compartilhamento. Cada um tem um papel: ensinar, mostrar o cardápio e abrir o B2B.</p>
+
+  <article class="peca">
+    <header><h3>1 · "Você abre seu onigiri errado"</h3><div class="chips"><span class="chip org">orgânico</span><span class="chip">educativo</span><span class="chip">salvar e compartilhar</span></div></header>
+    <div class="fila">
+      <a href="img/c1-1.jpg" download><img src="img/c1-1-m.jpg" alt="Capa: Você abre seu onigiri errado" loading="lazy"></a><a href="img/c1-2.jpg" download><img src="img/c1-2-m.jpg" alt="Passo 1: puxa a fitinha" loading="lazy"></a><a href="img/c1-3.jpg" download><img src="img/c1-3-m.jpg" alt="Passo 2: puxa os lados" loading="lazy"></a><a href="img/c1-4.jpg" download><img src="img/c1-4-m.jpg" alt="Passo 3: morde, crec" loading="lazy"></a><a href="img/c1-5.jpg" download><img src="img/c1-5-m.jpg" alt="Chamada para pedir" loading="lazy"></a>
+    </div>
+    <div class="leg">
+      <div><b class="r">Legenda</b><pre>A embalagem do onigiri tem um segredo: a alga fica separada do arroz até a hora de comer. É por isso que ela chega crocante. 🌺
+
+Salva pra não esquecer e manda pra quem ainda rasga o plástico no meio 😅
+
+Peça pelo link da bio · entrega todo dia, 11h à meia-noite.</pre></div>
+      <div><b class="r">Por que funciona</b>Gancho de "erro comum" faz parar o dedo; o passo a passo é útil e merece ser salvo; o último slide vende sem forçar. Bom para o primeiro post fixado do perfil.<br><br><b class="r">Hashtags</b>#onigiri #guaruja #comidajaponesa #delivery #onigiridailha</div>
+    </div>
+  </article>
+
+  <article class="peca">
+    <header><h3>2 · "Cinco sabores. Uma mão."</h3><div class="chips"><span class="chip org">orgânico</span><span class="chip">cardápio</span><span class="chip">conversão</span></div></header>
+    <div class="fila">
+      <a href="img/c2-1.jpg" download><img src="img/c2-1-m.jpg" alt="Capa: cinco sabores" loading="lazy"></a><a href="img/c2-2.jpg" download><img src="img/c2-2-m.jpg" alt="Lista dos sabores" loading="lazy"></a><a href="img/c2-3.jpg" download><img src="img/c2-3-m.jpg" alt="Combo Duo" loading="lazy"></a><a href="img/c2-4.jpg" download><img src="img/c2-4-m.jpg" alt="Como pedir" loading="lazy"></a>
+    </div>
+    <div class="leg">
+      <div><b class="r">Legenda</b><pre>Salmão, Atum, Atum Spicy, Salmão Crispy (sim, tem Doritos) e Skin. Qual é o seu? Conta aqui nos comentários 👇
+
+Pedido direto com a gente, sem taxa de app: link na bio.</pre></div>
+      <div><b class="r">Por que funciona</b>Pergunta na legenda puxa comentário (o algoritmo gosta); o Combo Duo sobe o ticket médio; o último slide ensina o caminho do pedido direto, que é onde a margem é maior.<br><br><b class="r">A validar</b>Sabores e preços da arte do Instagram; Combo Duo (R$ 30) é proposta.</div>
+    </div>
+  </article>
+
+  <article class="peca">
+    <header><h3>3 · "Coffee break sem farelo"</h3><div class="chips"><span class="chip b2b">B2B</span><span class="chip org">orgânico</span><span class="chip">eventos e empresas</span></div></header>
+    <div class="fila">
+      <a href="img/c3-1.jpg" download><img src="img/c3-1-m.jpg" alt="Capa: coffee break sem farelo" loading="lazy"></a><a href="img/c3-2.jpg" download><img src="img/c3-2-m.jpg" alt="Por que funciona" loading="lazy"></a><a href="img/c3-3.jpg" download><img src="img/c3-3-m.jpg" alt="Kits de 25, 50 e 100" loading="lazy"></a><a href="img/c3-4.jpg" download><img src="img/c3-4-m.jpg" alt="Pedir orçamento" loading="lazy"></a>
+    </div>
+    <div class="leg">
+      <div><b class="r">Legenda</b><pre>Reunião, aniversário, workshop, evento de academia: onigiri embalado um a um resolve o lanche sem prato, sem talher e sem farelo no teclado.
+
+Kits de 25, 50 e 100 unidades, com 24 h de antecedência. Manda a data e o número de pessoas no WhatsApp (link na bio).</pre></div>
+      <div><b class="r">Por que funciona</b>Fala com quem organiza (RH, produtor de evento, dono de academia). Também serve como "catálogo" para mandar no WhatsApp quando alguém pedir orçamento.<br><br><b class="r">A validar</b>Valores dos kits são proposta.</div>
+    </div>
+  </article>
+</div></section>
+
+<section id="reels"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Orgânico e pago · 9:16</p>
+  <h2>Reels e vídeos in motion</h2>
+  <p class="lead">Dois Reels montados e quatro clipes soltos para editar. O movimento dos clipes foi feito no Higgsfield a partir das fotos do Patrick (câmera lenta, luz e sombra). O resto é edição nossa: tipografia, cortes e ritmo.</p>
+  <div class="videos">
+    <div class="vid"><video src="video/reel-feito-hoje.mp4" poster="video/reel-feito-hoje.jpg" controls muted loop playsinline preload="none"></video><h3>Reel "Feito hoje"</h3><p>14 s · 4 cenas + chamada. Serve no feed e como anúncio de Stories/Reels. Pede música em alta do Instagram por cima.</p></div>
+    <div class="vid"><video src="video/reel-puxa-crec.mp4" poster="video/reel-puxa-crec.jpg" controls muted loop playsinline preload="none"></video><h3>Reel "Puxa. Puxa. Crec."</h3><p>8 s · tipografia animada, sem IA. Versão em vídeo do carrossel 1; no áudio, o som real do "crec" gravado no celular.</p></div>
+    <div class="vid c34"><video src="video/clipe-v3-prato-sol-b.mp4" poster="video/clipe-v3-prato-sol-b.jpg" controls muted loop playsinline preload="none"></video><h3>Clipe · prato sol</h3><p>Sombra de folhas passando. Bom para fundo de texto.</p></div>
+    <div class="vid c34"><video src="video/clipe-v2-hibisco.mp4" poster="video/clipe-v2-hibisco.jpg" controls muted loop playsinline preload="none"></video><h3>Clipe · hibisco</h3><p>Sombra de palmeira ao vento.</p></div>
+    <div class="vid c34"><video src="video/clipe-v1-embalagem-sol.mp4" poster="video/clipe-v1-embalagem-sol.jpg" controls muted loop playsinline preload="none"></video><h3>Clipe · embalagem</h3><p>Giro lento. Use os 3 primeiros segundos (depois o selo vira).</p></div>
+    <div class="vid c34"><video src="video/clipe-v4-nori.mp4" poster="video/clipe-v4-nori.jpg" controls muted loop playsinline preload="none"></video><h3>Clipe · alga</h3><p>Aproximação lenta, luz de janela.</p></div>
+  </div>
+  <div class="nota"><b>Ideia que vale mais do que qualquer IA:</b> o Patrick grava com o celular, na vertical, 3 segundos de mão abrindo a embalagem e o "crec" da primeira mordida. A gente encaixa no Reel 2 e nos anúncios. Vídeo de mão real é o conteúdo que mais converte em comida.</div>
+</div></section>
+
+<section id="anuncios"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Pago · Meta Ads (Instagram e Facebook)</p>
+  <h2>Anúncios <small>B2C primeiro, B2B em seguida</small></h2>
+  <p class="lead">Quatro peças para começar com pouca verba e medir. Todas mandam para o cardápio com a origem marcada, para sabermos no painel quais pedidos vieram de cada anúncio.</p>
+  <div class="ads">
+    <div class="ad"><a href="img/a1.jpg" download><img src="img/a1-m.jpg" alt="Anúncio: almoço que cabe na mão" loading="lazy"></a><dl>
+      <dt>Formato</dt><dd>Feed 4:5 · imagem</dd><dt>Objetivo</dt><dd>Vendas (cliques para o cardápio)</dd>
+      <dt>Público</dt><dd>Raio de 5 a 8 km no Guarujá, 18 a 45 anos, interesses em comida japonesa, academia e delivery</dd>
+      <dt>Texto</dt><dd>Almoço que cabe na mão: onigiri feito no dia, 30 g de proteína, entrega todo dia das 11h à meia-noite. Peça direto, sem taxa de app.</dd>
+      <dt>Botão</dt><dd>Peça agora → /cardapio/?origem=ig</dd></dl></div>
+    <div class="ad"><a href="img/a2.jpg" download><img src="img/a2-m.jpg" alt="Anúncio stories: cupom Aloha" loading="lazy"></a><dl>
+      <dt>Formato</dt><dd>Stories e Reels 9:16 · imagem (ou o Reel "Feito hoje")</dd><dt>Objetivo</dt><dd>Primeiro pedido</dd>
+      <dt>Público</dt><dd>Mesmo raio; exclui quem já pediu (lista de clientes do painel)</dd>
+      <dt>Texto</dt><dd>Primeiro pedido? Usa o cupom ALOHA e ganha shoyu e hashi de cortesia.</dd>
+      <dt>Botão</dt><dd>Peça agora → /cardapio/?origem=ig</dd></dl></div>
+    <div class="ad"><a href="img/a3.jpg" download><img src="img/a3-m.jpg" alt="Anúncio B2B: 50 onigiris" loading="lazy"></a><dl>
+      <dt>Formato</dt><dd>Feed 4:5 · imagem</dd><dt>Objetivo</dt><dd>Mensagens no WhatsApp</dd>
+      <dt>Público</dt><dd>Guarujá e Santos, 25 a 55 anos, interesses em organização de eventos, festas infantis e academias</dd>
+      <dt>Texto</dt><dd>50 onigiris embalados um a um para o seu evento. Sem prato, sem talher, sem bagunça. Peça um orçamento.</dd>
+      <dt>Botão</dt><dd>Enviar mensagem (WhatsApp)</dd></dl></div>
+    <div class="ad"><a href="img/a4.jpg" download><img src="img/a4-m.jpg" alt="Anúncio stories B2B: reunião das 15h" loading="lazy"></a><dl>
+      <dt>Formato</dt><dd>Stories 9:16 · imagem</dd><dt>Objetivo</dt><dd>Mensagens no WhatsApp</dd>
+      <dt>Público</dt><dd>Cargos de RH, administrativo e gestão, Baixada Santista</dd>
+      <dt>Texto</dt><dd>A reunião das 15h agradece. Coffee break com onigiri, com entrega agendada e opção de recorrência.</dd>
+      <dt>Botão</dt><dd>Enviar mensagem (WhatsApp)</dd></dl></div>
+  </div>
+  <div class="nota"><b>Como testar:</b> a mesma verba dividida entre o anúncio 1 e o 2 por 7 dias; o que trouxer pedido mais barato fica, o outro troca de foto. O B2B entra quando o Patrick confirmar kits e capacidade de produção. Verba e conta de anúncios: combinar com o Patrick.</div>
+</div></section>
+
+<section id="calendario"><div class="in">
+  <p class="eyebrow" style="color:var(--mar)">Primeiras duas semanas</p>
+  <h2>Calendário de posts</h2>
+  <table>
+    <thead><tr><th>Dia</th><th>Feed</th><th>Stories</th></tr></thead>
+    <tbody>
+      <tr><td>Seg</td><td>Carrossel 1 · "Você abre errado" (fixar no perfil)</td><td>Enquete: "Você já comeu onigiri?"</td></tr>
+      <tr><td>Qua</td><td>Reel "Puxa. Puxa. Crec."</td><td>Bastidor: montagem do dia (vídeo real do Patrick)</td></tr>
+      <tr><td>Sex</td><td>Carrossel 2 · "Cinco sabores"</td><td>Caixinha: "Qual sabor a gente lança?"</td></tr>
+      <tr><td>Sáb</td><td>Reel "Feito hoje"</td><td>Repost de quem marcar o perfil</td></tr>
+      <tr><td>Seg</td><td>Carrossel 3 · "Coffee break sem farelo"</td><td>Link do orçamento para eventos</td></tr>
+      <tr><td>Qua</td><td>Foto do dia com etiqueta de preço</td><td>Contagem para o fim de semana</td></tr>
+      <tr><td>Sex</td><td>Reel com o vídeo real do "crec"</td><td>Lembrete: cupom ALOHA no primeiro pedido</td></tr>
+    </tbody>
+  </table>
+  <div class="nota">Matriz editável das peças: <a href="pecas.html">pecas.html</a>. Trocar texto, preço ou foto leva minutos e o PNG sai no mesmo tamanho do Instagram.</div>
+</div></section>
+
+<footer><div class="in">Onigiri da Ilha · estúdio de conteúdo · versão 1, dezembro de 2026. Fotos: Patrick (originais) e edições de fundo feitas a partir delas. Página interna, não indexada.</div></footer>
+</body>
+</html>
