@@ -55,7 +55,7 @@ footer{padding:10px 0 50px;font-size:.85rem;color:#5b7377}
 <body>
 <header>
   <div class="in">
-    <p class="eyebrow"><a href="../">← Plano do projeto</a> · Onigiri da Ilha · tarefas T32–T34, T38, T84–T87</p>
+    <p class="eyebrow"><a href="../">← Plano do projeto</a> · Onigiri da Ilha · tarefas T32–T34, T38, T85–T87</p>
     <h1>Meta em ordem: <span>Facebook, Instagram, WhatsApp e anúncios</span></h1>
     <p>Passo a passo para fazer junto com o Patrick. No fim, tudo fica no nome dele, num portfólio empresarial só, e a gente recebe acesso sem nunca pedir senha. Marque cada item conforme for fazendo: fica salvo neste aparelho.</p>
     <div class="prog"><b id="pct">0%</b><div class="tr"><i id="bar"></i></div></div>
@@ -69,7 +69,7 @@ footer{padding:10px 0 50px;font-size:.85rem;color:#5b7377}
       <li>Celular do Patrick com os apps <b>Facebook</b>, <b>Instagram</b> e <b>WhatsApp Business</b>, e acesso ao e-mail dele.</li>
       <li>Senha do Instagram <b>@onigiridailhagja</b> (quem digita é ele).</li>
       <li>Logo e uma foto de capa (estão em <code>assets/logo/</code> e <code>assets/fotos/</code> do site).</li>
-      <li>CNPJ, endereço e telefone da empresa, se já existirem (necessário para a verificação da empresa).</li>
+      <li>CNPJ <b>não é necessário</b> para este roteiro: a conta de anúncios pode ser no CPF do Patrick e o app funciona sem verificar a empresa. A verificação (passo 7) fica para quando a Onigiri tiver CNPJ.</li>
       <li>Cartão de crédito dele para a conta de anúncios (pode ficar para depois).</li>
       <li>O seu e-mail do Facebook, para ele te adicionar como administrador.</li>
     </ul>
@@ -85,7 +85,7 @@ footer{padding:10px 0 50px;font-size:.85rem;color:#5b7377}
       <li><b>Comentários e mensagens</b>: aviso no grupo e respostas prontas para perguntas comuns (cardápio, horário, área de entrega).</li>
       <li><b>Anúncios</b>: criar e pausar campanhas, ajustar verba e mandar relatório semanal no grupo.</li>
       <li><b>Conversões</b>: cada pedido do cardápio volta para a Meta (API de Conversões) e os anúncios aprendem quem compra.</li>
-      <li><b>WhatsApp</b>: avisos automáticos de pedido aceito, saiu para entrega e entregue (com modelos aprovados pela Meta; mensagens têm custo por envio).</li>
+      <li><b>WhatsApp</b> (fora da Meta, por integração própria): avisos de pedido aceito, saiu para entrega e entregue.</li>
       <li><b>Relatórios</b>: alcance, seguidores e pedidos por origem no painel do Patrick.</li>
     </ul>
   </div>
@@ -127,7 +127,7 @@ const PASSOS = [
            'O número tem que estar no app WhatsApp Business (não no WhatsApp comum)',
            'Conectar o número à Página (código chega no WhatsApp)',
            'Ligar a mesma conta ao Instagram (botão "Enviar mensagem no WhatsApp")'],
-   dica: 'Para as mensagens automáticas (passo 8), a Meta permite usar o mesmo número no app e na API ao mesmo tempo ("coexistência"), quando disponível para o número. Assim o Patrick continua atendendo pelo celular.' },
+   dica: 'Os avisos automáticos de pedido não vão passar pela Meta: vamos usar uma integração própria, não oficial, ligada ao WhatsApp. Aqui é só ligar o número à Página e ao Instagram para o botão de mensagem.' },
  { t: 'Conta de anúncios e Pixel', q: 'Patrick · 10 min', onde: 'Configurações do negócio → Contas → Contas de anúncios → <code>Adicionar → Criar nova</code>',
    itens: ['Nome: Onigiri da Ilha · Fuso: (GMT-03:00) São Paulo · Moeda: BRL (real)',
            'Dar acesso de administrador a você na conta de anúncios',
@@ -136,16 +136,16 @@ const PASSOS = [
            'Gerenciador de Eventos → Conectar fontes de dados → Web → criar o conjunto de dados (Pixel) "Onigiri da Ilha Site" e ligar à conta de anúncios',
            'Configurações do negócio → Segurança da marca → Domínios → adicionar onigiridailha.com.br (a verificação por DNS a gente faz quando tiver o acesso ao Registro.br)'],
    cuidado: 'Fuso e moeda não mudam depois de criada a conta. Conferir antes de salvar.' },
- { t: 'Verificação da empresa', q: 'Patrick · 5 min + análise da Meta', onde: 'Configurações do negócio → Central de Segurança → <code>Iniciar verificação</code>',
+ { t: 'Verificação da empresa (depois, quando tiver CNPJ)', q: 'Pular por agora · Patrick, quando tiver CNPJ', onde: 'Configurações do negócio → Central de Segurança → <code>Iniciar verificação</code>',
    itens: ['Dados exatamente como no cartão do CNPJ (razão social, endereço, telefone)',
            'Documento: cartão CNPJ ou conta em nome da empresa',
            'Confirmar por e-mail, telefone ou domínio',
            'Aguardar a análise (de minutos a alguns dias)'],
-   dica: 'Sem CNPJ, dá para seguir os passos 8 e 9 em modo de desenvolvimento, mas o WhatsApp oficial e alguns limites só liberam com a empresa verificada. Depende da tarefa T53 (CNPJ).' },
+   dica: 'Sem verificação funcionam: posts automáticos, comentários, insights, anúncios e Pixel nos ativos do próprio Patrick. O que fica limitado: só 1 usuário do sistema (é o que precisamos) e o acesso avançado, que só serve para contas de terceiros. Não usar CNPJ de outra empresa: o portfólio fica preso a ela.' },
  { t: 'Aplicativo da Onigiri da Ilha na Meta', q: 'Patrick (ou você, como admin) · 15 min', onde: '<code>developers.facebook.com</code> → Meus apps → Criar app',
    itens: ['Patrick se registra como desenvolvedor (aceita os termos com o Facebook dele)',
            'Nome do app: Onigiri da Ilha Automações · e-mail de contato do Patrick',
-           'Casos de uso: Gerenciar conteúdo e mensagens no Instagram · Gerenciar tudo na sua Página · Criar e gerenciar anúncios (API de Marketing) · WhatsApp (quando for usar)',
+           'Casos de uso: Gerenciar conteúdo e mensagens no Instagram · Gerenciar tudo na sua Página · Criar e gerenciar anúncios (API de Marketing)',
            'Ligar o app ao portfólio empresarial "Onigiri da Ilha"',
            'Funções do app → adicionar você como Administrador',
            'Configurações básicas: URL da política de privacidade (a gente publica em onigiridailha.com.br/privacidade) e ícone (logo)',
@@ -153,11 +153,11 @@ const PASSOS = [
    dica: 'Como o app só mexe nos ativos do próprio Patrick e as pessoas que usam têm função no app, a maior parte funciona sem revisão da Meta. Revisão só se um dia o app for usado para contas de terceiros.' },
  { t: 'Usuário do sistema e token (o acesso para automatizar)', q: 'Patrick ou você (admin) · 10 min', onde: 'Configurações do negócio → Usuários → <code>Usuários do sistema</code> → Adicionar',
    itens: ['Criar usuário do sistema "automacao-onigiri" com função Administrador',
-           'Atribuir ativos com controle total: Página, Instagram, conta de anúncios, Pixel, app e (depois) a conta do WhatsApp',
+           'Atribuir ativos com controle total: Página, Instagram, conta de anúncios, Pixel e app',
            'Gerar token → escolher o app do passo 8 → validade: nunca expira',
            'Marcar as permissões listadas abaixo',
            'Copiar o token na hora e mandar só para você, por canal privado (ou colar direto no gerenciador de senhas). Nunca no grupo'],
-   perm: ['pages_show_list','pages_read_engagement','pages_manage_posts','pages_manage_metadata','pages_messaging','instagram_basic','instagram_content_publish','instagram_manage_comments','instagram_manage_insights','instagram_manage_messages','ads_management','ads_read','business_management','whatsapp_business_management','whatsapp_business_messaging'],
+   perm: ['pages_show_list','pages_read_engagement','pages_manage_posts','pages_manage_metadata','pages_messaging','instagram_basic','instagram_content_publish','instagram_manage_comments','instagram_manage_insights','instagram_manage_messages','ads_management','ads_read','business_management'],
    cuidado: 'O token dá acesso a tudo acima. Se vazar, é só voltar aqui e gerar outro (o antigo para de funcionar).' },
  { t: 'Passar os acessos para o Mike', q: 'Você · 5 min', onde: 'Aqui no computador, fora do grupo',
    itens: ['ID do portfólio empresarial, da Página, do Instagram, da conta de anúncios (act_…), do Pixel e do app',

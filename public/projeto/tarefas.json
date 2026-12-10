@@ -196,7 +196,7 @@
         {
           "id": "T53",
           "titulo": "Empresa com a atividade certa",
-          "detalhe": "CNPJ com CNAE de fornecimento de alimentos preparados para consumo domiciliar (5620-1/04). Se for MEI, conferir o teto de faturamento anual; revenda para academias e cafés pode exigir outra atividade.",
+          "detalhe": "CNPJ com CNAE de fornecimento de alimentos preparados para consumo domiciliar (5620-1/04). Se for MEI, conferir o teto de faturamento anual; revenda para academias e cafés pode exigir outra atividade. Alternativa a avaliar com o contador: se o Patrick já tem outra empresa, incluir essa atividade nela e operar a Onigiri por esse CNPJ (aí ele serve para nota, licença, INPI e Meta).",
           "status": "fazer",
           "resp": "Patrick + contador",
           "lei": "Lei Complementar 123/2006 (Simples/MEI)",
@@ -556,8 +556,8 @@
         },
         {
           "id": "T84",
-          "titulo": "Verificação da empresa na Meta",
-          "detalhe": "Com os dados do CNPJ. Libera o WhatsApp oficial e limites maiores. Passo 7 do roteiro.",
+          "titulo": "Verificação da empresa na Meta (quando tiver CNPJ)",
+          "detalhe": "Opcional por agora: posts, anúncios e API funcionam sem ela. Fazer com o CNPJ da própria Onigiri, nunca de outra empresa.",
           "status": "fazer",
           "resp": "Patrick",
           "depende": "T53",
@@ -566,7 +566,7 @@
         {
           "id": "T85",
           "titulo": "Aplicativo na Meta for Developers (acesso à API)",
-          "detalhe": "App \"Onigiri da Ilha Automações\" no portfólio do Patrick, com Instagram, Página, API de Marketing (anúncios) e WhatsApp. Passo 8 do roteiro.",
+          "detalhe": "App \"Onigiri da Ilha Automações\" no portfólio do Patrick, com Instagram, Página e API de Marketing (anúncios). Não precisa de CNPJ. Passo 8 do roteiro.",
           "status": "fazer",
           "resp": "Patrick + Mike",
           "depende": "T33",
@@ -575,7 +575,7 @@
         {
           "id": "T86",
           "titulo": "Usuário do sistema e token da API",
-          "detalhe": "Token que não expira, com as permissões de posts, comentários, insights e anúncios. Guardado só nos segredos do servidor. Passos 9 e 10 do roteiro.",
+          "detalhe": "Token que não expira, com as permissões de posts, comentários, insights e anúncios. Portfólio sem verificação permite 1 usuário do sistema, o suficiente. Passos 9 e 10 do roteiro.",
           "status": "fazer",
           "resp": "Patrick + Mike",
           "depende": "T85",
@@ -676,8 +676,8 @@
       "tarefas": [
         {
           "id": "T43",
-          "titulo": "WhatsApp oficial (API) para avisos automáticos",
-          "detalhe": "Pedido aceito, saiu pra entrega, entregue, sem o Patrick digitar.",
+          "titulo": "Avisos automáticos no WhatsApp (integração não oficial)",
+          "detalhe": "Pedido aceito, saiu pra entrega, entregue, sem o Patrick digitar, por uma API não oficial ligada ao número. Risco: o WhatsApp pode bloquear números com uso automatizado; enviar só para quem fez pedido, em volume baixo, e ter um número reserva.",
           "status": "fazer",
           "resp": "Mike",
           "depende": "T13"
@@ -752,6 +752,10 @@
   ],
   "pedidos": [],
   "historico": [
+    {
+      "data": "10/12",
+      "texto": "Decisão: WhatsApp por integração não oficial; API da Meta só para Instagram, Página e anúncios, sem depender de CNPJ."
+    },
     {
       "data": "10/12",
       "texto": "Roteiro da Meta para fazer com o Patrick: Facebook, Página, Instagram, WhatsApp, anúncios, app da API e token (T32–T34, T84–T87)."
