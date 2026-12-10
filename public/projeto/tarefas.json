@@ -539,19 +539,55 @@
         },
         {
           "id": "T32",
-          "titulo": "Conta profissional no Instagram ligada a uma Página do Facebook",
-          "detalhe": "Exigência da Meta para publicar automático e anunciar.",
+          "titulo": "Facebook do Patrick, Página e Instagram profissional ligados",
+          "detalhe": "Perfil com dois fatores, Página Onigiri da Ilha, Instagram como conta Empresa e WhatsApp Business ligados. Passos 1, 2, 4 e 5 do roteiro.",
           "status": "fazer",
-          "resp": "Patrick",
-          "depende": "T30"
+          "resp": "Patrick + Mike",
+          "link": "meta/"
         },
         {
           "id": "T33",
-          "titulo": "Acesso de parceiro no Business Manager",
-          "detalhe": "Patrick adiciona a gente como parceiro, sem passar senha.",
+          "titulo": "Portfólio empresarial com dois administradores",
+          "detalhe": "Página, Instagram e conta de anúncios no portfólio do Patrick, com a gente como administrador. Sem passar senha. Passo 3 do roteiro.",
           "status": "fazer",
           "resp": "Patrick",
-          "depende": "T32"
+          "depende": "T32",
+          "link": "meta/#p3"
+        },
+        {
+          "id": "T84",
+          "titulo": "Verificação da empresa na Meta",
+          "detalhe": "Com os dados do CNPJ. Libera o WhatsApp oficial e limites maiores. Passo 7 do roteiro.",
+          "status": "fazer",
+          "resp": "Patrick",
+          "depende": "T53",
+          "link": "meta/#p7"
+        },
+        {
+          "id": "T85",
+          "titulo": "Aplicativo na Meta for Developers (acesso à API)",
+          "detalhe": "App \"Onigiri da Ilha Automações\" no portfólio do Patrick, com Instagram, Página, API de Marketing (anúncios) e WhatsApp. Passo 8 do roteiro.",
+          "status": "fazer",
+          "resp": "Patrick + Mike",
+          "depende": "T33",
+          "link": "meta/#p8"
+        },
+        {
+          "id": "T86",
+          "titulo": "Usuário do sistema e token da API",
+          "detalhe": "Token que não expira, com as permissões de posts, comentários, insights e anúncios. Guardado só nos segredos do servidor. Passos 9 e 10 do roteiro.",
+          "status": "fazer",
+          "resp": "Patrick + Mike",
+          "depende": "T85",
+          "link": "meta/#p9"
+        },
+        {
+          "id": "T87",
+          "titulo": "Política de privacidade publicada",
+          "detalhe": "A Meta exige a URL no app. Mesma página da tarefa de LGPD.",
+          "status": "fazer",
+          "resp": "Mike",
+          "depende": "T11"
         },
         {
           "id": "T34",
@@ -559,7 +595,7 @@
           "detalhe": "Posts, Reels e Stories saem sozinhos no horário do calendário, pela API oficial da Meta.",
           "status": "fazer",
           "resp": "Mike",
-          "depende": "T33"
+          "depende": "T86"
         },
         {
           "id": "T35",
@@ -716,6 +752,10 @@
   ],
   "pedidos": [],
   "historico": [
+    {
+      "data": "10/12",
+      "texto": "Roteiro da Meta para fazer com o Patrick: Facebook, Página, Instagram, WhatsApp, anúncios, app da API e token (T32–T34, T84–T87)."
+    },
     {
       "data": "10/12",
       "texto": "Domínio onigiridailha.com.br registrado pelo Patrick. Nova fase: marca e domínios (T73–T81), com busca no INPI."

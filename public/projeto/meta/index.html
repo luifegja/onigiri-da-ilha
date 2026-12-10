@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passo a passo Meta · Onigiri da Ilha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo/favicon.png">
+<link rel="stylesheet" href="../../assets/ds.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.55 var(--f-texto);background:var(--arroz);color:var(--cafe)}
+.in{width:min(860px,100% - 28px);margin:0 auto}
+header{background:var(--abismo);color:var(--arroz);padding:40px 0 30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:var(--grao);mix-blend-mode:overlay;opacity:.25;pointer-events:none}
+.eyebrow{font:800 .8rem/1 var(--f-marca);letter-spacing:.2em;text-transform:uppercase;color:var(--mar-claro);margin:0}
+.eyebrow a{color:inherit}
+h1{margin:.15em 0 .25em;font:800 clamp(2.2rem,7vw,3.8rem)/.92 var(--f-marca);text-transform:uppercase}
+h1 span{color:var(--sol)}
+header p{margin:0;max-width:640px;opacity:.92}
+.prog{margin-top:20px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.prog b{font:800 2.2rem/1 var(--f-marca);color:var(--sol);min-width:3.2em}
+.prog .tr{flex:1;height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.prog .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mar),var(--mar-claro));transition:width .3s}
+main{padding:26px 0 40px}
+.box{background:#fff;border-radius:var(--r-l);padding:20px 22px;margin:16px 0;box-shadow:0 10px 30px rgba(14,59,67,.07)}
+.box.alerta{border-top:6px solid var(--hibisco)}
+.box.ok{border-top:6px solid var(--folha)}
+h2{font:800 1.6rem/1.05 var(--f-marca);text-transform:uppercase;color:var(--abismo);margin:0 0 .4em}
+.box ul{margin:.3em 0 0;padding-left:1.2em}.box li{margin:.25em 0}
+.passo{background:#fff;border-radius:var(--r-l);margin:16px 0;box-shadow:0 10px 30px rgba(14,59,67,.07);overflow:hidden}
+.passo>summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center}
+.passo>summary::-webkit-details-marker{display:none}
+.passo .n{font:800 2.2rem/1 var(--f-marca);color:var(--mar);grid-row:span 2}
+.passo h3{margin:0;font:800 1.3rem/1.05 var(--f-marca);text-transform:uppercase;color:var(--abismo)}
+.passo .quem{font-size:.85rem;color:#5b7377;grid-column:2}
+.passo .cont{font:800 .8rem var(--f-marca);color:var(--abismo);background:var(--espuma);border-radius:99px;padding:.45em .8em;grid-row:span 2;white-space:nowrap}
+.passo.feito .cont{background:var(--folha);color:#fff}
+.passo.feito .n{color:var(--folha)}
+.corpo{padding:4px 20px 20px;border-top:1px solid rgba(14,59,67,.08)}
+.onde{font-size:.88rem;background:var(--espuma);border-radius:10px;padding:8px 12px;margin:12px 0 4px}
+.onde code{font:700 .85rem ui-monospace,Consolas,monospace;color:var(--abismo)}
+label.ck{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 4px;border-bottom:1px dashed rgba(14,59,67,.1);cursor:pointer}
+label.ck:last-of-type{border-bottom:0}
+label.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--folha)}
+label.ck:has(input:checked) span{color:#7b8f93;text-decoration:line-through}
+.cuidado{margin-top:12px;font-size:.9rem;background:#fff4f4;border-left:4px solid var(--hibisco);padding:10px 12px;border-radius:0 10px 10px 0}
+.dica{margin-top:12px;font-size:.9rem;background:#fff9e8;border-left:4px solid var(--sol);padding:10px 12px;border-radius:0 10px 10px 0}
+.perm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.perm code{font:700 .78rem ui-monospace,Consolas,monospace;background:var(--espuma);color:var(--abismo);padding:.35em .6em;border-radius:8px}
+.zerar{margin-top:10px;background:none;border:1px solid rgba(14,59,67,.25);border-radius:99px;padding:.5em 1em;font:700 .8rem var(--f-texto);color:var(--abismo);cursor:pointer}
+footer{padding:10px 0 50px;font-size:.85rem;color:#5b7377}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <p class="eyebrow"><a href="../">← Plano do projeto</a> · Onigiri da Ilha · tarefas T32–T34, T38, T84–T87</p>
+    <h1>Meta em ordem: <span>Facebook, Instagram, WhatsApp e anúncios</span></h1>
+    <p>Passo a passo para fazer junto com o Patrick. No fim, tudo fica no nome dele, num portfólio empresarial só, e a gente recebe acesso sem nunca pedir senha. Marque cada item conforme for fazendo: fica salvo neste aparelho.</p>
+    <div class="prog"><b id="pct">0%</b><div class="tr"><i id="bar"></i></div></div>
+  </div>
+</header>
+
+<main class="in">
+  <div class="box alerta">
+    <h2>Antes de começar (10 min)</h2>
+    <ul>
+      <li>Celular do Patrick com os apps <b>Facebook</b>, <b>Instagram</b> e <b>WhatsApp Business</b>, e acesso ao e-mail dele.</li>
+      <li>Senha do Instagram <b>@onigiridailhagja</b> (quem digita é ele).</li>
+      <li>Logo e uma foto de capa (estão em <code>assets/logo/</code> e <code>assets/fotos/</code> do site).</li>
+      <li>CNPJ, endereço e telefone da empresa, se já existirem (necessário para a verificação da empresa).</li>
+      <li>Cartão de crédito dele para a conta de anúncios (pode ficar para depois).</li>
+      <li>O seu e-mail do Facebook, para ele te adicionar como administrador.</li>
+    </ul>
+    <div class="cuidado"><b>Regra de ouro:</b> nenhuma senha passa pelo grupo nem por nós. O Patrick é o dono de tudo; a gente entra como administrador ou parceiro, e a automação usa um token de "usuário do sistema", que dá para desligar a qualquer momento.</div>
+  </div>
+
+  <div id="passos"></div>
+
+  <div class="box ok">
+    <h2>O que vamos automatizar com isso</h2>
+    <ul>
+      <li><b>Posts agendados</b> no Instagram e na Página (feed, carrossel, Reels e Stories) a partir do calendário de conteúdo, com aprovação do Patrick no grupo.</li>
+      <li><b>Comentários e mensagens</b>: aviso no grupo e respostas prontas para perguntas comuns (cardápio, horário, área de entrega).</li>
+      <li><b>Anúncios</b>: criar e pausar campanhas, ajustar verba e mandar relatório semanal no grupo.</li>
+      <li><b>Conversões</b>: cada pedido do cardápio volta para a Meta (API de Conversões) e os anúncios aprendem quem compra.</li>
+      <li><b>WhatsApp</b>: avisos automáticos de pedido aceito, saiu para entrega e entregue (com modelos aprovados pela Meta; mensagens têm custo por envio).</li>
+      <li><b>Relatórios</b>: alcance, seguidores e pedidos por origem no painel do Patrick.</li>
+    </ul>
+  </div>
+  <button type="button" class="zerar" id="zerar">Desmarcar tudo</button>
+</main>
+<footer class="in">Telas e nomes de menu da Meta mudam com frequência; se algo estiver em outro lugar, procure pelo nome na busca das Configurações do negócio.</footer>
+
+<script>
+const PASSOS = [
+ { t: 'Perfil pessoal do Facebook do Patrick', q: 'Patrick · 10 min', onde: 'App do Facebook ou <code>facebook.com</code>',
+   itens: ['Entrar no perfil pessoal dele (nome real; perfil falso é bloqueado e derruba tudo junto)',
+           'Ligar a autenticação de dois fatores: Configurações → Central de Contas → Senha e segurança → Autenticação de dois fatores (app autenticador ou SMS)',
+           'Conferir e-mail e celular de recuperação atualizados',
+           'Adicionar você como amigo (facilita convidar como administrador depois)'],
+   cuidado: 'A Meta exige dois fatores de quem administra negócio. Sem isso, os passos 3 e 6 travam.' },
+ { t: 'Página do Facebook "Onigiri da Ilha"', q: 'Patrick · 10 min', onde: 'Facebook → Menu → Páginas → <code>Criar nova Página</code>',
+   itens: ['Nome: Onigiri da Ilha · Categoria: Restaurante de comida japonesa (e Serviço de entrega de comida)',
+           'Foto do perfil: logo · Capa: foto do onigiri',
+           'Bio: "O sabor do Japão, a alma do Havaí. Onigiris artesanais com delivery no Guarujá, todos os dias das 11h à meia-noite."',
+           'Site: link do cardápio (por enquanto onigiri-da-ilha.pages.dev/cardapio/?origem=fb)',
+           'Horário: todos os dias, 11h às 0h · Cidade: Guarujá/SP',
+           'Configurações da Página → Acesso à Página: adicionar você com acesso total (controle total)'],
+   dica: 'Se já existir uma Página antiga, usar ela em vez de criar outra.' },
+ { t: 'Portfólio empresarial (Business Manager)', q: 'Patrick · 10 min', onde: '<code>business.facebook.com</code> → Criar portfólio empresarial',
+   itens: ['Nome do portfólio: Onigiri da Ilha · nome e e-mail comercial do Patrick',
+           'Configurações do negócio → Contas → Páginas → Adicionar → a Página do passo 2',
+           'Configurações do negócio → Usuários → Pessoas → Convidar: você, como Administrador (acesso total)',
+           'Você aceita o convite pelo e-mail',
+           'Informações da empresa: endereço, telefone e site preenchidos'],
+   cuidado: 'Ter pelo menos dois administradores (Patrick e você). Com um só, se ele perder o acesso, perde tudo.' },
+ { t: 'Instagram profissional ligado à Página', q: 'Patrick · 5 min', onde: 'App do Instagram → Configurações → Tipo de conta e ferramentas',
+   itens: ['Mudar para conta profissional, tipo Empresa (não Criador de conteúdo)',
+           'Ligar dois fatores no Instagram também (Central de Contas)',
+           'Na Página do Facebook: Configurações → Contas vinculadas → Instagram → conectar @onigiridailhagja',
+           'Configurações do negócio → Contas → Contas do Instagram → Adicionar → @onigiridailhagja',
+           'Botão de contato do perfil: WhatsApp e link do cardápio na bio (?origem=ig)'] },
+ { t: 'WhatsApp Business ligado à Página', q: 'Patrick · 5 min', onde: 'Página do Facebook → Configurações → Contas vinculadas → WhatsApp',
+   itens: ['Confirmar qual número é o do delivery (hoje no site: (13) 99682-6772)',
+           'O número tem que estar no app WhatsApp Business (não no WhatsApp comum)',
+           'Conectar o número à Página (código chega no WhatsApp)',
+           'Ligar a mesma conta ao Instagram (botão "Enviar mensagem no WhatsApp")'],
+   dica: 'Para as mensagens automáticas (passo 8), a Meta permite usar o mesmo número no app e na API ao mesmo tempo ("coexistência"), quando disponível para o número. Assim o Patrick continua atendendo pelo celular.' },
+ { t: 'Conta de anúncios e Pixel', q: 'Patrick · 10 min', onde: 'Configurações do negócio → Contas → Contas de anúncios → <code>Adicionar → Criar nova</code>',
+   itens: ['Nome: Onigiri da Ilha · Fuso: (GMT-03:00) São Paulo · Moeda: BRL (real)',
+           'Dar acesso de administrador a você na conta de anúncios',
+           'Forma de pagamento: cartão do Patrick (Configurações de pagamento)',
+           'Limite de gastos da conta, para não passar da verba combinada',
+           'Gerenciador de Eventos → Conectar fontes de dados → Web → criar o conjunto de dados (Pixel) "Onigiri da Ilha Site" e ligar à conta de anúncios',
+           'Configurações do negócio → Segurança da marca → Domínios → adicionar onigiridailha.com.br (a verificação por DNS a gente faz quando tiver o acesso ao Registro.br)'],
+   cuidado: 'Fuso e moeda não mudam depois de criada a conta. Conferir antes de salvar.' },
+ { t: 'Verificação da empresa', q: 'Patrick · 5 min + análise da Meta', onde: 'Configurações do negócio → Central de Segurança → <code>Iniciar verificação</code>',
+   itens: ['Dados exatamente como no cartão do CNPJ (razão social, endereço, telefone)',
+           'Documento: cartão CNPJ ou conta em nome da empresa',
+           'Confirmar por e-mail, telefone ou domínio',
+           'Aguardar a análise (de minutos a alguns dias)'],
+   dica: 'Sem CNPJ, dá para seguir os passos 8 e 9 em modo de desenvolvimento, mas o WhatsApp oficial e alguns limites só liberam com a empresa verificada. Depende da tarefa T53 (CNPJ).' },
+ { t: 'Aplicativo da Onigiri da Ilha na Meta', q: 'Patrick (ou você, como admin) · 15 min', onde: '<code>developers.facebook.com</code> → Meus apps → Criar app',
+   itens: ['Patrick se registra como desenvolvedor (aceita os termos com o Facebook dele)',
+           'Nome do app: Onigiri da Ilha Automações · e-mail de contato do Patrick',
+           'Casos de uso: Gerenciar conteúdo e mensagens no Instagram · Gerenciar tudo na sua Página · Criar e gerenciar anúncios (API de Marketing) · WhatsApp (quando for usar)',
+           'Ligar o app ao portfólio empresarial "Onigiri da Ilha"',
+           'Funções do app → adicionar você como Administrador',
+           'Configurações básicas: URL da política de privacidade (a gente publica em onigiridailha.com.br/privacidade) e ícone (logo)',
+           'Anotar o ID do app (não é segredo) e deixar a Chave secreta do app só no painel'],
+   dica: 'Como o app só mexe nos ativos do próprio Patrick e as pessoas que usam têm função no app, a maior parte funciona sem revisão da Meta. Revisão só se um dia o app for usado para contas de terceiros.' },
+ { t: 'Usuário do sistema e token (o acesso para automatizar)', q: 'Patrick ou você (admin) · 10 min', onde: 'Configurações do negócio → Usuários → <code>Usuários do sistema</code> → Adicionar',
+   itens: ['Criar usuário do sistema "automacao-onigiri" com função Administrador',
+           'Atribuir ativos com controle total: Página, Instagram, conta de anúncios, Pixel, app e (depois) a conta do WhatsApp',
+           'Gerar token → escolher o app do passo 8 → validade: nunca expira',
+           'Marcar as permissões listadas abaixo',
+           'Copiar o token na hora e mandar só para você, por canal privado (ou colar direto no gerenciador de senhas). Nunca no grupo'],
+   perm: ['pages_show_list','pages_read_engagement','pages_manage_posts','pages_manage_metadata','pages_messaging','instagram_basic','instagram_content_publish','instagram_manage_comments','instagram_manage_insights','instagram_manage_messages','ads_management','ads_read','business_management','whatsapp_business_management','whatsapp_business_messaging'],
+   cuidado: 'O token dá acesso a tudo acima. Se vazar, é só voltar aqui e gerar outro (o antigo para de funcionar).' },
+ { t: 'Passar os acessos para o Mike', q: 'Você · 5 min', onde: 'Aqui no computador, fora do grupo',
+   itens: ['ID do portfólio empresarial, da Página, do Instagram, da conta de anúncios (act_…), do Pixel e do app',
+           'Token do usuário do sistema → guardado só em .dev.vars e nos secrets do Cloudflare (nunca no git)',
+           'Mike testa: lê a Página, lê o Instagram, lê a conta de anúncios e faz um post de teste agendado (apagado em seguida)',
+           'Mike avisa no grupo que está tudo conectado e atualiza o plano'] }
+];
+
+const KEY = 'oi_meta_passos';
+const marcado = JSON.parse(localStorage.getItem(KEY) || '{}');
+const esc = s => s;
+document.getElementById('passos').innerHTML = PASSOS.map((p, i) => `
+  <details class="passo" id="p${i + 1}" ${i === 0 ? 'open' : ''}>
+    <summary><span class="n">${i + 1}</span><h3>${p.t}</h3><span class="cont" data-c="${i}"></span><span class="quem">${p.q}</span></summary>
+    <div class="corpo">
+      <p class="onde">📍 ${p.onde}</p>
+      ${p.itens.map((it, j) => `<label class="ck"><input type="checkbox" data-k="${i}-${j}"><span>${it}</span></label>`).join('')}
+      ${p.perm ? `<div class="perm">${p.perm.map(x => `<code>${x}</code>`).join('')}</div>` : ''}
+      ${p.cuidado ? `<div class="cuidado">⚠️ ${p.cuidado}</div>` : ''}
+      ${p.dica ? `<div class="dica">💡 ${p.dica}</div>` : ''}
+    </div>
+  </details>`).join('');
+
+function atualiza() {
+  let tot = 0, ok = 0;
+  PASSOS.forEach((p, i) => {
+    const n = p.itens.length, f = p.itens.filter((_, j) => marcado[`${i}-${j}`]).length;
+    tot += n; ok += f;
+    document.querySelector(`[data-c="${i}"]`).textContent = f === n ? '✓ feito' : `${f}/${n}`;
+    document.getElementById('p' + (i + 1)).classList.toggle('feito', f === n);
+  });
+  const pct = Math.round(ok / tot * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('bar').style.width = pct + '%';
+}
+document.querySelectorAll('input[data-k]').forEach(c => { c.checked = !!marcado[c.dataset.k]; });
+document.getElementById('passos').addEventListener('change', e => {
+  const c = e.target; if (!c.dataset.k) return;
+  if (c.checked) marcado[c.dataset.k] = 1; else delete marcado[c.dataset.k];
+  localStorage.setItem(KEY, JSON.stringify(marcado)); atualiza();
+  const [i] = c.dataset.k.split('-').map(Number), p = PASSOS[i];
+  if (p.itens.every((_, j) => marcado[`${i}-${j}`])) { const prox = document.getElementById('p' + (i + 2)); if (prox) { document.getElementById('p' + (i + 1)).open = false; prox.open = true; prox.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+});
+document.getElementById('zerar').addEventListener('click', () => { for (const k in marcado) delete marcado[k]; localStorage.removeItem(KEY); document.querySelectorAll('input[data-k]').forEach(c => c.checked = false); atualiza(); });
+atualiza();
+if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') { document.getElementById('p1').open = false; d.open = true; d.scrollIntoView({ block: 'start' }); } }
+</script>
+</body>
+</html>
