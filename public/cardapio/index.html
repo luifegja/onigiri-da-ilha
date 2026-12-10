@@ -324,7 +324,7 @@ function renderLoja() {
   f.textContent = !sit.aberto ? `${sit.texto}. Dá pra montar o pedido, mas o envio só abre no horário.` : L.aviso;
   $('#dia').hidden = !L.prato_do_dia; $('#dia-txt').textContent = L.prato_do_dia;
   const C = DADOS.clube;
-  $('#clube').hidden = !C.ativo;
+  $('#clube').hidden = !C.ativo || SO_WHATS;
   $('#clube-t').textContent = `A cada ${C.meta} pedidos diretos, o ${C.meta + 1}º tem ${C.premio}.`;
   $('#clube-txt').textContent = C.texto;
   renderBanner();
@@ -339,7 +339,7 @@ function renderBanner() {
   b.hidden = false;
   b.innerHTML = OI.origem === 'ifood'
     ? `<span class="ic">🛵</span><div><b>Que bom te ver por aqui!</b><p>Pedindo direto você fala com quem prepara, e o primeiro pedido tem ${esc(texto)} com o cupom <code>${esc(cd.codigo)}</code>.</p></div>`
-    : `<span class="ic">🎁</span><div><b>Primeiro pedido direto tem ${esc(texto)}</b><p>Use o cupom <code>${esc(cd.codigo)}</code> no fechamento. Pedindo aqui o pedido vai direto pra cozinha, sem taxa de app.</p></div>`;
+    : `<span class="ic">🎁</span><div><b>Primeiro pedido direto tem ${esc(texto)}</b><p>Use o cupom <code>${esc(cd.codigo)}</code> no fechamento. ${SO_WHATS ? 'Pedindo aqui, o pedido chega direto no nosso WhatsApp, sem taxa de app.' : 'Pedindo aqui o pedido vai direto pra cozinha, sem taxa de app.'}</p></div>`;
   b.insertAdjacentHTML('beforeend', '<button type="button" class="x" aria-label="Fechar aviso">×</button>');
   b.querySelector('.x').onclick = () => { b.hidden = true; OI.ls.set('oi_banner_fechado', 'true'); };
 }
@@ -502,6 +502,9 @@ document.addEventListener('touchstart', (e) => { const t = e.target.closest('.ga
 document.addEventListener('touchend', (e) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 70 && gavAberta !== '#ok') fecharTudo(); y0 = null; }, { passive: true });
 
 /* ---------- fechamento ---------- */
+// Modo simples (decisão de 10/12/2026): o pedido não é gravado no sistema; o botão monta o resumo e abre o WhatsApp da loja.
+// Para voltar ao fluxo completo (pedido no painel, acompanhamento, clube), trocar para false.
+const SO_WHATS = true;
 const form = $('#form');
 const digitos = (s) => String(s || '').replace(/\D/g, '');
 function mascaraTel(el) {
@@ -530,7 +533,7 @@ function ajustarForm() {
   $('#pag-dica').textContent = modo === 'entrega' ? 'na entrega' : modo === 'mesa' ? 'na mesa' : 'na retirada';
   $('#tel-dica').textContent = modo === 'mesa' ? '(opcional, pra receber os avisos)' : '(a confirmação chega nele)';
   form.telefone.required = modo !== 'mesa';
-  $('#nota-pe').textContent = modo === 'entrega' ? 'A confirmação do pedido chega no seu WhatsApp. A taxa de entrega já está no total; o tempo é uma previsão.' : modo === 'mesa' ? 'O pedido vai direto pra cozinha e chega na sua mesa.' : 'A confirmação chega no seu WhatsApp. Retire quando avisarmos.';
+  $('#nota-pe').textContent = SO_WHATS ? 'Ao tocar, abre o WhatsApp da loja com o seu pedido já escrito. É só enviar a mensagem.' : modo === 'entrega' ? 'A confirmação do pedido chega no seu WhatsApp. A taxa de entrega já está no total; o tempo é uma previsão.' : modo === 'mesa' ? 'O pedido vai direto pra cozinha e chega na sua mesa.' : 'A confirmação chega no seu WhatsApp. Retire quando avisarmos.';
   atualizar();
 }
 form.addEventListener('change', (e) => { ajustarForm(); if (['telefone'].includes(e.target.name)) revalidarCupom(); });
@@ -565,7 +568,7 @@ function atualizar(avisos) {
   $('#troco-total').textContent = `(total ${brl(sub - desc + taxa)})`;
   const fechado = L && !L.situacao.aberto;
   $('#enviar').disabled = enviando || fechado || !n || !!falta;
-  $('#enviar-txt').textContent = enviando ? 'Enviando…' : fechado ? L.situacao.texto : falta ? `Faltam ${brl(falta)}` : 'Fazer o pedido';
+  $('#enviar-txt').textContent = enviando ? 'Enviando…' : fechado ? L.situacao.texto : falta ? `Faltam ${brl(falta)}` : SO_WHATS ? 'Enviar pedido no WhatsApp' : 'Fazer o pedido';
   $('#enviar-tot').textContent = n && !fechado && !falta ? brl(sub - desc + taxa) : '';
   if (cupom && cupom.minimo > sub) { cupom = null; $('#cupom-msg').className = 'msg ruim'; $('#cupom-msg').textContent = 'O cupom saiu: o pedido ficou abaixo do mínimo dele.'; atualizar(); }
 }
@@ -624,6 +627,7 @@ form.addEventListener('submit', async (e) => {
   if (e.submitter && e.submitter.id !== 'enviar') return;
   if (enviando) return;
   if (!validar()) return;
+  if (SO_WHATS) return pedirNoWhats();
   const endereco = form.modo.value === 'entrega' ? `${form.rua.value.trim()}, ${form.numero.value.trim()}` : '';
   const corpo = {
     nome: form.nome.value.trim(), telefone: form.telefone.value, modo: form.modo.value, mesa: form.mesa.value, k: MESA_K, bairro_id: form.bairro_id.value, endereco, complemento: form.complemento.value.trim(), referencia: form.referencia.value.trim(),
@@ -656,6 +660,41 @@ form.addEventListener('submit', async (e) => {
     $('#erro').innerHTML = err.name === 'AbortError' ? 'Demorou demais pra responder. O pedido <b>pode ter sido enviado</b>: confira o WhatsApp antes de repetir, ou toque em "Fazer o pedido" de novo que a gente não duplica.' : 'Sem conexão. Confere a internet e toca de novo (não duplica).';
   } finally { clearTimeout(tm); enviando = false; atualizar(); }
 });
+
+function mensagemPedido() {
+  const sub = subtotal(), taxa = taxaAtual(), desc = descontoAtual(), modo = form.modo.value;
+  const bairro = (DADOS.bairros.find((b) => String(b.id) === String(form.bairro_id.value)) || {}).nome || '';
+  const L = [`*Pedido · ${DADOS.loja.nome}*`, ''];
+  for (const l of carrinho) L.push(`${l.qtd}x ${l.nome}${l.variacao ? ' · ' + l.variacao : ''}${l.detalhes ? ' (' + l.detalhes + ')' : ''} · ${brl(l.preco_unit * l.qtd)}`);
+  L.push('', `Subtotal: ${brl(sub)}`);
+  if (cupom) L.push(`Cupom ${cupom.codigo}${cupom.brinde ? ': ' + cupom.brinde : desc ? ': − ' + brl(desc) : ''}`);
+  if (modo === 'entrega') L.push(`Entrega (${bairro}): ${brl(taxa)}`);
+  L.push(`*Total: ${brl(sub - desc + taxa)}*`, '');
+  L.push(`*${modo === 'entrega' ? 'Entrega' : 'Retirada'}*`, `Nome: ${form.nome.value.trim()}`, `WhatsApp: ${form.telefone.value}`);
+  if (modo === 'entrega') {
+    L.push(`Endereço: ${form.rua.value.trim()}, ${form.numero.value.trim()}${form.complemento.value.trim() ? ' · ' + form.complemento.value.trim() : ''} · ${bairro}`);
+    if (form.referencia.value.trim()) L.push(`Referência: ${form.referencia.value.trim()}`);
+  }
+  L.push(`Pagamento: ${form.pag.value}${form.pag.value === 'Dinheiro' && form.troco_para.value.trim() ? ' (troco para R$ ' + form.troco_para.value.trim() + ')' : ''}`);
+  if (form.obs.value.trim()) L.push(`Obs.: ${form.obs.value.trim()}`);
+  return L.join('\n');
+}
+function pedirNoWhats() {
+  const msg = mensagemPedido(), link = OI.zap(msg), total = subtotal() - descontoAtual() + taxaAtual();
+  const aba = window.open(link, '_blank');
+  if (aba) { try { aba.opener = null; } catch {} } else location.href = link;
+  OI.ev('whatsapp_order', { valor: total, itens: carrinho.length, cupom: cupom ? cupom.codigo : '', origem: OI.origem });
+  cliente = { nome: form.nome.value.trim(), telefone: form.telefone.value, bairro_id: form.bairro_id.value, rua: form.rua.value.trim(), numero: form.numero.value.trim(), complemento: form.complemento.value.trim(), referencia: form.referencia.value.trim(), modo: form.modo.value, pagamento: form.pag.value, pedidos: (cliente.pedidos || 0) + 1 };
+  OI.ls.set('oi_cliente', JSON.stringify(cliente));
+  carrinho = []; cupom = null; idem = null; salvar(); form.cupom.value = ''; form.obs.value = ''; form.troco_para.value = ''; $('#cupom-msg').textContent = ''; $('#avisos').innerHTML = '';
+  renderMenu(); renderBanner(); atualizar();
+  $('#ok-t').textContent = 'Pedido pronto!';
+  $('#ok-corpo').innerHTML = `<div class="ic">💬</div>
+    <p><b>Agora é só enviar a mensagem</b> que abriu no WhatsApp. A loja confirma o pedido e o tempo de entrega por lá.</p>
+    <a class="btn btn-zap" href="${esc(link)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Abrir o WhatsApp de novo</a>
+    <p style="margin-top:14px">Total <b>${brl(total)}</b>.</p>`;
+  abrirGav('#ok');
+}
 
 function mostrarOk(j) {
   const enviado = j.whatsapp === 'enviando' || j.whatsapp === 'enviado';
