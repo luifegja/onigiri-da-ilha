@@ -60,6 +60,7 @@ ul.tar{list-style:none;margin:0;padding:6px 10px 14px}
 .st.patrick{background:var(--hibisco);color:#fff}
 .st.fazer{background:var(--espuma);color:var(--abismo)}
 .t.feito b{color:#5b7377}
+.fnota{margin:14px 22px 0;padding:10px 14px;background:var(--espuma);border-left:4px solid var(--mar);border-radius:0 10px 10px 0;font-size:.85rem}
 .vazio{padding:18px 22px;color:#6b7f83}
 .pedidos{background:var(--abismo);color:var(--arroz);border-radius:var(--r-l);padding:24px;position:relative;overflow:hidden}
 .pedidos h2{color:var(--arroz)}
@@ -133,7 +134,7 @@ let D, filtro = 'tudo';
 
 function tarefaHTML(t, nomes) {
   const titulo = t.link ? `<a href="${esc(t.link)}">${esc(t.titulo)}</a>` : esc(t.titulo);
-  const meta = [t.resp && `Quem: ${esc(t.resp)}`, t.data && `${t.status === 'feito' ? 'Concluído' : 'Desde'} ${esc(t.data)}`, t.depende && `Depende de ${esc(t.depende)}`, t.origem && esc(t.origem)].filter(Boolean);
+  const meta = [t.resp && `Quem: ${esc(t.resp)}`, t.data && `${t.status === 'feito' ? 'Concluído' : 'Desde'} ${esc(t.data)}`, t.depende && `Depende de ${esc(t.depende)}`, t.lei && `Base: ${esc(t.lei)}`, t.origem && esc(t.origem)].filter(Boolean);
   return `<li class="t ${t.status}" data-st="${t.status}" id="${esc(t.id)}"><code>${esc(t.id)}</code><b>${titulo}</b><span class="st ${t.status}">${esc(nomes[t.status] || t.status)}</span>${t.detalhe ? `<p>${esc(t.detalhe)}</p>` : ''}${meta.length ? `<div class="meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}</li>`;
 }
 
@@ -159,7 +160,7 @@ function render() {
     const ok = f.tarefas.filter(t => t.status === 'feito').length;
     const p = Math.round(ok / f.tarefas.length * 100);
     const aberta = filtro !== 'tudo' ? vis.length > 0 : p < 100;
-    return `<details class="fase" ${aberta ? 'open' : ''}><summary><span class="num">${String(i).padStart(2, '0')}</span><h3>${esc(f.nome)}</h3><span class="pct">${p}%<small>${ok}/${f.tarefas.length}</small></span><p class="obj">${esc(f.objetivo)}</p><div class="barra"><i style="width:${p}%"></i></div></summary>${vis.length ? `<ul class="tar">${vis.map(t => tarefaHTML(t, nomes)).join('')}</ul>` : '<p class="vazio">Nenhuma tarefa com esse status nesta fase.</p>'}</details>`;
+    return `<details class="fase" ${aberta ? 'open' : ''}><summary><span class="num">${String(i).padStart(2, '0')}</span><h3>${esc(f.nome)}</h3><span class="pct">${p}%<small>${ok}/${f.tarefas.length}</small></span><p class="obj">${esc(f.objetivo)}</p><div class="barra"><i style="width:${p}%"></i></div></summary>${f.nota ? `<p class="fnota">${esc(f.nota)}</p>` : ''}${vis.length ? `<ul class="tar">${vis.map(t => tarefaHTML(t, nomes)).join('')}</ul>` : '<p class="vazio">Nenhuma tarefa com esse status nesta fase.</p>'}</details>`;
   }).join('');
 
   const ped = D.pedidos.filter(t => filtro === 'tudo' || t.status === filtro);
