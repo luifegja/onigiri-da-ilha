@@ -665,7 +665,7 @@ form.addEventListener('submit', async (e) => {
 
 // Promoção de um dia (pedido do Patrick em 11/12, T89): comprando 3 onigiris ou mais, 1 Onigiri Skin de brinde por pedido.
 // Some sozinha quando o dia (horário de Brasília) não for mais PROMO.dia.
-const PROMO = { dia: '2026-12-11', minimo: 3, faixa: '🎁 Só hoje, sexta: comprando 3 onigiris ou mais, você ganha 1 Onigiri Skin!', linha: '🎁 Promo de sexta: 1 Onigiri Skin de brinde' };
+const PROMO = { dia: '2026-12-11', minimo: 3, faixa: '🎁 Só hoje, sexta: comprando 3 onigiris ou mais, você ganha 1 Onigiri Skin!', linha: '*Brinde da promo de sexta:* 1 Onigiri Skin' }; // sem emoji: o wa.me troca emoji de 4 bytes por �
 function promoAtiva() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }) === PROMO.dia; }
 function unidadesOnigiri() {
   return carrinho.reduce((n, l) => {
