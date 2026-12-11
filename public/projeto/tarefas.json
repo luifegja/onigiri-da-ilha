@@ -760,9 +760,23 @@
       "data": "11/12",
       "origem": "Pedido do Patrick em 11/12",
       "link": "../conteudo/img/p1.jpg"
+    },
+    {
+      "id": "T89",
+      "titulo": "Promoção de sexta no cardápio online",
+      "detalhe": "Só em 11/12: comprando 3 onigiris ou mais, 1 Onigiri Skin de brinde por pedido. Faixa no topo do cardápio e linha do brinde na mensagem do pedido; somem sozinhas no dia seguinte. Banners com \"só hoje\".",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "11/12",
+      "origem": "Pedido do Patrick em 11/12",
+      "link": "../cardapio/"
     }
   ],
   "historico": [
+    {
+      "data": "11/12",
+      "texto": "Promoção de sexta (leva 3, ganha 1 Skin) no cardápio online e banners com \"só hoje\" (T89)."
+    },
     {
       "data": "11/12",
       "texto": "Banner da promoção \"Leva 3, ganha 1 Skin\" para feed e story (T88), pedido do Patrick no grupo."

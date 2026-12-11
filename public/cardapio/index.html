@@ -321,8 +321,9 @@ function renderLoja() {
   $('#meta').innerHTML = `<span>🕚 ${esc(L.horarios)}</span>${entrega ? `<span>🛵 ~${L.tempo_entrega} min · taxa ${L.taxa_minima ? 'a partir de ' + brl(L.taxa_minima) : 'grátis'}</span>` : ''}${L.pedido_minimo ? `<span>🧺 mínimo ${brl(L.pedido_minimo)}</span>` : ''}`;
   $('#demo').hidden = !L.demonstrativo;
   const f = $('#faixa-fechado');
-  f.hidden = sit.aberto && !L.aviso;
-  f.textContent = !sit.aberto ? `${sit.texto}. Dá pra montar o pedido, mas o envio só abre no horário.` : L.aviso;
+  const avisoLoja = L.aviso || (promoAtiva() ? PROMO.faixa : '');
+  f.hidden = sit.aberto && !avisoLoja;
+  f.textContent = !sit.aberto ? `${sit.texto}. Dá pra montar o pedido, mas o envio só abre no horário.` : avisoLoja;
   $('#dia').hidden = !L.prato_do_dia; $('#dia-txt').textContent = L.prato_do_dia;
   const C = DADOS.clube;
   $('#clube').hidden = !C.ativo || SO_WHATS;
@@ -662,11 +663,24 @@ form.addEventListener('submit', async (e) => {
   } finally { clearTimeout(tm); enviando = false; atualizar(); }
 });
 
+// Promoção de um dia (pedido do Patrick em 11/12, T89): comprando 3 onigiris ou mais, 1 Onigiri Skin de brinde por pedido.
+// Some sozinha quando o dia (horário de Brasília) não for mais PROMO.dia.
+const PROMO = { dia: '2026-12-11', minimo: 3, faixa: '🎁 Só hoje, sexta: comprando 3 onigiris ou mais, você ganha 1 Onigiri Skin!', linha: '🎁 Promo de sexta: 1 Onigiri Skin de brinde' };
+function promoAtiva() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }) === PROMO.dia; }
+function unidadesOnigiri() {
+  return carrinho.reduce((n, l) => {
+    const m = /(\d+)\s*unidades/i.exec(`${l.nome} ${l.variacao || ''}`);
+    const por = m ? +m[1] : /duo/i.test(l.nome) ? 2 : /treino/i.test(l.nome) ? 3 : /^onigiri/i.test(l.nome) ? 1 : 0;
+    return n + por * l.qtd;
+  }, 0);
+}
+
 function mensagemPedido() {
   const sub = subtotal(), taxa = taxaAtual(), desc = descontoAtual(), modo = form.modo.value;
   const bairro = (DADOS.bairros.find((b) => String(b.id) === String(form.bairro_id.value)) || {}).nome || '';
   const L = [`*Pedido · ${DADOS.loja.nome}*`, ''];
   for (const l of carrinho) L.push(`${l.qtd}x ${l.nome}${l.variacao ? ' · ' + l.variacao : ''}${l.detalhes ? ' (' + l.detalhes + ')' : ''} · ${brl(l.preco_unit * l.qtd)}`);
+  if (promoAtiva() && unidadesOnigiri() >= PROMO.minimo) L.push(PROMO.linha);
   L.push('', `Subtotal: ${brl(sub)}`);
   if (cupom) L.push(`Cupom ${cupom.codigo}${cupom.brinde ? ': ' + cupom.brinde : desc ? ': − ' + brl(desc) : ''}`);
   if (modo === 'entrega') L.push(`Entrega (${bairro}): ${brl(taxa)}`);
