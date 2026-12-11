@@ -130,9 +130,10 @@
         {
           "id": "T15",
           "titulo": "Chave Pix e formas de pagamento",
-          "detalhe": "Para aparecer no fechamento do pedido.",
-          "status": "patrick",
-          "resp": "Patrick"
+          "detalhe": "Patrick mandou a chave Pix (aleatória) no grupo em 11/12. Entra na configuração da loja do sistema novo; não fica no site.",
+          "status": "feito",
+          "resp": "Patrick",
+          "data": "11/12"
         },
         {
           "id": "T16",
@@ -773,6 +774,10 @@
     }
   ],
   "historico": [
+    {
+      "data": "11/12",
+      "texto": "Patrick mandou a chave Pix (T15)."
+    },
     {
       "data": "11/12",
       "texto": "Promoção de sexta (leva 3, ganha 1 Skin) no cardápio online e banners com \"só hoje\" (T89)."
