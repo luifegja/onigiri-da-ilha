@@ -750,8 +750,23 @@
       ]
     }
   ],
-  "pedidos": [],
+  "pedidos": [
+    {
+      "id": "T88",
+      "titulo": "Banner da promoção: leva 3, ganha 1 Skin",
+      "detalhe": "Feed (1080×1350) e story (1080×1920) com as fotos reais. Comprando 3 onigiris ou mais, o cliente ganha um Onigiri Skin.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "11/12",
+      "origem": "Pedido do Patrick em 11/12",
+      "link": "../conteudo/img/p1.jpg"
+    }
+  ],
   "historico": [
+    {
+      "data": "11/12",
+      "texto": "Banner da promoção \"Leva 3, ganha 1 Skin\" para feed e story (T88), pedido do Patrick no grupo."
+    },
     {
       "data": "11/12",
       "texto": "Site e cardápio no ar em onigiridailha.com.br. Pedido em modo simples: o cardápio monta o resumo e abre o WhatsApp da loja."
