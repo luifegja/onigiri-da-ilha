@@ -2,7 +2,7 @@
 
 > Documento de passagem (11/12/2026). Leia inteiro antes de planejar. Ele resume tudo o que foi feito no projeto
 > atual (Cloudflare Pages) e define o que o projeto novo na VPS vai construir.
-> Repositório de origem: **github.com/luifegja/onigiri-da-ilha** (privado). Base técnica: repositório do **Restaurante Mineirão**.
+> Repositório de origem: **github.com/luifegja/onigiri-da-ilha** (público). Base técnica: repositório do **Restaurante Mineirão**.
 
 ---
 
