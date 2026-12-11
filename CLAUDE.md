@@ -31,7 +31,8 @@ Código replicado do projeto do Restaurante Mineirão (`C:\Clientes\mineirao`), 
 - Regras do pedido em `api/pedidos.js` (código `OI-0001`), configuração em `api/config.js`, mensagens em `api/notificar.js`, esquema em `api/schema.js`, seed em `api/seed.js`.
 - Setup: `POST /api/setup` com header `x-key: ADMIN_KEY` e corpo `{email, senha, nome}`.
 - Dev: `npm start` (porta 8788). Testes: `npm test` e `npm run test:pg` (os dois verdes antes de subir); telas: `npm run e2e -- URL email senha pasta` (defina `PYTHONIOENCODING=utf-8` no Windows).
-- Publicar: `npm run deploy:cf` (projeto Pages `onigiri-da-ilha`).
+- Publicar: `npm run deploy:cf` (projeto Pages `onigiri-da-ilha`). Domínio oficial **https://onigiridailha.com.br** (zona na Cloudflare, CNAME @ e www → onigiri-da-ilha.pages.dev); `functions/_middleware.js` redireciona www e onigiri-da-ilha.pages.dev para ele.
+- Cardápio em **modo simples** (`SO_WHATS = true` em `cardapio/index.html`, 10/12): não grava pedido; monta o resumo e abre o WhatsApp da loja. Clube oculto. Para voltar ao fluxo completo, `false`.
 - Segredos só em `.env`, `.dev.vars` e `.admin-login` (fora do git) e nos secrets do Pages.
 
 ## Marca (fonte única: `public/assets/ds.css`)

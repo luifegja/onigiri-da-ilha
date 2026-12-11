@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10",
+  "atualizado": "2026-12-11",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -101,10 +101,10 @@
         {
           "id": "T11",
           "titulo": "Apontar o domínio para o site",
-          "detalhe": "DNS, cadeado (https) e cardápio em onigiridailha.com.br/cardapio. Falta o acesso ao Registro.br, enviado no privado.",
-          "status": "patrick",
+          "detalhe": "onigiridailha.com.br no ar pela Cloudflare, com cadeado (https). O www e o endereço antigo (pages.dev) redirecionam para o domínio.",
+          "status": "feito",
           "resp": "Mike",
-          "depende": "T10"
+          "data": "11/12"
         },
         {
           "id": "T12",
@@ -752,6 +752,10 @@
   ],
   "pedidos": [],
   "historico": [
+    {
+      "data": "11/12",
+      "texto": "Site e cardápio no ar em onigiridailha.com.br. Pedido em modo simples: o cardápio monta o resumo e abre o WhatsApp da loja."
+    },
     {
       "data": "10/12",
       "texto": "Decisão: WhatsApp por integração não oficial; API da Meta só para Instagram, Página e anúncios, sem depender de CNPJ."
