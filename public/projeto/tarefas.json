@@ -785,14 +785,18 @@
     {
       "id": "T91",
       "titulo": "Organizar as vendas desde 06/12",
-      "detalhe": "Patrick manda as vendas feitas desde 06/12 (texto, foto, print ou áudio). Mike organiza por dia: sabores, total e canal (site, WhatsApp, iFood, balcão), devolve o resumo e depois lança no sistema.",
-      "status": "patrick",
+      "detalhe": "Patrick mandou o valor de vendas por dia de 06 a 13/12 (sem sabores). Mike organizou e mandou o resumo no grupo em 14/12. Falta lançar no sistema quando o acesso for liberado.",
+      "status": "andamento",
       "resp": "Mike",
       "data": "14/12",
       "origem": "Pedido do Patrick em 14/12"
     }
   ],
   "historico": [
+    {
+      "data": "14/12",
+      "texto": "Vendas de 06 a 13/12 organizadas por dia e resumo enviado no grupo (T91)."
+    },
     {
       "data": "14/12",
       "texto": "Patrick vai mandar as vendas desde 06/12 para o Mike organizar por dia (T91)."

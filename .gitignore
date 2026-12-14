@@ -27,3 +27,6 @@ api/local.db
 # gerados pelos scripts de conteúdo (Higgsfield em midia/higgsfield/ é o original; os quadros são temporários)
 testes/.reels/
 midia/higgsfield/prev-*.jpg
+
+# dados de vendas do Patrick (privados; o repositório é público)
+dados/
