@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-11",
+  "atualizado": "2026-12-13",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -123,7 +123,7 @@
         {
           "id": "T14",
           "titulo": "Bairros, taxas e pedido mínimo",
-          "detalhe": "Lista de bairros atendidos e quanto cobrar em cada um.",
+          "detalhe": "Lista de bairros atendidos e pedido mínimo. A taxa agora é calculada pelo Patrick no WhatsApp, com o aplicativo dele (T90).",
           "status": "patrick",
           "resp": "Patrick"
         },
@@ -771,9 +771,23 @@
       "data": "11/12",
       "origem": "Pedido do Patrick em 11/12",
       "link": "../cardapio/"
+    },
+    {
+      "id": "T90",
+      "titulo": "Taxa de entrega calculada no WhatsApp",
+      "detalhe": "As taxas fixas por bairro erravam (perto cobrava mais que longe). O cardápio não soma mais a taxa: mostra \"total sem a entrega\" e avisa que a loja calcula a taxa pelo endereço e confirma no WhatsApp.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "13/12",
+      "origem": "Pedido do Patrick em 13/12",
+      "link": "../cardapio/"
     }
   ],
   "historico": [
+    {
+      "data": "13/12",
+      "texto": "Taxa de entrega passa a ser calculada pela loja no WhatsApp; o cardápio mostra o total sem a entrega (T90)."
+    },
     {
       "data": "11/12",
       "texto": "Patrick mandou a chave Pix (T15)."

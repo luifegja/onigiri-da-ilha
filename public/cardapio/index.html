@@ -318,7 +318,7 @@ function renderLoja() {
   st.classList.toggle('fechado', !sit.aberto);
   st.querySelector('span').textContent = sit.texto;
   const entrega = L.modos.includes('entrega');
-  $('#meta').innerHTML = `<span>🕚 ${esc(L.horarios)}</span>${entrega ? `<span>🛵 ~${L.tempo_entrega} min · taxa ${L.taxa_minima ? 'a partir de ' + brl(L.taxa_minima) : 'grátis'}</span>` : ''}${L.pedido_minimo ? `<span>🧺 mínimo ${brl(L.pedido_minimo)}</span>` : ''}`;
+  $('#meta').innerHTML = `<span>🕚 ${esc(L.horarios)}</span>${entrega ? `<span>🛵 ~${L.tempo_entrega} min · ${TAXA_NO_ZAP ? 'taxa calculada no WhatsApp' : 'taxa ' + (L.taxa_minima ? 'a partir de ' + brl(L.taxa_minima) : 'grátis')}</span>` : ''}${L.pedido_minimo ? `<span>🧺 mínimo ${brl(L.pedido_minimo)}</span>` : ''}`;
   $('#demo').hidden = !L.demonstrativo;
   const f = $('#faixa-fechado');
   const avisoLoja = L.aviso || (promoAtiva() ? PROMO.faixa : '');
@@ -507,6 +507,9 @@ document.addEventListener('touchend', (e) => { if (y0 != null && e.changedTouche
 // Modo simples (decisão de 10/12/2026): o pedido não é gravado no sistema; o botão monta o resumo e abre o WhatsApp da loja.
 // Para voltar ao fluxo completo (pedido no painel, acompanhamento, clube), trocar para false.
 const SO_WHATS = true;
+// Taxa de entrega calculada pela loja no WhatsApp (pedido do Patrick em 13/12, T90): as taxas fixas por bairro
+// erravam (perto cobrava mais que longe). Com true, o cardápio não soma taxa e avisa que ela vem no WhatsApp.
+const TAXA_NO_ZAP = true;
 const form = $('#form');
 const digitos = (s) => String(s || '').replace(/\D/g, '');
 function mascaraTel(el) {
@@ -522,7 +525,7 @@ function renderForm() {
   const padrao = MESA && MESA_K && modos.includes('mesa') ? 'mesa' : (cliente.modo && modos.includes(cliente.modo) ? cliente.modo : modos[0]);
   $('#modos').innerHTML = modos.map((m) => `<label><input type="radio" name="modo" value="${m}" ${m === padrao ? 'checked' : ''}><span>${nomes[m]}</span></label>`).join('');
   $('#pagamentos').innerHTML = L.pagamentos.map((p, i) => `<label><input type="radio" name="pag" value="${esc(p)}" ${(cliente.pagamento ? cliente.pagamento === p : !i) ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('');
-  form.bairro_id.innerHTML = '<option value="">Escolha o bairro</option>' + DADOS.bairros.map((b) => `<option value="${b.id}" data-taxa="${b.taxa}">${esc(b.nome)} · ${b.taxa ? 'entrega ' + brl(b.taxa) : 'entrega grátis'}</option>`).join('');
+  form.bairro_id.innerHTML = '<option value="">Escolha o bairro</option>' + DADOS.bairros.map((b) => `<option value="${b.id}" data-taxa="${b.taxa}">${esc(b.nome)}${TAXA_NO_ZAP ? '' : ' · ' + (b.taxa ? 'entrega ' + brl(b.taxa) : 'entrega grátis')}</option>`).join('');
   if (MESA) form.mesa.value = MESA;
   for (const k of ['nome', 'telefone', 'bairro_id', 'rua', 'numero', 'complemento', 'referencia']) if (cliente[k] && form[k]) form[k].value = cliente[k];
   ajustarForm();
@@ -535,7 +538,7 @@ function ajustarForm() {
   $('#pag-dica').textContent = modo === 'entrega' ? 'na entrega' : modo === 'mesa' ? 'na mesa' : 'na retirada';
   $('#tel-dica').textContent = modo === 'mesa' ? '(opcional, pra receber os avisos)' : '(a confirmação chega nele)';
   form.telefone.required = modo !== 'mesa';
-  $('#nota-pe').textContent = SO_WHATS ? 'Ao tocar, abre o WhatsApp da loja com o seu pedido já escrito. É só enviar a mensagem.' : modo === 'entrega' ? 'A confirmação do pedido chega no seu WhatsApp. A taxa de entrega já está no total; o tempo é uma previsão.' : modo === 'mesa' ? 'O pedido vai direto pra cozinha e chega na sua mesa.' : 'A confirmação chega no seu WhatsApp. Retire quando avisarmos.';
+  $('#nota-pe').textContent = SO_WHATS ? 'Ao tocar, abre o WhatsApp da loja com o seu pedido já escrito. É só enviar a mensagem.' + (TAXA_NO_ZAP && modo === 'entrega' ? ' A taxa de entrega a loja calcula pelo seu endereço e confirma por lá.' : '') : modo === 'entrega' ? 'A confirmação do pedido chega no seu WhatsApp. A taxa de entrega já está no total; o tempo é uma previsão.' : modo === 'mesa' ? 'O pedido vai direto pra cozinha e chega na sua mesa.' : 'A confirmação chega no seu WhatsApp. Retire quando avisarmos.';
   atualizar();
 }
 form.addEventListener('change', (e) => { ajustarForm(); if (['telefone'].includes(e.target.name)) revalidarCupom(); });
@@ -545,7 +548,7 @@ form.cupom.addEventListener('input', () => { if (cupom) { cupom = null; $('#cupo
 form.cupom.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupom(); } });
 form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.name !== 'cupom') { e.preventDefault(); const campos = $$('input:not([hidden]):not([readonly]), select, textarea', form).filter((i) => !i.closest('[hidden]') && i.type !== 'radio'); const i = campos.indexOf(e.target); (campos[i + 1] || $('#enviar')).focus(); } });
 
-function taxaAtual() { if (form.modo?.value !== 'entrega') return 0; const o = form.bairro_id.selectedOptions[0]; return o ? Number(o.dataset.taxa || 0) : 0; }
+function taxaAtual() { if (TAXA_NO_ZAP || form.modo?.value !== 'entrega') return 0; const o = form.bairro_id.selectedOptions[0]; return o ? Number(o.dataset.taxa || 0) : 0; }
 function descontoAtual() { if (!cupom) return 0; if (cupom.tipo === 'percentual') return Math.round(subtotal() * cupom.valor) / 100; if (cupom.tipo === 'valor') return Math.min(cupom.valor, subtotal()); return 0; }
 function atualizar(avisos) {
   const n = carrinho.reduce((a, l) => a + l.qtd, 0);
@@ -564,9 +567,9 @@ function atualizar(avisos) {
   $('#tot').innerHTML = `<div><span>Subtotal</span><span>${brl(sub)}</span></div>
     ${cupom?.brinde ? `<div style="color:var(--selo)"><span>🎁 ${esc(cupom.brinde)}</span><span>R$ 0,00</span></div>` : ''}
     ${desc ? `<div style="color:var(--selo)"><span>Desconto</span><span>− ${brl(desc)}</span></div>` : ''}
-    ${form.modo?.value === 'entrega' ? `<div><span>Entrega</span><span>${form.bairro_id?.value ? brl(taxa) : 'escolha o bairro'}</span></div>` : ''}
+    ${form.modo?.value === 'entrega' ? `<div><span>Entrega</span><span>${!form.bairro_id?.value ? 'escolha o bairro' : TAXA_NO_ZAP ? 'a loja confirma no WhatsApp' : brl(taxa)}</span></div>` : ''}
     ${falta ? `<div style="color:var(--brasa)"><span>Pedido mínimo ${brl(L.pedido_minimo)}</span><span>faltam ${brl(falta)}</span></div>` : ''}
-    <div class="g"><span>Total</span><span>${brl(sub - desc + taxa)}</span></div>`;
+    <div class="g"><span>${TAXA_NO_ZAP && form.modo?.value === 'entrega' ? 'Total sem a entrega' : 'Total'}</span><span>${brl(sub - desc + taxa)}</span></div>`;
   $('#troco-total').textContent = `(total ${brl(sub - desc + taxa)})`;
   const fechado = L && !L.situacao.aberto;
   $('#enviar').disabled = enviando || fechado || !n || !!falta;
@@ -683,8 +686,8 @@ function mensagemPedido() {
   if (promoAtiva() && unidadesOnigiri() >= PROMO.minimo) L.push(PROMO.linha);
   L.push('', `Subtotal: ${brl(sub)}`);
   if (cupom) L.push(`Cupom ${cupom.codigo}${cupom.brinde ? ': ' + cupom.brinde : desc ? ': − ' + brl(desc) : ''}`);
-  if (modo === 'entrega') L.push(`Entrega (${bairro}): ${brl(taxa)}`);
-  L.push(`*Total: ${brl(sub - desc + taxa)}*`, '');
+  if (modo === 'entrega') L.push(TAXA_NO_ZAP ? `Entrega (${bairro}): taxa a confirmar pela loja` : `Entrega (${bairro}): ${brl(taxa)}`);
+  L.push(TAXA_NO_ZAP && modo === 'entrega' ? `*Total sem a entrega: ${brl(sub - desc)}*` : `*Total: ${brl(sub - desc + taxa)}*`, '');
   L.push(`*${modo === 'entrega' ? 'Entrega' : 'Retirada'}*`, `Nome: ${form.nome.value.trim()}`, `WhatsApp: ${form.telefone.value}`);
   if (modo === 'entrega') {
     L.push(`Endereço: ${form.rua.value.trim()}, ${form.numero.value.trim()}${form.complemento.value.trim() ? ' · ' + form.complemento.value.trim() : ''} · ${bairro}`);
