@@ -790,9 +790,22 @@
       "resp": "Mike",
       "data": "14/12",
       "origem": "Pedido do Patrick em 14/12"
+    },
+    {
+      "id": "T92",
+      "titulo": "Orçamento de festa: 40 onigiris com adesivo de Natal",
+      "detalhe": "Orçamento em PDF e imagem com a marca: 40 unidades a R$ 10,00 (R$ 400,00), cada uma embalada com o adesivo de Natal criado pelo Patrick. Sabores, data e entrega ficam para combinar com o cliente.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "14/12",
+      "origem": "Pedido do Patrick em 14/12"
     }
   ],
   "historico": [
+    {
+      "data": "14/12",
+      "texto": "Orçamento de festa (40 onigiris, edição de Natal) entregue ao Patrick."
+    },
     {
       "data": "14/12",
       "texto": "Vendas de 06 a 13/12 organizadas por dia e resumo enviado no grupo (T91)."
