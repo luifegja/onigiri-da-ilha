@@ -844,9 +844,22 @@
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Patrick em 15/12"
+    },
+    {
+      "id": "T98",
+      "titulo": "Gastos e investimentos de 06/12 até hoje no painel",
+      "detalhe": "Gastos que o Patrick mandou no grupo organizados por grupo (insumos, embalagem e etiquetas, deslocamentos). Novo quadro \"Gastos e resultado\" no painel financeiro: quanto sobrou no período, custo real por onigiri e botão para levar esses custos para a calculadora.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Patrick em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Painel financeiro com gastos do período, resultado e custo real por onigiri."
+    },
     {
       "data": "15/12",
       "texto": "Folder 10x15 de apresentação da marca pronto para a gráfica."
