@@ -1,20 +1,22 @@
 // Dados iniciais: cardápio DEMONSTRATIVO montado a partir do Instagram (@onigiridailhagja, dez/2026),
 // cupom ALOHA, bairros do Guarujá e o primeiro usuário (dono). Idempotente: só roda se não houver categorias.
-// Sabores e preço unitário (R$ 16,50; promoção R$ 13,90) vêm da arte "Cardápio" do Instagram.
+// Sabores e preços vêm da arte "Cardápio" do Patrick (15/12): R$ 16,50; Shimeji R$ 13,90; sabores especiais (fresco) R$ 17,90.
 // Fotos: as reais do Patrick com prato e fundo trocados no Higgsfield (o onigiri é o da foto; todas são do de salmão).
 // Combos, caixas, kits de evento, taxas e o cupom são PROPOSTA: validar com o Patrick antes de ir ao ar.
 import { agora, hashSenha, uid } from './util.js';
 
 const F = '/assets/fotos/';
 const ACOMP = [{ nome: 'Acompanha', minimo: 1, maximo: 1, opcoes: ['Cream cheese', 'Maionese'] }];
-const SABORES = ['Salmão', 'Atum', 'Atum spicy', 'Salmão crispy', 'Skin'];
+const SABORES = ['Salmão', 'Atum', 'Atum spicy', 'Salmão crispy', 'Shimeji'];
 const CARDAPIO = [
   { nome: 'Onigiris', descricao: 'Feitos no dia, alga crocante e 30 g de proteína em cada unidade.', itens: [
-    { n: 'Onigiri de Salmão', d: 'Salmão com cream cheese ou maionese.', p: 16.5, pp: 13.9, f: 'salmao-quadrado.webp', tag: 'Mais pedido', destaque: 1, grupos: ACOMP },
-    { n: 'Onigiri de Atum', d: 'Atum com cream cheese ou maionese.', p: 16.5, pp: 13.9, f: 'salmao-prato-sol.webp', grupos: ACOMP },
-    { n: 'Onigiri Atum Spicy', d: 'Atum levemente apimentado.', p: 16.5, pp: 13.9, f: 'salmao-hibisco.webp', tag: 'Picante' },
-    { n: 'Onigiri Salmão Crispy', d: 'Salmão com Doritos: crocante por dentro e por fora.', p: 16.5, pp: 13.9, f: 'nori-areia.webp', tag: 'Crocante' },
-    { n: 'Onigiri Skin', d: 'Fina camada de salmão grelhado junto à pele.', p: 16.5, pp: 13.9, f: 'salmao-areia.webp' }] },
+    { n: 'Onigiri de Salmão', d: 'Salmão com cream cheese ou maionese.', p: 16.5, f: 'salmao-quadrado.webp', tag: 'Mais pedido', destaque: 1, grupos: ACOMP },
+    { n: 'Onigiri de Atum', d: 'Atum com cream cheese ou maionese.', p: 16.5, f: 'salmao-prato-sol.webp', grupos: ACOMP },
+    { n: 'Onigiri Atum Spicy', d: 'Atum levemente apimentado.', p: 16.5, f: 'salmao-hibisco.webp', tag: 'Picante' },
+    { n: 'Onigiri Salmão Crispy', d: 'Salmão com Doritos: crocante por dentro e por fora.', p: 16.5, f: 'nori-areia.webp', tag: 'Crocante' },
+    { n: 'Onigiri Shimeji', d: 'Cogumelo shimeji: a opção vegetariana.', p: 13.9, tag: 'Vegetariano' },
+    { n: 'Onigiri Salmão Fresco', d: 'Sabor especial: salmão fresco com cream cheese ou maionese.', p: 17.9, tag: 'Sabor especial', grupos: ACOMP },
+    { n: 'Onigiri Atum Fresco', d: 'Sabor especial: atum fresco com cream cheese ou maionese.', p: 17.9, tag: 'Sabor especial', grupos: ACOMP }] },
   { nome: 'Combos', descricao: 'Pra dividir (ou não).', itens: [
     { n: 'Combo Duo', d: 'Dois onigiris. Escolha até 2 sabores; sem escolha, vai sortido.', p: 30, f: 'embalagem-sol.webp', tag: 'Pra dois',
       grupos: [{ nome: 'Sabores do combo', minimo: 0, maximo: 2, opcoes: SABORES }] },

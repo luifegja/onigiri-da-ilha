@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-15",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -799,9 +799,22 @@
       "resp": "Mike",
       "data": "14/12",
       "origem": "Pedido do Patrick em 14/12"
+    },
+    {
+      "id": "T93",
+      "titulo": "Cardápio com os preços da arte nova",
+      "detalhe": "Salmão, Atum, Atum Spicy e Salmão Crispy a R$ 16,50 (fim do preço promocional de R$ 13,90); Shimeji vegetariano a R$ 13,90; sabores especiais Salmão Fresco e Atum Fresco a R$ 17,90. Skin saiu do cardápio (oculto, não apagado). Site atualizado com os sete sabores.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Luiz em 15/12 (arte do cardápio)"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Cardápio e site com os preços da arte nova: Shimeji e sabores especiais entram, Skin sai."
+    },
     {
       "data": "14/12",
       "texto": "Orçamento de festa (40 onigiris, edição de Natal) entregue ao Patrick."
