@@ -826,9 +826,22 @@
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Luiz em 15/12"
+    },
+    {
+      "id": "T96",
+      "titulo": "Painel financeiro mais completo: insumos, embalagem, adesivo e etiqueta",
+      "detalhe": "Na calculadora, cada custo por onigiri tem campo próprio (insumos, embalagem, adesivo, etiqueta), além dos custos extras. Novo quadro \"Para onde vai cada onigiri\" mostra quanto de cada venda vai para cada custo e quanto sobra de lucro.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Patrick em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Painel financeiro com insumos, embalagem, adesivo e etiqueta separados e o destino de cada real do onigiri."
+    },
     {
       "data": "15/12",
       "texto": "Conteúdo novo: reels com som (crec e Natal), posts do Shimeji e de Natal, carrosséis do cardápio novo e de Natal."
