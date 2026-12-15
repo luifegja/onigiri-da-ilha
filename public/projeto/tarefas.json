@@ -838,15 +838,19 @@
     },
     {
       "id": "T97",
-      "titulo": "Foto para folder de apresentação da marca",
-      "detalhe": "Enviadas 3 fotos em alta como arquivo (embalagem com o adesivo da marca, onigiri no prato com fundo de hibisco, onigiri na alga sobre o bambu). Oferecido montar o folder de frente única pronto pra gráfica; aguardando tamanho e se leva preço.",
-      "status": "andamento",
+      "titulo": "Folder 10x15 de apresentação da marca (convite)",
+      "detalhe": "Folder 10x15 em pé, frente única, para entregar como convite: foto do onigiri no prato azul, \"a partir de R$ 13,90\" em destaque, os 7 sabores com preço, Kit Festa, QR do cardápio, WhatsApp, Instagram, horário e pagamento. PDF para gráfica com 3 mm de sangria e JPG enviados no grupo. Fonte: testes/folder/ (python testes/folder/render_folder.py).",
+      "status": "feito",
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Patrick em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Folder 10x15 de apresentação da marca pronto para a gráfica."
+    },
     {
       "data": "15/12",
       "texto": "Fotos em alta enviadas para o folder de apresentação da marca."

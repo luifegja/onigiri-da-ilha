@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folder 10x15 · Onigiri da Ilha</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* 100 x 150 mm + 3 mm de sangria de cada lado = 106 x 156 mm */
+@page{size:106mm 156mm;margin:0}
+:root{--abismo:#0E3B43;--mar:#1597A8;--prato:#7FD3D0;--sol:#F5B21B;--hibisco:#E8434A;--folha:#2E8B57;--arroz:#FBF7EE;--nori:#0A1F24}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:106mm;height:156mm}
+body{font-family:"Nunito Sans",sans-serif;color:var(--nori);background:var(--arroz);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.f{position:relative;width:106mm;height:156mm;overflow:hidden;background:var(--arroz)}
+/* área segura: 3 mm de sangria + 4 mm de margem */
+.foto{position:absolute;left:0;top:0;width:106mm;height:77mm;background:url(../../midia/higgsfield/ed6-salmao-quadrado.png) 50% 42%/108% auto no-repeat}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,59,67,.0) 55%,rgba(14,59,67,.7) 80%,var(--abismo) 95%)}
+.logo{position:absolute;left:7mm;top:7mm;width:20mm;height:20mm;border-radius:50%;background:#fff url(../../public/assets/logo/logo-512.png) center/92% no-repeat;box-shadow:0 .6mm 2mm rgba(0,0,0,.25);z-index:2}
+.conv{position:absolute;right:7mm;top:8mm;z-index:2;background:var(--arroz);color:var(--abismo);font:800 7.2pt "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:1.2mm 2.6mm;border-radius:10mm}
+.preco{position:absolute;right:6mm;top:45mm;z-index:3;width:30mm;height:30mm;border-radius:50%;background:var(--sol);color:var(--nori);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);box-shadow:0 .8mm 2.4mm rgba(0,0,0,.3)}
+.preco small{font:800 7.4pt "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;line-height:1}
+.preco b{font:800 21pt "Barlow Condensed",sans-serif;line-height:.95;letter-spacing:-.01em}
+.preco b span{font-size:10pt;vertical-align:top;margin-right:.4mm}
+.topo{position:absolute;left:0;top:76.5mm;width:106mm;height:79mm;background:var(--abismo)}
+.tit{position:absolute;left:7mm;top:57mm;z-index:2;color:#fff}
+.tit h1{font:800 25pt/0.9 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.tit h1 em{font-style:normal;color:var(--sol)}
+.tit p{font:400 11pt "Kaushan Script",cursive;color:var(--prato);margin-top:1.4mm}
+.corpo{position:absolute;left:7mm;right:7mm;top:81.5mm;color:#fff}
+.sab{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 4mm}
+.g h2{font:800 8.4pt "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--sol);display:flex;justify-content:space-between;border-bottom:.25mm solid rgba(255,255,255,.25);padding-bottom:.6mm;margin-bottom:.8mm}
+.g h2 i{font-style:normal;color:#fff}
+.g p{font-size:7pt;line-height:1.3;color:#E6F4F3}
+.g p b{color:#fff;font-weight:800}
+.kit{margin-top:1.8mm;background:rgba(127,211,208,.14);border:.25mm solid rgba(127,211,208,.5);border-radius:2mm;padding:1.6mm 2.4mm;font-size:7pt;line-height:1.3;color:#E6F4F3;display:flex;gap:2mm;align-items:center}
+.kit b{font:800 9pt "Barlow Condensed",sans-serif;color:var(--prato);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.pe{position:absolute;left:7mm;right:7mm;bottom:7mm;display:grid;grid-template-columns:21mm 1fr;gap:3.2mm;align-items:center;color:#fff}
+.qr{width:21mm;height:21mm;background:#fff;border-radius:1.6mm;padding:1.4mm}
+.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
+.info h3{font:800 10pt/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sol);letter-spacing:.03em}
+.info .sub{font-size:6.6pt;color:#CFE9E8;margin:.5mm 0 1.4mm}
+.info ul{list-style:none;font-size:7.2pt;line-height:1.42}
+.info li b{font-weight:800}
+.info li{display:grid;grid-template-columns:15.5mm 1fr}
+.info li span{color:var(--prato);font-weight:800}
+</style>
+</head>
+<body>
+<div class="f">
+  <div class="foto"></div>
+  <div class="logo"></div>
+  <div class="conv">Convite · Delivery no Guarujá</div>
+  <div class="topo"></div>
+  <div class="tit">
+    <h1>Prove o onigiri<br><em>da Ilha.</em></h1>
+    <p>O sabor do Japão, a alma do Havaí.</p>
+  </div>
+  <div class="preco"><small>a partir de</small><b><span>R$</span>13,90</b></div>
+
+  <div class="corpo">
+    <div class="sab">
+      <div class="g"><h2>Clássicos <i>R$ 16,50</i></h2><p><b>Salmão</b>, <b>Atum</b>, <b>Atum spicy</b> e <b>Salmão crispy</b>. Com cream cheese ou maionese.</p></div>
+      <div class="g"><h2>Especiais <i>R$ 17,90</i></h2><p><b>Salmão fresco</b> e <b>Atum fresco</b>, com cream cheese ou maionese.</p></div>
+      <div class="g"><h2>Vegetariano <i>R$ 13,90</i></h2><p><b>Shimeji</b>: cogumelo, sem peixe.</p></div>
+      <div class="g"><h2>Como chega</h2><p>Feito no dia, embalado um a um e com a alga crocante.</p></div>
+    </div>
+    <div class="kit"><b>Kit Festa · 25 un.</b><span>Pra festa e evento. Encomende com 24 h de antecedência.</span></div>
+  </div>
+
+  <div class="pe">
+    <div class="qr" id="qr"></div>
+    <div class="info">
+      <h3>Peça direto, sem taxa de app</h3>
+      <div class="sub">Aponte a câmera pro QR e escolha no cardápio.</div>
+      <ul>
+        <li><span>WhatsApp</span><b>(13) 99682-6772</b></li>
+        <li><span>Instagram</span><b>@onigiridailhagja</b></li>
+        <li><span>Cardápio</span><b>onigiridailha.com.br</b></li>
+        <li><span>Horário</span>todo dia, 11h à meia-noite</li>
+        <li><span>Pagamento</span>Pix, cartão ou dinheiro</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+new QRCode(document.getElementById('qr'),{text:'https://onigiridailha.com.br/cardapio/?origem=qr',width:512,height:512,colorDark:'#0A1F24',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+</script>
+</body>
+</html>
