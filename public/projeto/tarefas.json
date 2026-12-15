@@ -785,7 +785,7 @@
     {
       "id": "T91",
       "titulo": "Organizar as vendas desde 06/12",
-      "detalhe": "Patrick mandou o valor de vendas por dia de 06 a 13/12 (sem sabores). Mike organizou e mandou o resumo no grupo em 14/12. Falta lançar no sistema quando o acesso for liberado.",
+      "detalhe": "Patrick mandou o valor de vendas por dia de 06 a 14/12 (sem sabores). Mike organizou e mandou o resumo no grupo em 14/12. Falta lançar no sistema quando o acesso for liberado.",
       "status": "andamento",
       "resp": "Mike",
       "data": "14/12",
@@ -803,14 +803,27 @@
     {
       "id": "T93",
       "titulo": "Cardápio com os preços da arte nova",
-      "detalhe": "Salmão, Atum, Atum Spicy e Salmão Crispy a R$ 16,50 (fim do preço promocional de R$ 13,90); Shimeji vegetariano a R$ 13,90; sabores especiais Salmão Fresco e Atum Fresco a R$ 17,90. Skin saiu do cardápio (oculto, não apagado). Site atualizado com os sete sabores.",
+      "detalhe": "Salmão, Atum, Atum Spicy e Salmão Crispy a R$ 16,50 (fim do preço promocional de R$ 13,90); Shimeji vegetariano a R$ 13,90; sabores especiais Salmão Fresco e Atum Fresco a R$ 17,90. Skin saiu do cardápio (oculto, não apagado). Site atualizado com os sete sabores. Depois, a pedido do Patrick (áudio de 15/12), saíram os combos, a caixa e os kits de 50 e 100: no cardápio fica só o Kit Festa (25 un.). Itens ocultos, não apagados.",
       "status": "feito",
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Luiz em 15/12 (arte do cardápio)"
+    },
+    {
+      "id": "T94",
+      "titulo": "Painel financeiro e quadro de metas",
+      "detalhe": "Painel com as vendas que o Patrick manda no grupo: dia a dia, média, projeção de fechamento do mês em três cenários e um simulador de metas com custos, lucro e ponto de equilíbrio. Fica num link privado (os números não vão para este repositório, que é público). Atualizar a cada novo dia de vendas.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Luiz em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Cardápio só com sabores e Kit Festa; painel financeiro com projeção do mês e quadro de metas."
+    },
     {
       "data": "15/12",
       "texto": "Cardápio e site com os preços da arte nova: Shimeji e sabores especiais entram, Skin sai."
