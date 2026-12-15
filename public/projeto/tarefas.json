@@ -817,9 +817,22 @@
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Luiz em 15/12"
+    },
+    {
+      "id": "T95",
+      "titulo": "Conteúdo novo: 2 reels com som, 2 posts e 2 carrosséis",
+      "detalhe": "Reels em motion com efeitos sonoros reais (embalagem, mordida crocante, mastigada, sinos de Natal): \"Aumenta o som\" (R3) e \"Natal na Ilha\" (R4). Posts: Shimeji chegou (F5) e Todo onigiri vestido de Natal (F6). Carrosséis: Cardápio novo com 7 sabores (C4, substitui o antigo de sabores) e Natal na Ilha (C5), com o adesivo de Natal do Patrick. Tudo em /conteudo/perfil/ com legenda e download.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Luiz em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Conteúdo novo: reels com som (crec e Natal), posts do Shimeji e de Natal, carrosséis do cardápio novo e de Natal."
+    },
     {
       "data": "15/12",
       "texto": "Cardápio só com sabores e Kit Festa; painel financeiro com projeção do mês e quadro de metas."

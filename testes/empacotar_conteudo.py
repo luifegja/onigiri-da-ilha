@@ -26,7 +26,8 @@ for k, post in enumerate(d['posts'], 1):
     pasta = f"{k:02d}-{post['id']}"
     leg = post['legenda'] + ('\n\nDica: ' + post['dica'] if post.get('dica') else '') + '\n'
     if post['tipo'] == 'foto':
-        im, _ = jpg(post['slides'][0]); destino = C / post['baixar']
+        im, orig = jpg(post['slides'][0]); destino = C / post['baixar']
+        if im is None: im = Image.open(orig).convert('RGB')  # peça já em JPG (img/p*.jpg)
         im.save(destino, quality=92)
         todos.write(destino, f'{pasta}/{destino.name}')
     else:

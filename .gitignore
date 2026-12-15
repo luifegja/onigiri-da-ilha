@@ -30,3 +30,6 @@ midia/higgsfield/prev-*.jpg
 
 # dados de vendas do Patrick (privados; o repositório é público)
 dados/
+
+# efeitos sonoros licenciados (Epidemic Sound via Higgsfield): só o vídeo final é publicado
+midia/sfx/
