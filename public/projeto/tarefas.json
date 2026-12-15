@@ -835,9 +835,22 @@
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Patrick em 15/12"
+    },
+    {
+      "id": "T97",
+      "titulo": "Foto para folder de apresentação da marca",
+      "detalhe": "Enviadas 3 fotos em alta como arquivo (embalagem com o adesivo da marca, onigiri no prato com fundo de hibisco, onigiri na alga sobre o bambu). Oferecido montar o folder de frente única pronto pra gráfica; aguardando tamanho e se leva preço.",
+      "status": "andamento",
+      "resp": "Mike",
+      "data": "15/12",
+      "origem": "Pedido do Patrick em 15/12"
     }
   ],
   "historico": [
+    {
+      "data": "15/12",
+      "texto": "Fotos em alta enviadas para o folder de apresentação da marca."
+    },
     {
       "data": "15/12",
       "texto": "Painel financeiro com insumos, embalagem, adesivo e etiqueta separados e o destino de cada real do onigiri."
