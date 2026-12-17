@@ -33,3 +33,6 @@ dados/
 
 # efeitos sonoros licenciados (Epidemic Sound via Higgsfield): só o vídeo final é publicado
 midia/sfx/
+
+# vídeos editados (pesados, ficam locais)
+midia/editados/

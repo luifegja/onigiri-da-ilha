@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-15",
+  "atualizado": "2026-12-16",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -853,9 +853,22 @@
       "resp": "Mike",
       "data": "15/12",
       "origem": "Pedido do Patrick em 15/12"
+    },
+    {
+      "id": "T99",
+      "titulo": "Edição do vídeo de making-of e cortes para story",
+      "detalhe": "Vídeo real do Patrick (recheio, onigiri no prato, corte, embalagem e alga) editado: versão Reels de 28 s com cortes, estabilização, cor, textos da marca e card final com \"a partir de R$ 13,90\", mais 4 cortes de story (recheio, moldado à mão, corte, crec). Música original trocada por efeitos sonoros licenciados (Stand by Me pode ser posta pela biblioteca do Instagram). Script: testes/edita_video.py.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "16/12",
+      "origem": "Pedido do Patrick em 16/12"
     }
   ],
   "historico": [
+    {
+      "data": "16/12",
+      "texto": "Vídeo de making-of editado para Reels e 4 cortes para story."
+    },
     {
       "data": "15/12",
       "texto": "Painel financeiro com gastos do período, resultado e custo real por onigiri."
