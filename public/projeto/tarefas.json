@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-16",
+  "atualizado": "2026-12-18",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -862,9 +862,22 @@
       "resp": "Mike",
       "data": "16/12",
       "origem": "Pedido do Patrick em 16/12"
+    },
+    {
+      "id": "T100",
+      "titulo": "Story \"Produção diária\" com foto tratada",
+      "detalhe": "Foto real da produção enviada pelo Patrick tratada (cor, contraste, nitidez) e montada em story 1080x1920 com a frase \"Produção diária\", logo e espaço para sticker. Script: testes/story_foto.py.",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "18/12",
+      "origem": "Pedido do Patrick em 17/12"
     }
   ],
   "historico": [
+    {
+      "data": "18/12",
+      "texto": "Story \"Produção diária\" entregue no grupo (T100)."
+    },
     {
       "data": "16/12",
       "texto": "Vídeo de making-of editado para Reels e 4 cortes para story."
