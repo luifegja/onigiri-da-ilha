@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-18",
+  "atualizado": "2026-12-22",
   "status": {
     "feito": "Feito",
     "andamento": "Em andamento",
@@ -871,9 +871,22 @@
       "resp": "Mike",
       "data": "18/12",
       "origem": "Pedido do Patrick em 17/12"
+    },
+    {
+      "id": "T101",
+      "titulo": "Banner de story: promoção salmão e atum R$ 12,90",
+      "detalhe": "Story 1080x1920 com foto real do onigiri, \"Promoção de hoje\", sabores salmão e atum e selo de preço, com espaço para sticker de link. Script: testes/story_promo.py (reutilizável para próximas promoções).",
+      "status": "feito",
+      "resp": "Mike",
+      "data": "22/12",
+      "origem": "Pedido do Patrick em 22/12"
     }
   ],
   "historico": [
+    {
+      "data": "22/12",
+      "texto": "Banner de story da promoção salmão e atum entregue no grupo (T101)."
+    },
     {
       "data": "18/12",
       "texto": "Story \"Produção diária\" entregue no grupo (T100)."
