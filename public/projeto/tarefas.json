@@ -880,9 +880,22 @@
       "resp": "Mike",
       "data": "22/12",
       "origem": "Pedido do Patrick em 22/12"
+    },
+    {
+      "id": "T102",
+      "titulo": "Pedidos do site entrarem no painel de pedidos",
+      "detalhe": "Hoje o cardápio do site está em modo simples: abre o WhatsApp com o resumo e não grava o pedido, então ele chega como conversa e não aparece no painel. Ajuste: o pedido do site passar a ser criado direto no painel do sistema (integração do cardápio com o sistema de pedidos da VPS).",
+      "status": "fazer",
+      "resp": "Luiz",
+      "data": "22/12",
+      "origem": "Pedido do Patrick em 22/12"
     }
   ],
   "historico": [
+    {
+      "data": "22/12",
+      "texto": "Registrado: pedidos do site precisam entrar no painel de pedidos (T102)."
+    },
     {
       "data": "22/12",
       "texto": "Banner de story da promoção salmão e atum entregue no grupo (T101)."
